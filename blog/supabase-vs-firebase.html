@@ -19,8 +19,8 @@
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Primary Meta Tags -->
-    <title>Supabase vs Firebase: Complete Comparison 2026</title>
-    <meta name="description" content="Supabase vs Firebase compared. Covers pricing, Postgres vs Firestore, RLS, real-time, and vendor lock-in — plus what Supabase actually is (hint: not a protocol or proxy)." />
+    <title>Supabase vs Firebase (And Why 'gRPC vs Supabase' Isn't a Comparison)</title>
+    <meta name="description" content="Supabase is a BaaS platform, not a protocol or proxy. Here's why 'gRPC vs Supabase' and 'Traefik vs Supabase' aren't comparisons, plus the full Supabase vs Firebase breakdown." />
     <meta name="author" content="Collin Stewart" />
     <meta name="robots" content="index, follow" />
     
@@ -32,14 +32,14 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://redsurgetechnology.com/blog/supabase-vs-firebase" />
-    <meta property="og:title" content="Supabase vs Firebase: Complete Comparison 2026" />
-    <meta property="og:description" content="Supabase vs Firebase compared. Covers pricing, Postgres vs Firestore, RLS, real-time, and vendor lock-in — plus what Supabase actually is (hint: not a protocol or proxy)." />
+    <meta property="og:title" content="Supabase vs Firebase (And Why 'gRPC vs Supabase' Isn't a Comparison)" />
+    <meta property="og:description" content="Supabase is a BaaS platform, not a protocol or proxy. Here's why 'gRPC vs Supabase' and 'Traefik vs Supabase' aren't comparisons, plus the full Supabase vs Firebase breakdown." />
     <meta property="og:image" content="https://redsurgetechnology.com/images/blog/uploads/supabase-vs-firebase-2026.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Red Surge Technology" />
     <meta property="article:published_time" content="2026-07-10T10:00:00.000Z" />
-    <meta property="article:modified_time" content="2026-11-23T10:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-12-01T10:00:00.000Z" />
     <meta property="article:section" content="Web Development" />
     <meta property="article:tag" content="Supabase" />
     <meta property="article:tag" content="Firebase" />
@@ -50,8 +50,8 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://redsurgetechnology.com/blog/supabase-vs-firebase" />
-    <meta name="twitter:title" content="Supabase vs Firebase: Complete Comparison 2026" />
-    <meta name="twitter:description" content="Supabase vs Firebase compared. Covers pricing, Postgres vs Firestore, RLS, real-time, and vendor lock-in — plus what Supabase actually is (hint: not a protocol or proxy)." />
+    <meta name="twitter:title" content="Supabase vs Firebase (And Why 'gRPC vs Supabase' Isn't a Comparison)" />
+    <meta name="twitter:description" content="Supabase is a BaaS platform, not a protocol or proxy. Here's why 'gRPC vs Supabase' and 'Traefik vs Supabase' aren't comparisons, plus the full Supabase vs Firebase breakdown." />
     <meta name="twitter:image" content="https://redsurgetechnology.com/images/blog/uploads/supabase-vs-firebase-2026.webp" />
 
     <!-- Favicon -->
@@ -73,14 +73,14 @@
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "Supabase vs Firebase: Complete Comparison 2026",
-        "description": "Supabase vs Firebase compared. Covers pricing, Postgres vs Firestore, RLS, real-time, and vendor lock-in — plus what Supabase actually is (hint: not a protocol or proxy).",
+        "headline": "Supabase vs Firebase (And Why 'gRPC vs Supabase' Isn't a Comparison)",
+        "description": "Supabase is a BaaS platform, not a protocol or proxy. Here's why 'gRPC vs Supabase' and 'Traefik vs Supabase' aren't comparisons, plus the full Supabase vs Firebase breakdown.",
         "url": "https://redsurgetechnology.com/blog/supabase-vs-firebase",
         "datePublished": "2026-07-10T10:00:00.000Z",
-        "dateModified": "2026-11-23T10:00:00.000Z",
+        "dateModified": "2026-12-01T10:00:00.000Z",
         "keywords": "Supabase, Firebase, Backend, Web Development, Database",
         "articleSection": "Web Development",
-        "timeRequired": "PT15M",
+        "timeRequired": "PT16M",
         "author": {
           "@type": "Person",
           "name": "Collin Stewart"
@@ -156,7 +156,7 @@
           "name": "Is Supabase a database?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes and no. Supabase _includes_ a PostgreSQL database, but it's more than a database. It's a full BaaS platform. Think of it as Postgres plus auth plus storage plus real-time plus functions."
+            "text": "Yes and no. Supabase _includes_ a PostgreSQL database, but it's more than a database. It's a full BaaS platform — Postgres plus auth plus storage plus real-time plus functions."
           }
         },
         {
@@ -164,7 +164,7 @@
           "name": "What is gRPC vs Supabase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They aren't comparable. gRPC is a remote procedure call protocol. Supabase is a backend platform. You could use gRPC to talk to an API backed by Supabase, but the two aren't alternatives."
+            "text": "They aren't comparable. gRPC is a remote procedure call protocol. Supabase is a backend platform. You could use gRPC to talk to an API backed by Supabase, but the two aren't alternatives. If you're trying to decide between gRPC and a REST API for your own service, that's a real comparison — but Supabase isn't in it."
           }
         },
         {
@@ -172,7 +172,7 @@
           "name": "What is Traefik vs Supabase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They aren't comparable. Traefik is a reverse proxy and ingress controller. Supabase is a backend platform. They occupy different layers of the stack and can be used together."
+            "text": "They aren't comparable. Traefik is a reverse proxy and ingress controller. Supabase is a backend platform. They occupy different layers of the stack. In fact, they're often used together — Traefik can route traffic to your Supabase-backed API."
           }
         },
         {
@@ -180,7 +180,7 @@
           "name": "What is Supabase vs Snap?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They aren't comparable. Snap is a build tool for Node.js (similar to Vite or Webpack). Supabase is a backend platform."
+            "text": "They aren't comparable. Snap is a Node.js build tool (similar to Vite or Webpack). Supabase is a backend platform. The comparison doesn't make sense."
           }
         },
         {
@@ -188,7 +188,7 @@
           "name": "Is Supabase faster than Firebase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depends on the query. Firestore is faster for simple document lookups because it's optimized for that. Postgres is faster for complex relational queries because SQL can express them efficiently. For most applications, both are fast enough, and the difference is dwarfed by network latency."
+            "text": "Depends on the query. Firestore is faster for simple document lookups. Postgres is faster for complex relational queries. For most applications, both are fast enough, and the difference is dwarfed by network latency."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "Can I migrate from Firebase to Supabase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, but it's a real project. You export your Firestore data, restructure it as relational tables, rewrite your client code to use SQL, and migrate authentication users. Budget weeks for a small app, months for a large one. The upside is that once you're on Postgres, future migrations are dramatically easier."
+            "text": "Yes, but it's a real project. Export your Firestore data, restructure it as relational tables, rewrite your client code to use SQL, migrate authentication users. Budget weeks for a small app, months for a large one. Once you're on Postgres, future migrations are dramatically easier."
           }
         },
         {
@@ -204,7 +204,7 @@
           "name": "Can I self-host Supabase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. It's open source, and you can run it on your own infrastructure (Docker, Kubernetes, bare metal). This matters for data residency requirements, compliance, and cost control at scale. Firebase cannot be self-hosted."
+            "text": "Yes. It's open source, and you can run it on your own infrastructure (Docker, Kubernetes, bare metal). This matters for data residency, compliance, and cost control at scale. Firebase cannot be self-hosted."
           }
         },
         {
@@ -212,7 +212,7 @@
           "name": "Which is cheaper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For most small-to-medium apps, Supabase's $25/month Pro plan is more predictable than Firebase's pay-as-you-go. For apps with very low traffic, both free tiers suffice. For read-heavy apps at scale, Supabase's infrastructure pricing is usually cheaper. For write-heavy apps with little read traffic, Firebase can be competitive. --- _Need help choosing between Supabase and Firebase, or architecting a migration off either one? Red Surge Technology builds secure, scalable backends. [Get in touch](/contact) to discuss your project._"
+            "text": "For most small-to-medium apps, Supabase's $25/month Pro plan is more predictable than Firebase's pay-as-you-go. For very low traffic, both free tiers suffice. For read-heavy apps at scale, Supabase's infrastructure pricing is usually cheaper. For write-heavy apps with little read traffic, Firebase can be competitive. --- _Need help choosing between Supabase and Firebase, or architecting a migration off either one? Red Surge Technology builds secure, scalable backends. [Get in touch](/contact) to discuss your project._"
           }
         }
       ]
@@ -238,7 +238,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Supabase vs Firebase: Complete Comparison (And What Supabase Actually Is)",
+          "name": "gRPC vs Supabase vs Firebase vs Traefik: What's Actually Being Compared",
           "item": "https://redsurgetechnology.com/blog/supabase-vs-firebase"
         }
       ]
@@ -302,7 +302,7 @@
     <!-- Banner -->
 <div id="banner-712">
   <div class="cs-container">
-    <h1 class="cs-int-title">Supabase vs Firebase: Complete Comparison (And What Supabase Actually Is)</h1>
+    <h1 class="cs-int-title">gRPC vs Supabase vs Firebase vs Traefik: What's Actually Being Compared</h1>
   </div>
   <picture class="cs-background">
     <source media="(max-width: 600px)" srcset="/images/banner_bg_red-360w.webp" type="image/webp" fetchpriority="high" />
@@ -325,7 +325,7 @@
           <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
         </li>
         <li class="cs-breadcrumb-item cs-breadcrumb-current" aria-current="page">
-          Supabase vs Firebase: Complete Comparison (And What Supabase Actually Is)
+          gRPC vs Supabase vs Firebase vs Traefik: What's Actually Being Compared
         </li>
       </ol>
     </nav>
@@ -345,7 +345,7 @@
       /images/blog/uploads/supabase-vs-firebase-2026-800.webp 800w
     "
     sizes="(max-width: 1024px) 92vw, 800px"
-    alt="Supabase vs Firebase: Complete Comparison (And What Supabase Actually Is) - Red Surge Technology Blog"
+    alt="gRPC vs Supabase vs Firebase vs Traefik: What's Actually Being Compared - Red Surge Technology Blog"
     width="1280"
     height="720"
   />
@@ -353,8 +353,8 @@
           <div>
             
         <div class="cs-post-meta" itemscope itemtype="https://schema.org/BlogPosting">
-          <meta itemprop="headline" content="Supabase vs Firebase: Complete Comparison 2026" />
-          <meta itemprop="description" content="Supabase vs Firebase compared. Covers pricing, Postgres vs Firestore, RLS, real-time, and vendor lock-in — plus what Supabase actually is (hint: not a protocol or proxy)." />
+          <meta itemprop="headline" content="Supabase vs Firebase (And Why 'gRPC vs Supabase' Isn't a Comparison)" />
+          <meta itemprop="description" content="Supabase is a BaaS platform, not a protocol or proxy. Here's why 'gRPC vs Supabase' and 'Traefik vs Supabase' aren't comparisons, plus the full Supabase vs Firebase breakdown." />
           <meta itemprop="url" content="https://redsurgetechnology.com/blog/supabase-vs-firebase" />
 
           <!-- Published date -->
@@ -375,7 +375,7 @@
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
-            <span>Updated: <time itemprop="dateModified" datetime="2026-11-23T10:00:00.000Z">Nov 23, 2026</time></span>
+            <span>Updated: <time itemprop="dateModified" datetime="2026-12-01T10:00:00.000Z">Dec 01, 2026</time></span>
           </div>
 
           <!-- Author -->
@@ -394,7 +394,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span><meta itemprop="timeRequired" content="PT15M" />15 min read</span>
+            <span><meta itemprop="timeRequired" content="PT16M" />16 min read</span>
           </div>
 
           
@@ -418,29 +418,60 @@
         </div>
           </div>
           <div class="cs-post-content">
-            <p>There was a time when the answer to &quot;how do I add a backend to my side project&quot; was obvious. Firebase. Google&#39;s platform had the mindshare, the documentation, the community. It was the default.</p>
-<p>That&#39;s no longer true. Supabase has grown from a plucky open-source alternative into a legitimate competitor, and in 2026 the choice is genuinely close. But here&#39;s the problem I keep running into: <strong>a lot of people don&#39;t know what Supabase actually is.</strong> They search &quot;grpc vs supabase,&quot; &quot;traefik vs supabase,&quot; &quot;supabase vs snap&quot; — queries that treat Supabase as a protocol, a reverse proxy, or a database engine. It&#39;s none of those.</p>
-<p>So this page does two things. First, it explains what Supabase is and clears up the most common comparison confusions. Second, it compares Supabase and Firebase on the dimensions that actually matter: pricing, database architecture, security, real-time, and vendor lock-in.</p>
-<h2>What Supabase actually is (short version)</h2>
-<p>Supabase is a <strong>backend-as-a-service platform built on top of PostgreSQL</strong>. It bundles five things:</p>
+            <p>If you searched <strong>&quot;gRPC vs Supabase,&quot; &quot;Traefik vs Supabase,&quot; &quot;Supabase vs Snap,&quot;</strong> or something similar, you&#39;re not alone — those are among the most common queries that land on this page. But none of them are comparisons in any meaningful sense, because those tools don&#39;t compete with each other. They occupy different layers of a stack.</p>
+<p>Here&#39;s the short answer, then the full comparison that actually matters.</p>
+<h2>The category-error questions, answered first</h2>
+<table>
+<thead>
+<tr>
+<th>Your query</th>
+<th>What it means</th>
+<th>How to think about it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>gRPC vs Supabase</strong></td>
+<td>gRPC is a remote procedure call protocol. Supabase is a backend platform.</td>
+<td>Not comparable. You could use gRPC to talk to an API backed by Supabase. They can coexist.</td>
+</tr>
+<tr>
+<td><strong>Traefik vs Supabase</strong></td>
+<td>Traefik is a reverse proxy and ingress controller. Supabase is a backend platform.</td>
+<td>Not comparable. Traefik sits in front of Supabase, not against it.</td>
+</tr>
+<tr>
+<td><strong>Supabase vs Snap</strong></td>
+<td>Snap is a Node.js build tool. Supabase is a backend platform.</td>
+<td>Not comparable. Different layers entirely.</td>
+</tr>
+<tr>
+<td><strong>Rollup vs Supabase</strong></td>
+<td>Rollup is a JavaScript bundler. Supabase is a backend platform.</td>
+<td>Not comparable. Rollup builds frontend assets; Supabase is your database and auth.</td>
+</tr>
+<tr>
+<td><strong>Datadog vs Supabase</strong></td>
+<td>Datadog is an observability platform. Supabase is a backend platform.</td>
+<td>Not comparable. Datadog monitors; Supabase serves.</td>
+</tr>
+<tr>
+<td><strong>Supabase vs Firebase</strong></td>
+<td>Both are backend-as-a-service platforms.</td>
+<td>This is the real comparison. Keep reading.</td>
+</tr>
+</tbody></table>
+<p>If you were trying to decide between gRPC and a REST API, or between Traefik and Nginx, those are real comparisons — but this page isn&#39;t about them. Supabase isn&#39;t a protocol, a proxy, or a build tool. It&#39;s a backend-as-a-service platform built on PostgreSQL.</p>
+<h2>What Supabase actually is</h2>
+<p>Supabase bundles five things into one platform:</p>
 <ol>
-<li>A <strong>PostgreSQL database</strong> (real Postgres, not a proprietary database)</li>
-<li><strong>Authentication</strong> (email, OAuth, magic links, integrated with row-level security)</li>
-<li><strong>Object storage</strong> (S3-compatible file storage with RLS policies)</li>
-<li><strong>Real-time subscriptions</strong> (Postgres logical replication over WebSockets)</li>
-<li><strong>Edge Functions</strong> (Deno-based serverless functions)</li>
+<li><strong>A PostgreSQL database</strong> — real Postgres, not proprietary</li>
+<li><strong>Authentication</strong> — email, OAuth, magic links, integrated with row-level security</li>
+<li><strong>Object storage</strong> — S3-compatible file storage with RLS policies</li>
+<li><strong>Real-time subscriptions</strong> — Postgres logical replication over WebSockets</li>
+<li><strong>Edge Functions</strong> — Deno-based serverless functions</li>
 </ol>
-<p>It is <strong>not</strong>:</p>
-<ul>
-<li>A protocol or transport layer (so &quot;gRPC vs Supabase&quot; isn&#39;t a comparison)</li>
-<li>A reverse proxy or ingress controller (so &quot;Traefik vs Supabase&quot; isn&#39;t a comparison)</li>
-<li>A database engine (so &quot;Supabase vs Snap&quot; isn&#39;t a comparison — Snap is a build tool)</li>
-<li>A bundler or rollup tool (so &quot;Rollup vs Supabase&quot; isn&#39;t a comparison)</li>
-<li>An observability platform (so &quot;Datadog vs Supabase&quot; isn&#39;t a comparison)</li>
-</ul>
-<p>If you&#39;re comparing Supabase to gRPC, Traefik, Snap, Rollup, or Datadog, you&#39;re comparing apples to a kitchen. Those tools occupy different layers of a stack. Supabase sits at the database-plus-backend-services layer. Traefik sits at the ingress layer. gRPC is an RPC protocol. Snap is a build tool. They can all coexist with Supabase; none of them compete with it.</p>
-<p>The comparison that actually matters is <strong>Supabase vs Firebase</strong>, because both are BaaS platforms that bundle database, auth, storage, and real-time into one product.</p>
-<h2>Quick answer: which should you choose?</h2>
+<p>The thing to remember is that every part of Supabase is PostgreSQL underneath. The auth tokens are Postgres rows. The storage permissions are RLS policies. The real-time events are Postgres replication slots. If you know Postgres, you already understand the data model.</p>
+<h2>Quick answer: Supabase vs Firebase</h2>
 <table>
 <thead>
 <tr>
@@ -473,19 +504,12 @@
 <td><strong>Firebase</strong></td>
 </tr>
 </tbody></table>
-<p><strong>Default recommendation: Supabase</strong> for most new projects. The relational model will save you months of denormalization as your app grows, and the predictable pricing means no billing surprises. <strong>Choose Firebase if you&#39;re building a mobile app that needs offline-first sync</strong>, or if your data is genuinely document-shaped.</p>
-<h2>Why this comparison matters</h2>
-<p>Both Supabase and Firebase answer the same question: &quot;how do I build a backend without building a backend?&quot; Both give you a database, authentication, and file storage that a browser or mobile client can talk to directly. Both are designed so that you don&#39;t need to write and deploy a separate server.</p>
-<p>The difference is that they take opposite approaches to almost everything else.</p>
-<p><strong>Firebase</strong> runs on <strong>Firestore</strong>, Google&#39;s proprietary NoSQL document database. It&#39;s fast, globally distributed, has built-in offline support for mobile, and has been battle-tested at scale for over a decade.</p>
-<p><strong>Supabase</strong> runs on <strong>PostgreSQL</strong>. It&#39;s a real relational database with SQL, joins, transactions, and 30+ years of ecosystem. If Supabase disappeared tomorrow, you could export your database and run it on any Postgres host.</p>
-<p>That single architectural difference shapes everything downstream.</p>
-<h2>Database: Postgres vs Firestore</h2>
-<p>The most consequential difference is the database.</p>
-<p><strong>Firestore</strong> is a NoSQL document store. Data lives in collections and documents. Queries are fast but limited: you can&#39;t join across collections, and complex filtering requires composite indexes you define manually. For simple data models—user profiles, chat messages, documents that look the same every time—it&#39;s excellent. For relational data—users, organizations, memberships, permissions, orders, line items—it forces you to denormalize aggressively. That works until it doesn&#39;t. Teams routinely reach a point where their product needs relational queries that Firestore can&#39;t express.</p>
-<p><strong>Supabase</strong> is PostgreSQL. Full relational model, joins, foreign keys, transactions, window functions, CTEs, views, materialized views. If you can write it in SQL, you can do it. The client SDK gives you a clean API, but underneath it&#39;s real Postgres, and you can connect with any Postgres tool.</p>
-<p>The practical difference: with Supabase, a query that joins users, organizations, and memberships is one SQL query. With Firestore, it&#39;s either multiple round trips from the client or a denormalized copy of the data that you have to keep in sync.</p>
-<h3>The query experience side by side</h3>
+<p><strong>Default recommendation: Supabase</strong> for most new projects. The relational model saves months of denormalization as your app grows, and pricing is predictable. <strong>Choose Firebase if you&#39;re building a mobile app that needs offline-first sync</strong>, or if your data is genuinely document-shaped.</p>
+<h2>The database: Postgres vs Firestore</h2>
+<p>The most consequential difference between Supabase and Firebase is the database.</p>
+<p><strong>Firestore</strong> is a NoSQL document store. Data lives in collections and documents. Queries are fast but limited: you can&#39;t join across collections, and complex filtering requires composite indexes you define manually. For simple data models it&#39;s excellent. For relational data it forces aggressive denormalization. That works until it doesn&#39;t — teams routinely hit a product requirement that Firestore can&#39;t express.</p>
+<p><strong>Supabase</strong> is PostgreSQL. Full relational model, joins, foreign keys, transactions, window functions, CTEs, views. If you can write it in SQL, you can do it. The client SDK gives you a clean API, but underneath it&#39;s real Postgres, and any Postgres tool can connect.</p>
+<h3>Query comparison</h3>
 <p>Firestore queries are chainable and familiar if you&#39;ve used MongoDB:</p>
 <pre><code class="language-javascript">const recentPosts = await firestore
   .collection(&quot;posts&quot;)
@@ -495,8 +519,8 @@
   .limit(20)
   .get();
 </code></pre>
-<p>This works until you need three filter conditions (composite index required) or you need posts along with their authors and comment counts (multiple round trips).</p>
-<p>Supabase&#39;s query builder handles relationships in a single query:</p>
+<p>This works until you need three filter conditions (composite index required) or posts along with their authors and comment counts (multiple round trips).</p>
+<p>Supabase handles relationships in one query:</p>
 <pre><code class="language-javascript">const { data: posts } = await supabase
   .from(&quot;posts&quot;)
   .select(
@@ -513,10 +537,10 @@
   .order(&quot;created_at&quot;, { ascending: false })
   .limit(20);
 </code></pre>
-<p>Posts, authors, and comment counts in one round trip. The database does the heavy lifting.</p>
+<p>Posts, authors, and comment counts in one round trip.</p>
 <h2>Security: RLS vs Security Rules</h2>
-<p>Both platforms let a browser talk directly to the database. That&#39;s only safe if the database enforces who can read and write what.</p>
-<p><strong>Supabase</strong> uses <strong>Postgres Row-Level Security</strong>. A policy is a SQL expression attached to a table. When a query runs, Postgres evaluates the policy per row and only returns rows the user is allowed to see. Because it&#39;s SQL, you can reference other tables, use subqueries, and express authorization logic that spans multiple entities.</p>
+<p>Both platforms let a browser talk directly to the database, so both must enforce who can read and write what.</p>
+<p><strong>Supabase</strong> uses <strong>Postgres Row-Level Security</strong>. A policy is a SQL expression attached to a table. Postgres evaluates it per row and returns only rows the user can see. Because it&#39;s SQL, policies can reference other tables, use subqueries, and express authorization across multiple entities.</p>
 <pre><code class="language-sql">-- Users can read todos for orgs they belong to
 create policy &quot;Users see own org todos&quot;
 on todos
@@ -529,25 +553,21 @@ using (
   )
 );
 </code></pre>
-<p><strong>Firebase</strong> uses <strong>Security Rules</strong>, a declarative DSL evaluated before reads and writes. Rules have access to the authenticated Firebase user and the document being accessed. Cross-document checks are limited—rules can only <code>get()</code> a limited number of documents. Firestore also evaluates queries against their <em>potential</em> result set, not the actual documents. That means your rules and your query constraints must match exactly, or the entire query fails.</p>
-<p>The tradeoff: RLS is more powerful for relational authorization but easier to forget. A table with RLS disabled exposes everything. Security Rules are simpler for document-level access but harder to express complex relational logic.</p>
-<h2>Real-time: two very different architectures</h2>
-<p><strong>Firebase</strong> has been doing real-time sync since 2012. You attach a listener to a query, and Firestore pushes updates when documents change. Latency is low (typically milliseconds), offline persistence is mature, and the sync engine handles conflicts automatically. For mobile apps used in unreliable network conditions, this is a real advantage.</p>
-<p><strong>Supabase</strong> has three real-time primitives:</p>
+<p><strong>Firebase</strong> uses <strong>Security Rules</strong>, a declarative DSL evaluated before reads and writes. Rules can access the authenticated user and the document being accessed, but cross-document checks are limited. Firestore also evaluates queries against their <em>potential</em> result set, not actual documents — so your rules and your query constraints must match exactly, or the entire query fails.</p>
+<p>The tradeoff: RLS is more powerful for relational authorization but easier to forget. A table with RLS disabled exposes everything. Security Rules are simpler for document-level access but harder to express relational logic.</p>
+<h2>Real-time: two different architectures</h2>
+<p><strong>Firebase</strong> has been doing real-time sync since 2012. Attach a listener to a query and Firestore pushes updates when documents change. Latency is low, offline persistence is mature, and the SDK handles conflicts automatically.</p>
+<p><strong>Supabase</strong> has three primitives:</p>
 <ol>
 <li><strong>Postgres Changes</strong> — listen to database changes via logical replication</li>
 <li><strong>Broadcast</strong> — ephemeral pub/sub for typing indicators, cursor positions</li>
 <li><strong>Presence</strong> — who&#39;s online, with metadata</li>
 </ol>
-<p>The flexibility is a strength and a source of complexity. Postgres Changes is the closest equivalent to Firestore listeners, but it&#39;s slightly higher latency because it goes through Postgres replication. Broadcast and Presence solve problems Firestore doesn&#39;t have direct equivalents for.</p>
-<p>If your real-time needs are simple (chat, notifications, live dashboards), both work. If you need true offline-first mobile sync, Firebase is the better choice—Supabase has no built-in sync engine.</p>
-<h2>Authentication: surprisingly similar</h2>
-<p>Authentication is one area where the platforms feel remarkably alike. Both support email/password, magic links, OAuth providers, and phone authentication. Both handle session management and token refresh automatically.</p>
-<p>Firebase Authentication has been around longer and supports a few more providers. The Google Sign-In integration is seamless in a way that feels almost unfair.</p>
-<p>Supabase Auth is newer but catching up. The magic link experience is particularly good, and RLS integration means your authorization logic lives in the database rather than scattered across API routes.</p>
+<p>The flexibility is a strength and a source of complexity. Postgres Changes is closest to Firestore listeners but slightly higher latency (it goes through Postgres replication). Broadcast and Presence solve problems Firestore doesn&#39;t have direct equivalents for.</p>
+<p>If your real-time needs are simple (chat, notifications, live dashboards), both work. If you need true offline-first mobile sync, Firebase is the better choice — Supabase has no built-in sync engine.</p>
 <h2>Pricing: two very different models</h2>
-<p><strong>Firebase</strong> charges per operation: reads, writes, deletes, and egress. Storage is cheap; operations and egress add up. A dashboard with 50 items that updates every 3 seconds can burn millions of reads per month. Costs are predictable <em>if</em> you model them carefully, but they can spike unexpectedly.</p>
-<p><strong>Supabase</strong> charges for infrastructure: database size, compute, bandwidth, and storage. A query that scans 1M rows costs the same whether you run it once or a thousand times (assuming it fits within your compute limits). This makes budgeting predictable, especially for read-heavy applications.</p>
+<p><strong>Firebase</strong> charges per operation: reads, writes, deletes, and egress. A dashboard with 50 items updating every 3 seconds can burn millions of reads per month. Predictable <em>if</em> you model it carefully, but it can spike unexpectedly.</p>
+<p><strong>Supabase</strong> charges for infrastructure: database size, compute, bandwidth. A query that scans 1M rows costs the same whether you run it once or a thousand times. Predictable, especially for read-heavy applications.</p>
 <table>
 <thead>
 <tr>
@@ -577,15 +597,15 @@ using (
 <td>~$0.18 per 100k writes</td>
 </tr>
 </tbody></table>
-<p>The practical difference: Supabase&#39;s bill is roughly constant per month. Firebase&#39;s bill scales with traffic and can surprise you.</p>
+<p>Supabase&#39;s bill is roughly constant per month. Firebase&#39;s scales with traffic and can surprise you.</p>
 <h2>Vendor lock-in</h2>
-<p><strong>Supabase</strong> is built on PostgreSQL, which has existed for decades and will exist for decades more. If Supabase the company disappeared tomorrow, you could export your database and run it anywhere that supports Postgres. The client SDK and RLS policies are Supabase-specific, but the data layer is portable.</p>
-<p><strong>Firebase</strong> is proprietary through and through. Firestore, Authentication, Cloud Functions — they&#39;re Google Cloud products. You can export your data, but the application code that queries Firestore, listens to real-time updates, and authenticates users is tied to Firebase&#39;s SDKs. A migration off Firebase is a significant rewrite.</p>
-<p>This might not matter for a hackathon. It matters a lot for anything that might grow into a real product. I&#39;ve seen startups delay feature work for months because they had to migrate off Firebase to handle relational data that Firestore wasn&#39;t designed for.</p>
+<p><strong>Supabase</strong> is built on PostgreSQL, which has existed for decades. If Supabase the company disappeared tomorrow, you could export your database and run it anywhere that supports Postgres. The SDK and RLS policies are Supabase-specific, but the data layer is portable.</p>
+<p><strong>Firebase</strong> is proprietary. Firestore, Authentication, Cloud Functions are Google Cloud products. You can export your data, but your application code is tied to Firebase&#39;s SDKs. Migrating off Firebase is a significant rewrite.</p>
+<p>For a hackathon, this doesn&#39;t matter. For anything that might grow into a real product, it does. I&#39;ve seen startups delay feature work for months because they had to migrate off Firebase to handle relational data that Firestore wasn&#39;t designed for.</p>
 <h2>When to use Supabase</h2>
 <ul>
-<li>Your data is relational (users, organizations, orders, permissions)</li>
-<li>You want authorization enforced in the database with SQL policies</li>
+<li>Data is relational (users, organizations, orders, permissions)</li>
+<li>Authorization should be enforced in the database with SQL policies</li>
 <li>You need complex queries with joins and aggregations</li>
 <li>You want the option to self-host or migrate to standard Postgres later</li>
 <li>You want predictable monthly pricing</li>
@@ -601,28 +621,28 @@ using (
 <li>You want the most mature real-time sync engine on the market</li>
 </ul>
 <h2>A real story: the Firebase migration that took four months</h2>
-<p>A team I worked with built a logistics SaaS on Firebase. Simple at first: users, shipments, delivery events. Document-shaped, worked great. Then the product grew. Customers wanted reports that joined shipments to customers, carriers, and invoices. Firestore couldn&#39;t express those queries. The team started denormalizing aggressively—duplicating carrier data on every shipment, caching customer names on every invoice, writing client-side joins that should have been SQL.</p>
+<p>A team I worked with built a logistics SaaS on Firebase. Simple at first: users, shipments, delivery events. Document-shaped, worked great. Then the product grew. Customers wanted reports that joined shipments to customers, carriers, and invoices. Firestore couldn&#39;t express those queries. The team started denormalizing aggressively — duplicating carrier data on every shipment, caching customer names on every invoice, writing client-side joins that should have been SQL.</p>
 <p>Eighteen months in, they decided to migrate to Supabase. The migration took four months. Every query had to be rewritten, every real-time listener had to be replaced, and the denormalized data had to be normalized. The team estimated they could have avoided the whole migration if they had started on Postgres.</p>
-<p>The lesson isn&#39;t that Firebase is bad. It&#39;s that the data model decision compounds. Document databases are excellent until they aren&#39;t, and by then the migration is expensive.</p>
+<p>The lesson isn&#39;t that Firebase is bad. It&#39;s that the data model decision compounds.</p>
 <h2>Frequently asked questions</h2>
 <h3>What is Supabase in one sentence?</h3>
 <p>Supabase is a backend-as-a-service platform built on PostgreSQL that bundles database, authentication, file storage, real-time subscriptions, and edge functions into one product.</p>
 <h3>Is Supabase a database?</h3>
-<p>Yes and no. Supabase <em>includes</em> a PostgreSQL database, but it&#39;s more than a database. It&#39;s a full BaaS platform. Think of it as Postgres plus auth plus storage plus real-time plus functions.</p>
+<p>Yes and no. Supabase <em>includes</em> a PostgreSQL database, but it&#39;s more than a database. It&#39;s a full BaaS platform — Postgres plus auth plus storage plus real-time plus functions.</p>
 <h3>What is gRPC vs Supabase?</h3>
-<p>They aren&#39;t comparable. gRPC is a remote procedure call protocol. Supabase is a backend platform. You could use gRPC to talk to an API backed by Supabase, but the two aren&#39;t alternatives.</p>
+<p>They aren&#39;t comparable. gRPC is a remote procedure call protocol. Supabase is a backend platform. You could use gRPC to talk to an API backed by Supabase, but the two aren&#39;t alternatives. If you&#39;re trying to decide between gRPC and a REST API for your own service, that&#39;s a real comparison — but Supabase isn&#39;t in it.</p>
 <h3>What is Traefik vs Supabase?</h3>
-<p>They aren&#39;t comparable. Traefik is a reverse proxy and ingress controller. Supabase is a backend platform. They occupy different layers of the stack and can be used together.</p>
+<p>They aren&#39;t comparable. Traefik is a reverse proxy and ingress controller. Supabase is a backend platform. They occupy different layers of the stack. In fact, they&#39;re often used together — Traefik can route traffic to your Supabase-backed API.</p>
 <h3>What is Supabase vs Snap?</h3>
-<p>They aren&#39;t comparable. Snap is a build tool for Node.js (similar to Vite or Webpack). Supabase is a backend platform.</p>
+<p>They aren&#39;t comparable. Snap is a Node.js build tool (similar to Vite or Webpack). Supabase is a backend platform. The comparison doesn&#39;t make sense.</p>
 <h3>Is Supabase faster than Firebase?</h3>
-<p>Depends on the query. Firestore is faster for simple document lookups because it&#39;s optimized for that. Postgres is faster for complex relational queries because SQL can express them efficiently. For most applications, both are fast enough, and the difference is dwarfed by network latency.</p>
+<p>Depends on the query. Firestore is faster for simple document lookups. Postgres is faster for complex relational queries. For most applications, both are fast enough, and the difference is dwarfed by network latency.</p>
 <h3>Can I migrate from Firebase to Supabase?</h3>
-<p>Yes, but it&#39;s a real project. You export your Firestore data, restructure it as relational tables, rewrite your client code to use SQL, and migrate authentication users. Budget weeks for a small app, months for a large one. The upside is that once you&#39;re on Postgres, future migrations are dramatically easier.</p>
+<p>Yes, but it&#39;s a real project. Export your Firestore data, restructure it as relational tables, rewrite your client code to use SQL, migrate authentication users. Budget weeks for a small app, months for a large one. Once you&#39;re on Postgres, future migrations are dramatically easier.</p>
 <h3>Can I self-host Supabase?</h3>
-<p>Yes. It&#39;s open source, and you can run it on your own infrastructure (Docker, Kubernetes, bare metal). This matters for data residency requirements, compliance, and cost control at scale. Firebase cannot be self-hosted.</p>
+<p>Yes. It&#39;s open source, and you can run it on your own infrastructure (Docker, Kubernetes, bare metal). This matters for data residency, compliance, and cost control at scale. Firebase cannot be self-hosted.</p>
 <h3>Which is cheaper?</h3>
-<p>For most small-to-medium apps, Supabase&#39;s $25/month Pro plan is more predictable than Firebase&#39;s pay-as-you-go. For apps with very low traffic, both free tiers suffice. For read-heavy apps at scale, Supabase&#39;s infrastructure pricing is usually cheaper. For write-heavy apps with little read traffic, Firebase can be competitive.</p>
+<p>For most small-to-medium apps, Supabase&#39;s $25/month Pro plan is more predictable than Firebase&#39;s pay-as-you-go. For very low traffic, both free tiers suffice. For read-heavy apps at scale, Supabase&#39;s infrastructure pricing is usually cheaper. For write-heavy apps with little read traffic, Firebase can be competitive.</p>
 <hr>
 <p><em>Need help choosing between Supabase and Firebase, or architecting a migration off either one? Red Surge Technology builds secure, scalable backends. <a href="/contact">Get in touch</a> to discuss your project.</em></p>
 
@@ -635,6 +655,14 @@ using (
         <h3 class="cs-sidebar-heading">Recent Posts</h3>
         <ul class="cs-sidebar-list">
           
+          <li class="cs-sidebar-item">
+            <a href="/blog/playwright-vs-cypress-2026.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/playwright-vs-cypress-2026-100.webp"
+     alt="Playwright vs Cypress in 2026: Why Playwright Won (And When Cypress Still Makes Sense)" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Playwright vs Cypress in 2026: Why Playwright Won (And When Cypress Still Makes Sense)</span>
+            </a>
+          </li>
           <li class="cs-sidebar-item">
             <a href="/blog/nextjs-vs-vite-2026.html" class="cs-sidebar-link">
               <img class="cs-sidebar-thumb"
@@ -665,14 +693,6 @@ using (
      src="/images/blog/uploads/react-compiler-1-0-usememo-usecallback-100.webp"
      alt="React Compiler 1.0: Do You Still Need useMemo and useCallback?" width="80" height="60" loading="lazy" decoding="async" />
               <span class="cs-sidebar-title">React Compiler 1.0: Do You Still Need useMemo and useCallback?</span>
-            </a>
-          </li>
-          <li class="cs-sidebar-item">
-            <a href="/blog/tanstack-query-vs-swr-2026.html" class="cs-sidebar-link">
-              <img class="cs-sidebar-thumb"
-     src="/images/blog/uploads/tanstack-query-vs-swr-2026-100.webp"
-     alt="TanStack Query vs SWR in 2026: Which React Data-Fetching Library Wins?" width="80" height="60" loading="lazy" decoding="async" />
-              <span class="cs-sidebar-title">TanStack Query vs SWR in 2026: Which React Data-Fetching Library Wins?</span>
             </a>
           </li>
         </ul>

@@ -19,8 +19,8 @@
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Primary Meta Tags -->
-    <title>Next.js API Routes vs REST API vs Route Handlers vs Server Actions</title>
-    <meta name="description" content="Compare Next.js API Routes, a separate REST API, Route Handlers, and Server Actions. Includes when to skip Next.js for your API entirely, plus a decision framework." />
+    <title>Next.js vs REST API: Built-in Routes or Separate Backend?</title>
+    <meta name="description" content="Next.js built-in API routes vs a separate REST API backend. Learn when each makes sense, how Route Handlers and Server Actions fit in, and where GitHub Actions doesn't belong." />
     <meta name="author" content="Collin Stewart" />
     <meta name="robots" content="index, follow" />
     
@@ -32,14 +32,14 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://redsurgetechnology.com/blog/nextjs-api-routes-vs-route-handlers-vs-server-actions" />
-    <meta property="og:title" content="Next.js API Routes vs REST API vs Route Handlers vs Server Actions" />
-    <meta property="og:description" content="Compare Next.js API Routes, a separate REST API, Route Handlers, and Server Actions. Includes when to skip Next.js for your API entirely, plus a decision framework." />
+    <meta property="og:title" content="Next.js vs REST API: Built-in Routes or Separate Backend?" />
+    <meta property="og:description" content="Next.js built-in API routes vs a separate REST API backend. Learn when each makes sense, how Route Handlers and Server Actions fit in, and where GitHub Actions doesn't belong." />
     <meta property="og:image" content="https://redsurgetechnology.com/images/blog/uploads/nextjs-api-routes-vs-route-handlers-vs-server-actions.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Red Surge Technology" />
     <meta property="article:published_time" content="2026-10-08T10:00:00.000Z" />
-    <meta property="article:modified_time" content="2026-11-23T10:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-12-01T10:00:00.000Z" />
     <meta property="article:section" content="JavaScript" />
     <meta property="article:tag" content="Next.js" />
     <meta property="article:tag" content="API" />
@@ -50,8 +50,8 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://redsurgetechnology.com/blog/nextjs-api-routes-vs-route-handlers-vs-server-actions" />
-    <meta name="twitter:title" content="Next.js API Routes vs REST API vs Route Handlers vs Server Actions" />
-    <meta name="twitter:description" content="Compare Next.js API Routes, a separate REST API, Route Handlers, and Server Actions. Includes when to skip Next.js for your API entirely, plus a decision framework." />
+    <meta name="twitter:title" content="Next.js vs REST API: Built-in Routes or Separate Backend?" />
+    <meta name="twitter:description" content="Next.js built-in API routes vs a separate REST API backend. Learn when each makes sense, how Route Handlers and Server Actions fit in, and where GitHub Actions doesn't belong." />
     <meta name="twitter:image" content="https://redsurgetechnology.com/images/blog/uploads/nextjs-api-routes-vs-route-handlers-vs-server-actions.webp" />
 
     <!-- Favicon -->
@@ -73,11 +73,11 @@
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "Next.js API Routes vs REST API vs Route Handlers vs Server Actions",
-        "description": "Compare Next.js API Routes, a separate REST API, Route Handlers, and Server Actions. Includes when to skip Next.js for your API entirely, plus a decision framework.",
+        "headline": "Next.js vs REST API: Built-in Routes or Separate Backend?",
+        "description": "Next.js built-in API routes vs a separate REST API backend. Learn when each makes sense, how Route Handlers and Server Actions fit in, and where GitHub Actions doesn't belong.",
         "url": "https://redsurgetechnology.com/blog/nextjs-api-routes-vs-route-handlers-vs-server-actions",
         "datePublished": "2026-10-08T10:00:00.000Z",
-        "dateModified": "2026-11-23T10:00:00.000Z",
+        "dateModified": "2026-12-01T10:00:00.000Z",
         "keywords": "Next.js, API, Server Actions, Web Development, JavaScript",
         "articleSection": "JavaScript",
         "timeRequired": "PT15M",
@@ -145,10 +145,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is Next.js API Routes the same as REST API?",
+          "name": "Should I use Next.js or a separate REST API?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. \"Next.js API Routes\" is a specific pattern for defining API endpoints inside a Next.js project (files in `pages/api` or `app/api`). \"REST API\" is a general architectural style. You can build a REST API _using_ Next.js API Routes, but you can also build a REST API in Express, Fastify, NestJS, Django, or Laravel. The question \"Next.js API Routes vs REST API\" usually means \"should I use Next.js built-in routes or a separate REST API service?\"—which is the question answered at the top of this post."
+            "text": "Use Next.js built-in routes when your API is primarily for your own frontend, your team is small, and you don't need independent scaling. Use a separate REST API when your API serves multiple clients (iOS, Android, third parties), when you need independent scaling, or when you need a non-JavaScript backend."
           }
         },
         {
@@ -157,6 +157,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Next.js Route Handlers (App Router) and API Routes (Pages Router) can serve standard REST endpoints over HTTP. Many teams use Next.js as their entire backend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between Next.js API Routes and a REST API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\"Next.js API Routes\" is a specific pattern for defining API endpoints inside a Next.js project. \"REST API\" is a general architectural style. You can build a REST API _using_ Next.js API Routes, or you can build one in Express, Fastify, NestJS, Django, or Laravel."
           }
         },
         {
@@ -230,7 +238,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Next.js API Routes vs REST API vs Route Handlers vs Server Actions",
+          "name": "Next.js vs REST API: Should You Build a Separate Backend?",
           "item": "https://redsurgetechnology.com/blog/nextjs-api-routes-vs-route-handlers-vs-server-actions"
         }
       ]
@@ -294,7 +302,7 @@
     <!-- Banner -->
 <div id="banner-712">
   <div class="cs-container">
-    <h1 class="cs-int-title">Next.js API Routes vs REST API vs Route Handlers vs Server Actions</h1>
+    <h1 class="cs-int-title">Next.js vs REST API: Should You Build a Separate Backend?</h1>
   </div>
   <picture class="cs-background">
     <source media="(max-width: 600px)" srcset="/images/banner_bg_red-360w.webp" type="image/webp" fetchpriority="high" />
@@ -317,7 +325,7 @@
           <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
         </li>
         <li class="cs-breadcrumb-item cs-breadcrumb-current" aria-current="page">
-          Next.js API Routes vs REST API vs Route Handlers vs Server Actions
+          Next.js vs REST API: Should You Build a Separate Backend?
         </li>
       </ol>
     </nav>
@@ -337,7 +345,7 @@
       /images/blog/uploads/nextjs-api-routes-vs-route-handlers-vs-server-actions-800.webp 800w
     "
     sizes="(max-width: 1024px) 92vw, 800px"
-    alt="Next.js API Routes vs REST API vs Route Handlers vs Server Actions - Red Surge Technology Blog"
+    alt="Next.js vs REST API: Should You Build a Separate Backend? - Red Surge Technology Blog"
     width="1280"
     height="720"
   />
@@ -345,8 +353,8 @@
           <div>
             
         <div class="cs-post-meta" itemscope itemtype="https://schema.org/BlogPosting">
-          <meta itemprop="headline" content="Next.js API Routes vs REST API vs Route Handlers vs Server Actions" />
-          <meta itemprop="description" content="Compare Next.js API Routes, a separate REST API, Route Handlers, and Server Actions. Includes when to skip Next.js for your API entirely, plus a decision framework." />
+          <meta itemprop="headline" content="Next.js vs REST API: Built-in Routes or Separate Backend?" />
+          <meta itemprop="description" content="Next.js built-in API routes vs a separate REST API backend. Learn when each makes sense, how Route Handlers and Server Actions fit in, and where GitHub Actions doesn't belong." />
           <meta itemprop="url" content="https://redsurgetechnology.com/blog/nextjs-api-routes-vs-route-handlers-vs-server-actions" />
 
           <!-- Published date -->
@@ -367,7 +375,7 @@
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
-            <span>Updated: <time itemprop="dateModified" datetime="2026-11-23T10:00:00.000Z">Nov 23, 2026</time></span>
+            <span>Updated: <time itemprop="dateModified" datetime="2026-12-01T10:00:00.000Z">Dec 01, 2026</time></span>
           </div>
 
           <!-- Author -->
@@ -410,47 +418,17 @@
         </div>
           </div>
           <div class="cs-post-content">
-            <p>There are two questions developers ask when they start thinking about APIs in Next.js. The first is &quot;should I use Next.js at all or build a separate REST API?&quot; The second is &quot;within Next.js, which pattern should I use—API Routes, Route Handlers, or Server Actions?&quot;</p>
-<p>Most articles answer the second question. This post answers both, in that order.</p>
-<h2>First: should you use Next.js for your API at all?</h2>
-<p>Before choosing between Next.js API Routes, Route Handlers, and Server Actions, you need to decide whether Next.js should be your API layer at all. There are three options:</p>
-<ol>
-<li><strong>Use Next.js built-in routes</strong> (API Routes or Route Handlers) — one codebase, one deployment</li>
-<li><strong>Build a separate REST API</strong> (Express, Fastify, NestJS, Django, Laravel) — two codebases, two deployments</li>
-<li><strong>Use a BaaS platform</strong> (Supabase, Firebase) and talk to it directly from the client — no custom API</li>
-</ol>
-<p>Here&#39;s the tradeoff.</p>
-<p><strong>Use Next.js built-in routes when:</strong></p>
-<ul>
-<li>Your API is primarily for your own frontend</li>
-<li>Your team is small enough to benefit from a single codebase</li>
-<li>You don&#39;t need independent scaling for the API</li>
-<li>You want to share TypeScript types between client and server</li>
-<li>You&#39;re already deploying on Vercel or a similar platform</li>
-</ul>
-<p><strong>Use a separate REST API when:</strong></p>
-<ul>
-<li>Your API serves multiple clients (web, iOS, Android, third-party integrations)</li>
-<li>You need to scale the API independently from the frontend</li>
-<li>You have a team that specializes in backend (Node, Python, Go, Rust)</li>
-<li>You need a language other than JavaScript for the backend</li>
-<li>You need to deploy the API on infrastructure that Next.js can&#39;t run on</li>
-</ul>
-<p><strong>Use a BaaS (Supabase, Firebase) when:</strong></p>
-<ul>
-<li>Your data model is simple enough for a direct client-to-database connection</li>
-<li>You want to avoid writing API code entirely</li>
-<li>Row-level security (Supabase) or Security Rules (Firebase) are sufficient for authorization</li>
-<li>You don&#39;t need complex business logic on the server</li>
-</ul>
-<p>The most common mistake I see is teams building a separate REST API when Next.js routes would have been fine. The second most common is building everything in Next.js when a separate backend would have been the right call.</p>
-<p>The decision comes down to: <strong>how many clients, how much backend logic, and how specialized is your backend team?</strong></p>
-<p>If your answer is &quot;one client, modest backend logic, JS team&quot; → Next.js routes.</p>
-<p>If your answer is &quot;multiple clients, complex backend logic, specialized team&quot; → separate REST API.</p>
-<p>If your answer is &quot;one client, minimal backend logic, want to skip the backend&quot; → BaaS.</p>
-<h2>Second: which Next.js pattern to use?</h2>
-<p>If you&#39;ve decided to use Next.js for your API, you have three patterns.</p>
-<h3>Quick answer table</h3>
+            <p>If you&#39;ve searched <strong>&quot;next.js vs rest api&quot;</strong> or <strong>&quot;rest api vs next.js&quot;</strong>, you&#39;re asking a bigger question than &quot;which Next.js pattern should I use?&quot; You&#39;re asking whether Next.js should be your API layer at all, or whether you need a separate backend.</p>
+<p>That&#39;s the question this page answers first. Then it covers the Next.js-specific patterns — API Routes, Route Handlers, and Server Actions — for when you&#39;ve decided to keep the backend inside Next.js.</p>
+<h2>Next.js vs REST API: the decision</h2>
+<p>There are three options for your API layer. Each makes sense for different teams.</p>
+<p><strong>Option 1: Next.js built-in routes</strong> (API Routes or Route Handlers)
+One codebase, one deployment, shared TypeScript types between client and server.</p>
+<p><strong>Option 2: A separate REST API</strong> (Express, Fastify, NestJS, Django, Laravel, Go)
+Two codebases, two deployments, but independent scaling and language choices.</p>
+<p><strong>Option 3: A BaaS platform</strong> (Supabase, Firebase)
+No custom API code. Clients talk directly to the database with row-level security.</p>
+<h3>Quick decision table</h3>
 <table>
 <thead>
 <tr>
@@ -459,7 +437,79 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Do external clients (mobile apps, third parties, webhooks) need to call this?</td>
+<td>Is your API primarily for your own frontend?</td>
+<td><strong>Next.js routes</strong></td>
+</tr>
+<tr>
+<td>Is your team small and JS/TS-based?</td>
+<td><strong>Next.js routes</strong></td>
+</tr>
+<tr>
+<td>Do you need to share TypeScript types client-to-server?</td>
+<td><strong>Next.js routes</strong></td>
+</tr>
+<tr>
+<td>Do you serve multiple clients (iOS, Android, third parties)?</td>
+<td><strong>Separate REST API</strong></td>
+</tr>
+<tr>
+<td>Do you need independent API scaling?</td>
+<td><strong>Separate REST API</strong></td>
+</tr>
+<tr>
+<td>Do you need a non-JavaScript backend?</td>
+<td><strong>Separate REST API</strong></td>
+</tr>
+<tr>
+<td>Is your data model simple and mostly CRUD?</td>
+<td><strong>BaaS platform</strong></td>
+</tr>
+</tbody></table>
+<h3>Use Next.js built-in routes when:</h3>
+<ul>
+<li>Your API is primarily for your own frontend</li>
+<li>Your team is small enough to benefit from a single codebase</li>
+<li>You don&#39;t need independent scaling for the API</li>
+<li>You want to share TypeScript types between client and server</li>
+<li>You&#39;re already deploying on Vercel or a similar platform</li>
+</ul>
+<h3>Use a separate REST API when:</h3>
+<ul>
+<li>Your API serves multiple clients (web, iOS, Android, third-party integrations)</li>
+<li>You need to scale the API independently from the frontend</li>
+<li>You have a team that specializes in backend (Node, Python, Go, Rust)</li>
+<li>You need a language other than JavaScript for the backend</li>
+<li>You need to deploy the API on infrastructure that Next.js can&#39;t run on</li>
+</ul>
+<h3>Use a BaaS (Supabase, Firebase) when:</h3>
+<ul>
+<li>Your data model is simple enough for a direct client-to-database connection</li>
+<li>You want to avoid writing API code entirely</li>
+<li>Row-level security (Supabase) or Security Rules (Firebase) are sufficient for authorization</li>
+<li>You don&#39;t need complex business logic on the server</li>
+</ul>
+<p>The most common mistake I see is teams building a separate REST API when Next.js routes would have been fine. The second most common is building everything in Next.js when a separate backend would have been the right call. If you want to compare those platforms in detail, see our <a href="/blog/supabase-vs-firebase">Supabase vs Firebase</a> guide.</p>
+<h3>What a separate REST API actually looks like</h3>
+<p>If you go the separate-API route, the shape of the project is different from Next.js:</p>
+<pre><code>my-app/
+├── apps/
+│   ├── web/          # Next.js frontend
+│   └── api/          # Express/Fastify/NestJS backend
+├── packages/
+│   └── shared-types/ # TypeScript types shared between them
+</code></pre>
+<p>You deploy the two separately. The frontend fetches from <code>https://api.yourapp.com/v1/*</code>. You need CORS configuration, separate authentication (usually JWTs), and a shared types package so the frontend knows what the API returns. It&#39;s more infrastructure but gives you independent scaling and the freedom to swap either side.</p>
+<h2>If you&#39;re staying on Next.js: which pattern?</h2>
+<p>Once you&#39;ve decided Next.js is your API layer, you have three patterns. Here&#39;s the quick answer.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>If yes →</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Do external clients (mobile, third parties, webhooks) need to call this?</td>
 <td><strong>Route Handler</strong></td>
 </tr>
 <tr>
@@ -477,7 +527,7 @@
 </tbody></table>
 <p>The rule most teams land on: <strong>Route Handlers for anything that looks like an API. Server Actions for anything that looks like a form.</strong></p>
 <h3>API Routes (Pages Router)</h3>
-<p>The original Next.js API pattern. Files in <code>pages/api/*.ts</code> become endpoints. Each file exports a single default handler that receives Node&#39;s <code>req</code> and <code>res</code> objects.</p>
+<p>The original Next.js API pattern. Files in <code>pages/api/*.ts</code> become endpoints. Each file exports a single default handler that receives Node&#39;s <code>req</code> and <code>res</code>.</p>
 <pre><code class="language-javascript">// pages/api/users.js
 export default function handler(req, res) {
   if (req.method === &quot;GET&quot;) {
@@ -487,10 +537,10 @@ export default function handler(req, res) {
   }
 }
 </code></pre>
-<p><strong>Status:</strong> Legacy. Still works. Won&#39;t get new features. Only available in the Pages Router.</p>
+<p><strong>Status:</strong> Legacy. Still works, won&#39;t get new features. Pages Router only.</p>
 <p><strong>When to use:</strong> You&#39;re maintaining a Pages Router project and it&#39;s working.</p>
 <h3>Route Handlers (App Router)</h3>
-<p>The App Router equivalent, and the modern HTTP primitive. Files in <code>app/api/*/route.ts</code> export named functions per HTTP method, using Web Platform <code>Request</code> and <code>Response</code>.</p>
+<p>The App Router equivalent. Files in <code>app/api/*/route.ts</code> export named functions per HTTP method, using Web Platform <code>Request</code> and <code>Response</code>.</p>
 <pre><code class="language-javascript">// app/api/users/route.ts
 export async function GET() {
   return Response.json({ users: [] });
@@ -502,7 +552,7 @@ export async function POST(request) {
 }
 </code></pre>
 <p><strong>Status:</strong> Current. Recommended for all new projects.</p>
-<p><strong>When to use:</strong> You need a real HTTP endpoint—webhooks, public APIs, streaming responses, anything external clients need to call.</p>
+<p><strong>When to use:</strong> You need a real HTTP endpoint — webhooks, public APIs, streaming responses, anything external clients need to call.</p>
 <p>A canonical Route Handler for a Stripe webhook:</p>
 <pre><code class="language-javascript">// app/api/webhooks/stripe/route.ts
 export async function POST(request) {
@@ -517,7 +567,7 @@ export async function POST(request) {
 }
 </code></pre>
 <h3>Server Actions</h3>
-<p>Not API routes at all. Functions marked with <code>&#39;use server&#39;</code> that run on the server and are called directly from React components. No fetch, no URL, no JSON.</p>
+<p>Not API routes at all. Functions marked with <code>&#39;use server&#39;</code> that run on the server and are called directly from React components.</p>
 <pre><code class="language-javascript">// app/actions.ts
 &quot;use server&quot;;
 
@@ -541,8 +591,8 @@ export function UserForm() {
 }
 </code></pre>
 <p><strong>Status:</strong> Current. Recommended for mutations from your own UI.</p>
-<p><strong>When to use:</strong> Form submissions, button-triggered mutations, and optimistic updates—anything called from your own React components that isn&#39;t an HTTP endpoint.</p>
-<h2>The full comparison</h2>
+<p><strong>When to use:</strong> Form submissions, button-triggered mutations, optimistic updates.</p>
+<h2>The full pattern comparison</h2>
 <table>
 <thead>
 <tr>
@@ -596,27 +646,29 @@ export function UserForm() {
 </tr>
 </tbody></table>
 <p>The row that drives most decisions is <strong>External Access</strong>. Route Handlers expose a URL any client can call. Server Actions don&#39;t. That single difference drives 90% of the decision-making.</p>
-<h2>Why Server Actions work without JavaScript</h2>
-<p>One of the underrated advantages of Server Actions is progressive enhancement. A form using <code>&lt;form action={serverAction}&gt;</code> submits via standard HTTP POST if JavaScript fails to load. The action still runs.</p>
+<h2>Progressive enhancement: Server Actions work without JS</h2>
+<p>A form using <code>&lt;form action={serverAction}&gt;</code> submits via standard HTTP POST if JavaScript fails to load. The action still runs.</p>
 <p>Route Handlers and API Routes require client-side JavaScript. If JS fails, the form does nothing.</p>
-<p>This matters for accessibility, for unreliable networks, and for users on older devices. It&#39;s a free improvement that most teams don&#39;t think about until they need it.</p>
+<p>This matters for accessibility, unreliable networks, and older devices. It&#39;s free, and most teams don&#39;t think about it until they need it.</p>
 <h2>Common mistakes</h2>
 <p><strong>Using Server Actions for data fetching.</strong> Server Actions are always POST and never cached. Use Server Components for reads and Route Handlers for cached GETs.</p>
 <p><strong>Using API Routes on the App Router.</strong> API Routes only work in Pages Router. Use Route Handlers.</p>
-<p><strong>Trying to call Server Actions from a mobile app.</strong> Server Actions don&#39;t expose a stable public URL. External clients need Route Handlers.</p>
-<p><strong>Forgetting to revalidate after mutations.</strong> Server Actions don&#39;t automatically invalidate cached pages. Call <code>revalidatePath</code> or <code>revalidateTag</code> after mutations.</p>
+<p><strong>Trying to call Server Actions from a mobile app.</strong> Server Actions don&#39;t expose a stable public URL. External clients need Route Handlers — or, if you&#39;re serving mobile apps plus web, consider a separate REST API entirely.</p>
+<p><strong>Forgetting to revalidate after mutations.</strong> Server Actions don&#39;t automatically invalidate cached pages. Call <code>revalidatePath</code> or <code>revalidateTag</code>.</p>
 <p><strong>Building a separate REST API for a single Next.js frontend.</strong> You&#39;re paying for infrastructure and deployment complexity you don&#39;t need. Start with Next.js routes; extract later if you have a reason.</p>
 <p><strong>Not validating input in Server Actions.</strong> Server Actions receive <code>FormData</code> from the client. Never trust it. Validate everything server-side with Zod or Valibot.</p>
 <h2>A real story: rewriting an API-first form with Server Actions</h2>
-<p>A few months ago, I worked on a Next.js app that had been built with the Pages Router. Every form submission followed the same pattern: client-side fetch to an API Route, a handler that validated and saved the data, and a client-side state update to show the result. Each form had a custom loading hook, each API Route had manual request parsing.</p>
+<p>A few months ago, I worked on a Next.js app built with the Pages Router. Every form submission followed the same pattern: client-side fetch to an API Route, a handler that validated and saved the data, and a client-side state update to show the result. Each form had a custom loading hook, each API Route had manual request parsing.</p>
 <p>We migrated to the App Router and replaced the API Routes with Server Actions. A form that had been 120 lines across two files became 40 lines in one. Loading state was handled by <code>useFormStatus</code>. Error handling was the action&#39;s return value. Optimistic updates came free with <code>useOptimistic</code>.</p>
 <p>The part that surprised me most: progressive enhancement worked out of the box. With the old API Route approach, if JavaScript failed to load, the form did nothing. With Server Actions, the form submitted and the action ran.</p>
-<p>We didn&#39;t eliminate Route Handlers entirely. The Stripe webhook stayed a Route Handler. The public API for our mobile app stayed Route Handlers. But the internal mutations—the forms, the buttons—moved to Server Actions. The codebase got smaller and the developer experience got better.</p>
+<p>We didn&#39;t eliminate Route Handlers entirely. The Stripe webhook stayed a Route Handler. The public API for our mobile app stayed Route Handlers. But the internal mutations moved to Server Actions. The codebase got smaller.</p>
 <h2>Frequently asked questions</h2>
-<h3>Is Next.js API Routes the same as REST API?</h3>
-<p>No. &quot;Next.js API Routes&quot; is a specific pattern for defining API endpoints inside a Next.js project (files in <code>pages/api</code> or <code>app/api</code>). &quot;REST API&quot; is a general architectural style. You can build a REST API <em>using</em> Next.js API Routes, but you can also build a REST API in Express, Fastify, NestJS, Django, or Laravel. The question &quot;Next.js API Routes vs REST API&quot; usually means &quot;should I use Next.js built-in routes or a separate REST API service?&quot;—which is the question answered at the top of this post.</p>
+<h3>Should I use Next.js or a separate REST API?</h3>
+<p>Use Next.js built-in routes when your API is primarily for your own frontend, your team is small, and you don&#39;t need independent scaling. Use a separate REST API when your API serves multiple clients (iOS, Android, third parties), when you need independent scaling, or when you need a non-JavaScript backend.</p>
 <h3>Can I use Next.js as a REST API?</h3>
 <p>Yes. Next.js Route Handlers (App Router) and API Routes (Pages Router) can serve standard REST endpoints over HTTP. Many teams use Next.js as their entire backend.</p>
+<h3>What&#39;s the difference between Next.js API Routes and a REST API?</h3>
+<p>&quot;Next.js API Routes&quot; is a specific pattern for defining API endpoints inside a Next.js project. &quot;REST API&quot; is a general architectural style. You can build a REST API <em>using</em> Next.js API Routes, or you can build one in Express, Fastify, NestJS, Django, or Laravel.</p>
 <h3>When should I use a separate REST API instead of Next.js?</h3>
 <p>When your API serves multiple clients (web + iOS + Android + third-party integrations), when you need independent scaling, when you need a non-JavaScript backend, or when your backend team is specialized enough to warrant its own codebase.</p>
 <h3>What&#39;s the difference between API Routes and Route Handlers?</h3>
@@ -641,6 +693,14 @@ export function UserForm() {
         <h3 class="cs-sidebar-heading">Recent Posts</h3>
         <ul class="cs-sidebar-list">
           
+          <li class="cs-sidebar-item">
+            <a href="/blog/playwright-vs-cypress-2026.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/playwright-vs-cypress-2026-100.webp"
+     alt="Playwright vs Cypress in 2026: Why Playwright Won (And When Cypress Still Makes Sense)" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Playwright vs Cypress in 2026: Why Playwright Won (And When Cypress Still Makes Sense)</span>
+            </a>
+          </li>
           <li class="cs-sidebar-item">
             <a href="/blog/nextjs-vs-vite-2026.html" class="cs-sidebar-link">
               <img class="cs-sidebar-thumb"
@@ -671,14 +731,6 @@ export function UserForm() {
      src="/images/blog/uploads/react-compiler-1-0-usememo-usecallback-100.webp"
      alt="React Compiler 1.0: Do You Still Need useMemo and useCallback?" width="80" height="60" loading="lazy" decoding="async" />
               <span class="cs-sidebar-title">React Compiler 1.0: Do You Still Need useMemo and useCallback?</span>
-            </a>
-          </li>
-          <li class="cs-sidebar-item">
-            <a href="/blog/tanstack-query-vs-swr-2026.html" class="cs-sidebar-link">
-              <img class="cs-sidebar-thumb"
-     src="/images/blog/uploads/tanstack-query-vs-swr-2026-100.webp"
-     alt="TanStack Query vs SWR in 2026: Which React Data-Fetching Library Wins?" width="80" height="60" loading="lazy" decoding="async" />
-              <span class="cs-sidebar-title">TanStack Query vs SWR in 2026: Which React Data-Fetching Library Wins?</span>
             </a>
           </li>
         </ul>
