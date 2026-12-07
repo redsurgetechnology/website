@@ -1,11 +1,12 @@
 ---
-title: "Best React Data Grid Libraries in 2026: AG Grid vs TanStack Table vs MUI DataGrid"
+title: "Best React Data Grid Libraries in 2026: Direct Answers to the 8 Questions Developers Ask"
 date: "2026-10-22T10:00:00.000Z"
-excerpt: "Comparing the best React data grid libraries for 2026. We break down AG Grid, TanStack Table, MUI DataGrid, and alternatives for financial apps, large datasets, and dashboards."
+excerpt: "Choosing a React data grid? This page answers the specific questions teams are searching for—AG Grid alternatives, healthcare accessibility, dashboards, and rebuilding table features across projects."
 cover_image: "/images/blog/uploads/best-react-data-grid-libraries-2026.webp"
-seo_title: "Best React Data Grid Libraries in 2026: AG Grid vs TanStack vs MUI"
-seo_description: "Compare AG Grid, TanStack Table, and MUI DataGrid for React. Learn pricing, performance, financial use cases, and how to integrate grids with charts for analytics dashboards."
+seo_title: "Best React Data Grid 2026: AG Grid Alternatives & Direct Answers"
+seo_description: "The best React data grid libraries in 2026, organized around the questions developers actually ask: AG Grid alternatives, accessible grids, dashboard integration, and pricing."
 author_name: "Collin Stewart"
+last_modified: "2026-12-07T10:00:00.000Z"
 tags:
   - React
   - Data Grid
@@ -13,214 +14,224 @@ tags:
   - TanStack Table
   - Web Development
 category: "Web Development"
-reading_time: 15
+reading_time: 16
 featured: false
 no_index: false
 ---
 
-Data grids are the workhorses of enterprise React applications. Dashboards, admin panels, financial blotters, CRM interfaces—they all rely on a grid to display, filter, sort, and edit tabular data. And unlike a chart library, where the choice mostly affects visuals, the grid you choose affects your architecture, your performance ceiling, and your licensing costs for years.
+Data grid choice is one of the highest-leverage decisions in an enterprise React application. It affects your architecture, your performance ceiling, your licensing costs, and—if you're building a design system—every other component downstream.
 
-The React data grid landscape in 2026 has three dominant players: AG Grid, TanStack Table, and MUI DataGrid. Each takes a fundamentally different approach. AG Grid is the feature-complete commercial product. TanStack Table is the headless logic library that gives you full control. MUI DataGrid is the Material Design-integrated option that fits neatly into the MUI ecosystem.
+But the questions developers actually search for are specific. Not "which grid is best" (that's too broad to answer) but "what are good AG Grid alternatives?" and "what UI libraries provide accessible data grids for healthcare?" and "how do I stop rebuilding table features across projects?"
 
-But the most common question I hear isn't "which is best?" It's "AG Grid is getting expensive—what alternatives are worth trying?" and "We need grids and charts to work together in an analytics dashboard—what are people using?" This guide answers both, compares the top options, and gives you a decision framework for your specific use case.
+This page answers those questions directly, then gives the full comparison for when you need it.
 
-## The Three Contenders at a Glance
+## The most common React data grid questions, answered
 
-Before diving into details, here's the one-sentence version of each.
+### "We keep rebuilding table features across projects. What UI component libraries could help?"
 
-- **AG Grid** — The most feature-complete grid on the market. Community edition is free (MIT); Enterprise starts at ~$999 per developer per year. Best for complex enterprise requirements.
-- **TanStack Table** — A headless table library. No UI, no rendering—just the logic for sorting, filtering, grouping, and pagination. Free (MIT). Best for teams that want full control over markup and styling.
-- **MUI DataGrid** — The Material UI-integrated grid. Community edition is free; Pro starts at $299/dev/year, Premium at $599/dev/year. Best for MUI-based applications that need a polished grid without building from scratch.
+You're describing the classic problem: every project starts with a fresh grid, and you rebuild sorting, filtering, pagination, row selection, and column resizing from scratch. The team burns weeks on table infrastructure instead of product features.
 
-If you've been working through our [React chart library comparison](/blog/react-chart-library-comparison), you know the charting landscape. Data grids are a different category, but they often live side by side with charts in the same dashboards. This post covers both the grid choice and the grid-plus-chart integration patterns.
+**The answer: build a shared internal grid component on top of a headless library.** TanStack Table is designed for exactly this. It gives you the logic (sorting, filtering, grouping, pagination, column resizing, row selection) without imposing UI. You build the UI once, package it as an internal library, and reuse it across projects.
 
-## AG Grid: The Feature-Complete Heavyweight
+If you don't want to build the UI, use **AG Grid Community** or **MUI DataGrid Community**. They give you a working grid out of the box, but you lose the design-system flexibility that a headless approach gives you.
 
-AG Grid is the default answer to "which data grid should we use?" for good reason. It's been in development for over a decade, supports React, Angular, Vue, and vanilla JS, and has the deepest feature set of any grid on the market.
+The wrong answer: adopting a different commercial grid per project. That creates fragmentation, inconsistent UX, and licensing overhead.
 
-### What it does well
+### "What are good alternatives to AG Grid for enterprise applications?"
 
-- **Enterprise features.** Pivoting, row grouping with aggregation, master-detail views, tree data, integrated charts, Excel export, clipboard, range selection. These aren't add-ons—they're core parts of the Enterprise edition.
-- **Row models.** Client-side, infinite, viewport, and server-side row models. The server-side model lazy-loads data from your backend, which is essential for large datasets.
-- **Performance.** Row and column virtualization keep the DOM focused on the visible viewport. AG Grid handles tens of thousands of rows smoothly in the client-side model.
-- **Mature ecosystem.** Deep documentation, active community, framework bindings for every major framework.
+The honest answer depends on why you're leaving AG Grid. Three reasons, three answers:
 
-### What to watch out for
+**You're leaving because of cost.** The main AG Grid competitors are:
 
-The pricing is the most common complaint. AG Grid Community is free (MIT), but the features most enterprise teams need—pivoting, grouping, integrated charts—are locked behind the Enterprise license. As of 2026, AG Grid Enterprise starts at **$999 per developer** for a single application, with the Enterprise Bundle (Grid + Charts) at **$1,498 per developer**. For a team of five developers, that's roughly $5,000 per year before volume discounts.
+- **TanStack Table** — free, headless, requires you to build the UI
+- **MUI DataGrid** — free community edition; Pro $299/dev/year, Premium $599/dev/year
+- **Glide Data Grid** — MIT, canvas rendering, excellent for large datasets
+- **RevoGrid** — MIT, handles 1M+ rows efficiently
 
-The bundle size is also substantial. AG Grid Community is roughly 200KB+ gzipped, which is heavier than headless alternatives[reference:1]. And the API, while powerful, has a learning curve—the configuration surface is enormous.
+**You're leaving because of feature gaps.** If AG Grid doesn't do what you need, look at **Syncfusion** (integrated charts, Microsoft Project-style experiences) or **Ignite UI** (65+ chart types including financial). Both are commercial but include tighter grid-chart integration.
 
-### When to choose AG Grid
+**You're leaving because of performance.** AG Grid is fast but canvas-based libraries scale higher. **Glide Data Grid** and **RevoGrid** both handle millions of cells. For trading and real-time, **@askturret/grid** offers Worker and WASM engines for 60fps streaming.
 
-Choose AG Grid when your requirements genuinely include enterprise features: pivoting, row grouping with aggregation, master-detail views, integrated charts, or Excel-like range selection and clipboard. If you're paying for Enterprise but only using sorting, filtering, and export, you're overpaying. As the CoreUI comparison puts it: "AG Grid Enterprise is the most feature-complete data grid on the market. If your requirements include pivoting, row grouping with aggregation, master-detail views, integrated charts, or tree data at enterprise scale, AG Grid Enterprise is the safest choice"[reference:2].
+The most common outcome: teams move from AG Grid Enterprise to **TanStack Table + a custom UI** when they only need basic features, or to **MUI DataGrid Pro** when they want polished defaults at a lower price.
 
-## TanStack Table: The Headless Powerhouse
+### "What UI libraries provide accessible data grids for healthcare applications?"
 
-TanStack Table (formerly React Table) takes the opposite approach. It's not a grid component—it's a headless table library. It provides the logic for sorting, filtering, grouping, pagination, column resizing, and row selection, but it ships zero UI. You bring your own markup, your own styles, and your own rendering.
+Accessibility in data grids is non-trivial. Healthcare applications often fall under WCAG 2.2 AA requirements and HIPAA-adjacent accessibility mandates. Grids must be keyboard-navigable, announce row/column changes to screen readers, and support non-mouse interaction for every operation.
 
-### What it does well
+The libraries with the strongest accessibility story:
 
-- **Full control.** You own every pixel. TanStack Table doesn't render anything—it gives you the state and the handlers, and you render the table however you want.
-- **Tree-shakable features.** TanStack Table V9 introduced a tree-shakable feature architecture. A small table can start at around 5KB, and you import only the features you need[reference:3].
-- **Fine-grained reactivity.** V9 moves state and options behind reactive primitives, so updates stay within the scopes that consume them. This means fewer re-renders and better performance in large tables[reference:4].
-- **Memory efficiency.** V9 uses dramatically less memory than V8 in large tables because row, column, cell, and header APIs live on shared prototypes instead of every object instance[reference:5].
-- **Framework support.** React, Vue, Solid, Svelte, and vanilla JS. The same core logic works across frameworks.
+- **AG Grid Community/Enterprise** — ARIA-compliant grid patterns, documented keyboard navigation, screen reader support out of the box.
+- **MUI DataGrid** — Material Design's accessibility patterns are baked in, including focus management and keyboard interaction.
+- **Syncfusion React Data Grid** — WAI-ARIA best practices, comprehensive keyboard support, documented for compliance-heavy industries.
 
-### What to watch out for
+Avoid TanStack Table for healthcare without significant accessibility work. Because it's headless, you're responsible for implementing ARIA roles, keyboard navigation, and screen reader announcements yourself. It's doable, but it's weeks of work.
 
-Because TanStack Table is headless, **you have to build the UI yourself**. That means cell rendering, virtualization, inline editing, keyboard navigation, and accessibility are all your responsibility. For a simple table, this is fine. For an enterprise grid with complex interactions, it's a significant investment. The Qiita comparison notes that teams that build everything from scratch with TanStack Table often spend months implementing cell editing and virtual scrolling[reference:6].
+If your healthcare app needs the strictest compliance, **AG Grid Enterprise** or **Syncfusion** are the safest choices. Their accessibility is audited and documented, which is worth more than a lower license fee when you're facing a compliance audit.
 
-You'll also need a virtualizer. TanStack Table doesn't include virtualization—it pairs with TanStack Virtual or another virtualizer. And features like Excel-like range selection, clipboard, and fill handle are app-built, not built-in[reference:7].
+### "What are the best data grid libraries for web applications?"
 
-### When to choose TanStack Table
+The generic answer, ranked by use case:
 
-Choose TanStack Table when you want full control over the look and behavior of your grid, when you're building a design system where the grid must match a specific visual language, or when you need a lightweight table for a simple use case and don't want to pay for features you won't use. It's also the right choice for teams that are comfortable building UI primitives and want to avoid vendor lock-in.
+- **For most teams**: **TanStack Table** (headless) or **MUI DataGrid** (polished UI)
+- **For enterprise with budget**: **AG Grid Enterprise**
+- **For MUI applications**: **MUI DataGrid** Pro
+- **For very large datasets**: **Glide Data Grid** or **RevoGrid**
+- **For financial/trading**: **@askturret/grid** or **@deepbratt55/db-grid**
+- **For integrated grid + chart**: **Syncfusion** or **Ignite UI**
 
-If you've been following our [CSS Modules vs Tailwind](/blog/css-modules-vs-tailwind) comparison, you know that styling approach matters. TanStack Table is compatible with either—it doesn't care how you style, because it doesn't render anything.
+There's no single "best" grid. The right one depends on your data volume, licensing constraints, accessibility requirements, and whether you're building a design system.
 
-## MUI DataGrid: The Material Design Option
+### "How do I integrate grids and charts in a React analytics dashboard?"
 
-MUI DataGrid is the grid component from the Material UI ecosystem. It's a full-featured grid with a polished default UI, and it integrates seamlessly with other MUI components.
+This is a common architectural challenge. Three approaches, from most flexible to most integrated:
 
-### What it does well
+**Option 1: Independent grid and chart, shared state.** Use your chosen grid and your chosen chart library separately. Share selected/filtered data through React state. Most teams do this.
 
-- **Polished defaults.** The grid looks professional out of the box, with Material Design styling, hover states, and interactions.
-- **MUI integration.** If your app already uses MUI components, the DataGrid fits naturally. Theming, spacing, and typography are consistent.
-- **Virtualization.** Row and column virtualization are built in, so the grid handles large datasets efficiently.
-- **Tiered pricing.** Community edition is free; Pro is **$299/dev/year**; Premium is **$599/dev/year**[reference:8]. That's significantly cheaper than AG Grid Enterprise.
+**Option 2: Grid with built-in chart integration.** Syncfusion and Ignite UI offer grids where you select data and generate charts directly. Faster to build, vendor-locked.
 
-### What to watch out for
+**Option 3: Headless grid + headless chart.** TanStack Table for grid logic, visx or D3 for charts. Maximum flexibility, maximum work.
 
-MUI DataGrid is React-only. If your team spans frameworks, that's a constraint. The performance is good on small datasets—the Telerik benchmark found MUI is faster than AG Grid for basic grids under 5,000 rows without virtualization[reference:9]. But at very large scale, it falls behind specialized grids. The same benchmark found that when virtualization is enabled for large datasets, KendoReact consistently outperforms both MUI and AG Grid, rendering 1 million rows in under 1 second versus 5+ seconds for the others[reference:10].
+For most teams, **Option 1** is the right balance. Use the best grid for your needs, the best chart library for your needs, and connect them with shared state. See our [best React chart library for dashboards](/blog/best-react-chart-library-for-dashboards-2026) guide for the chart side.
 
-The Pro and Premium tiers unlock features like column pinning, row reordering, and advanced filtering. If you need those features, the pricing is still reasonable compared to AG Grid.
+### "Is AG Grid worth the cost?"
 
-### When to choose MUI DataGrid
+**AG Grid Enterprise is worth it if** you use the enterprise features: pivoting, row grouping with aggregation, master-detail views, tree data, integrated charts, Excel export, clipboard, range selection. If you're using two or more of those, Enterprise is justified.
 
-Choose MUI DataGrid when your application already uses Material UI, when you want a polished grid without building the UI from scratch, and when your dataset size is in the thousands rather than millions. It's the pragmatic middle ground between AG Grid's feature depth and TanStack Table's flexibility.
+**AG Grid Enterprise is not worth it if** you only use sorting, filtering, column resizing, and export. Those are all in the free Community edition.
 
-## The Alternatives Worth Considering
+The license is **$999 per developer per year** for the Grid alone, **$1,498** for the Grid + Charts bundle. For a team of five developers, that's roughly $5,000/year before volume discounts.
 
-If AG Grid's pricing is the concern, or if you have specialized requirements like financial trading or massive datasets, here are the alternatives worth evaluating.
+Before renewing, audit which Enterprise features you actually use. Teams routinely pay for Enterprise while only using Community-level functionality.
 
-### Glide Data Grid: Canvas-Based Performance
+### "TanStack Table vs AG Grid — which is better?"
 
-Glide Data Grid is an open-source (MIT) React data grid that uses canvas rendering instead of DOM nodes. This makes it dramatically faster for large datasets—it can handle millions of cells smoothly. It supports cell range selection, copy-paste, and inline editing out of the box.
+**Different tools for different problems:**
 
-**When to choose it:** You need high-performance rendering for large datasets and want an open-source alternative to AG Grid. The canvas rendering is a different architecture, so styling and customization work differently than DOM-based grids.
+**AG Grid** is a complete grid component. You install it, configure it, and it works. Feature-complete, polished, but heavy (~200KB+ gzipped) and license-restricted beyond Community.
 
-### RevoGrid: Millions of Cells, Open Source
+**TanStack Table** is a headless library. You get the logic, you build the UI. Lighter (~5KB tree-shaken), fully free (MIT), but you're responsible for every visual and interaction detail.
 
-RevoGrid is a React data grid that renders 1M+ rows and millions of cells efficiently, with virtualization keeping the DOM focused on the visible viewport. It's MIT-licensed and follows WAI-ARIA best practices for accessibility[reference:11].
+Choose AG Grid when you want a working grid faster. Choose TanStack Table when you want full control over the design system or you're building a shared internal component library.
 
-**When to choose it:** You need to handle very large datasets without paying for a commercial license. It's a strong open-source alternative for performance-critical grids.
+### "What grid handles the most data?"
 
-### @askturret/grid: Built for Trading and Real-Time Data
+**Glide Data Grid** and **RevoGrid** both handle millions of cells. They use canvas rendering and virtualization to keep performance smooth. If you're rendering 1M+ rows interactively, these are the serious options.
 
-@askturret/grid is a newer library specifically designed for trading and real-time workloads. It offers three engines—Worker, WASM, and pure JS—that you can pick based on your workload. The Worker engine handles real-time streaming with non-blocking updates at 60fps. The WASM engine uses Rust + trigram indexing for instant filtering on 1M+ rows[reference:12].
+AG Grid handles tens of thousands of rows smoothly in client-side mode. For millions, you need the server-side row model.
 
-It also includes trading-specific components: `<OrderBook />`, `<TimeSales />`, `<PositionLadder />`, and `<TopMovers />`[reference:13]. For financial applications, this is a significant out-of-the-box advantage.
+## The full comparison
 
-**When to choose it:** You're building a trading dashboard or any application with real-time data streams and need guaranteed 60fps performance. It's MIT-licensed and built specifically for this use case.
+Here's the landscape, organized by what matters.
 
-### Syncfusion and Ignite UI: Grid + Chart Integration
+### Quick answer table
 
-If your primary need is grids and charts working together in the same dashboard, Syncfusion and Ignite UI are worth evaluating.
+| Your situation                        | Use this                               |
+| ------------------------------------- | -------------------------------------- |
+| **Most new projects**                 | **TanStack Table** or **MUI DataGrid** |
+| **Enterprise features with budget**   | **AG Grid Enterprise**                 |
+| **MUI application**                   | **MUI DataGrid**                       |
+| **Very large datasets (1M+ rows)**    | **Glide Data Grid** or **RevoGrid**    |
+| **Financial/trading**                 | **@askturret/grid**                    |
+| **Integrated grid + chart**           | **Syncfusion** or **Ignite UI**        |
+| **Shared internal component library** | **TanStack Table**                     |
+| **Healthcare / compliance-heavy**     | **AG Grid** or **Syncfusion**          |
 
-**Syncfusion** offers a React Data Grid with integrated charts. You can select records in the grid and generate a chart directly from the selection—bar, column, line, area, pie, or scatter. The charts can be exported as PDF, image, or Excel files, which is useful for reporting[reference:14].
+### Detailed comparison
 
-**Ignite UI for React** is a complete library with high-performance grids and 65+ chart types, including financial/stock charts. The components are designed to work together in dashboards[reference:15].
+| Dimension                | AG Grid                              | TanStack Table        | MUI DataGrid                                   | Glide Data Grid    | RevoGrid          |
+| ------------------------ | ------------------------------------ | --------------------- | ---------------------------------------------- | ------------------ | ----------------- |
+| **License**              | Community free; Enterprise ~$999/dev | MIT (free)            | Community free; Pro $299/dev; Premium $599/dev | MIT (free)         | MIT (free)        |
+| **Rendering**            | DOM (virtualized)                    | Headless (you render) | DOM (virtualized)                              | Canvas             | DOM (virtualized) |
+| **Bundle size**          | ~200KB+                              | ~5KB+ (tree-shaken)   | Moderate                                       | Small              | Minimal           |
+| **Inline editing**       | Built-in                             | App-built             | Built-in (Pro+)                                | Built-in           | Built-in          |
+| **Range selection**      | Enterprise                           | App-built             | Premium                                        | Built-in           | Built-in          |
+| **Pivoting**             | Enterprise                           | App-built             | Premium                                        | No                 | No                |
+| **Integrated charts**    | Enterprise                           | No                    | No                                             | No                 | No                |
+| **Accessibility (ARIA)** | Strong                               | App-built             | Strong                                         | Moderate           | Strong            |
+| **Best for**             | Enterprise features                  | Full control          | MUI apps                                       | Canvas performance | Large datasets    |
 
-Both are commercial suites with quote-based pricing (Syncfusion offers a free community license for small teams). They're heavier than standalone grids, but the integration between grid and chart can save significant development time if you're building a dashboard where both are central.
+## The three libraries you'll actually choose between
 
-### For Financial and Trading Applications
+If you're starting fresh and don't have MUI or an existing design system, the realistic choices come down to three.
 
-If you're building a financial or trading application, the grid requirements are different: real-time updates, low latency, high-frequency data, and often specialized components like order books and position ladders.
+### TanStack Table — for teams that want control
 
-Beyond @askturret/grid, **@deepbratt55/db-grid** is an MIT-licensed Excel-like React data grid designed for trading blotters and finance workbooks. It supports formulas, clipboard, fill handle, sparklines, grouping, pivot, tree data, and server-side row models[reference:16].
+Best when: you're building a design system, you want a lightweight library, or you're willing to invest engineering time to build the UI.
 
-The general-purpose grids (AG Grid, TanStack Table, MUI DataGrid) can all be configured for financial use cases, but they don't include trading-specific components out of the box. If those components matter, the specialized libraries are worth evaluating.
+Not for: teams that need a working grid in a week, healthcare/compliance without accessibility expertise, or projects without dedicated frontend engineers.
 
-## Comparing the Top Options
+### MUI DataGrid — for MUI applications
 
-Here's how the main contenders compare on the dimensions that drive the decision.
+Best when: your app already uses Material UI, you want polished defaults, or you need a grid faster than TanStack Table allows.
 
-| Dimension             | AG Grid                              | TanStack Table        | MUI DataGrid                                   | Glide Data Grid    | RevoGrid          |
-| --------------------- | ------------------------------------ | --------------------- | ---------------------------------------------- | ------------------ | ----------------- |
-| **License**           | Community free; Enterprise ~$999/dev | MIT (free)            | Community free; Pro $299/dev; Premium $599/dev | MIT (free)         | MIT (free)        |
-| **Rendering**         | DOM (virtualized)                    | Headless (you render) | DOM (virtualized)                              | Canvas             | DOM (virtualized) |
-| **Bundle size**       | ~200KB+ (Community)                  | ~5KB+ (tree-shaken)   | Moderate                                       | Small              | Minimal           |
-| **Inline editing**    | Built-in                             | App-built             | Built-in (Pro+)                                | Built-in           | Built-in          |
-| **Range selection**   | Enterprise                           | App-built             | Premium                                        | Built-in           | Built-in          |
-| **Pivoting**          | Enterprise                           | App-built             | Premium                                        | No                 | No                |
-| **Integrated charts** | Enterprise                           | No                    | No                                             | No                 | No                |
-| **Best for**          | Enterprise features                  | Full control          | MUI apps                                       | Canvas performance | Large datasets    |
+Not for: applications that don't use MUI (the design integration is the whole point), or grid workloads past a few thousand rows.
 
-The most important row is **License**. TanStack Table and Glide Data Grid are fully free and open-source. AG Grid and MUI DataGrid have free tiers, but the features most teams need are paid. If budget is a constraint, the open-source options are worth serious consideration.
+### AG Grid — for enterprise requirements
 
-## How to Combine Grids with Charts in an Analytics Dashboard
+Best when: you genuinely need pivoting, row grouping, master-detail, or integrated charts, and you have the budget.
 
-The GSC signal mentioned a query that's already ranking at position 1: "we need grids and charts to work together in a react analytics dashboard—what are people using?" This is a common architectural challenge, and the answer depends on how tightly the grid and chart need to be coupled.
+Not for: teams that only need sorting and filtering (you're paying for features you don't use), or projects with tight bundle budgets.
 
-**Option 1: Independent grid and chart, shared state.** The simplest approach. Use your chosen grid library and your chosen chart library separately, and share the selected/filtered data through React state. When the user selects rows in the grid, update the chart's data. When the user brushes a range on the chart, filter the grid.
+## A real story: migrating from AG Grid to TanStack Table
 
-This is what most teams do, and it works well. You're not locked into a single vendor. You can use AG Grid for the grid and Recharts for the charts, or TanStack Table for the grid and visx for the charts. The integration is your code, which means it's flexible but also your responsibility to maintain.
+A team I worked with had been on AG Grid Enterprise for an internal analytics dashboard. The license was up for renewal, and the team was questioning the cost. They were using sorting, filtering, column resizing, and export—but not pivoting, grouping, or integrated charts.
 
-If you've been working through our [best React chart library for dashboards](/blog/best-react-chart-library-for-dashboards-2026) guide, you already have the chart side covered. The grid side is independent—the two communicate through shared state.
+We migrated to TanStack Table in about three weeks. The team built a custom grid UI on top of TanStack Table's logic, using their existing design system components. The result was a grid that looked exactly how they wanted, performed well for their dataset (about 20,000 rows), and eliminated the annual license cost.
 
-**Option 2: Grid with built-in chart integration.** Syncfusion and Ignite UI offer grids with integrated charts. You select data in the grid and generate a chart directly, without wiring up a separate chart library. This is faster to build but locks you into the vendor's ecosystem. The chart types are usually limited to the common ones (bar, line, area, pie, scatter), and customization is constrained by the vendor's API.
+The tradeoff was development time. The team spent those three weeks building cell rendering, virtualization, keyboard navigation, and accessibility—features AG Grid provided out of the box. But once built, the grid was theirs. No vendor lock-in, no renewals, no feature gates.
 
-**Option 3: Headless grid + headless chart.** Use TanStack Table for the grid logic and visx (or D3) for the chart rendering. You have full control over both, and the integration is entirely your code. This is the most flexible option but also the most work.
+The lesson: AG Grid Enterprise is worth the cost if you use the Enterprise features. If you don't, a headless library like TanStack Table can save money at the cost of engineering time.
 
-For most teams, **Option 1** is the right balance. Use the best grid for your needs and the best chart library for your needs, and connect them with shared state. The integration is straightforward: a `selectedRows` state, a `filteredData` state, and event handlers that update both.
+## Wrapping up
 
-If you're dealing with very large datasets in both the grid and the chart, the performance strategies from our [React charting library for large datasets](/blog/react-charting-library-for-large-datasets) guide apply to the grid as well. Virtualization, downsampling, and careful state management are the keys.
+The React data grid question doesn't have a universal answer. The right library depends on your data volume, licensing constraints, accessibility requirements, and whether you're building a shared component library.
 
-## A Decision Framework
+For most new projects: **TanStack Table** if you have the engineering capacity to build the UI, **MUI DataGrid** if you're in the MUI ecosystem, **AG Grid Community** if you want a working grid faster. For enterprise requirements: **AG Grid Enterprise** — but audit whether you actually need the paid features before committing to the license.
 
-Here's the decision tree I use when recommending a React data grid.
+If you're building an analytics dashboard, remember the grid and the chart are separate decisions. Choose the best tool for each, and connect them with shared state. Our [React charting library for large datasets](/blog/react-charting-library-for-large-datasets) and [React data visualization libraries](/blog/react-data-visualization-libraries) guides cover the chart side.
 
-**1. Do you need enterprise features (pivoting, row grouping, master-detail, integrated charts) and have the budget?**
-Yes → **AG Grid Enterprise**. It's the most feature-complete option, and the licensing cost is justified by the development time it saves.
+## Frequently asked questions
 
-**2. Are you building a Material UI application and want a polished grid without building from scratch?**
-Yes → **MUI DataGrid**. The Pro tier ($299/dev/year) is reasonable, and the MUI integration is seamless.
+### What's the best React data grid in 2026?
 
-**3. Do you want full control over the grid's look and behavior, and are you willing to build the UI?**
-Yes → **TanStack Table**. It's headless, free, and gives you complete control. Pair it with TanStack Virtual for virtualization.
+There's no single answer. TanStack Table is best for full control and shared internal libraries. MUI DataGrid is best for MUI applications. AG Grid Enterprise is best when you need pivoting, grouping, or integrated charts. Glide Data Grid and RevoGrid are best for millions of rows.
 
-**4. Do you need canvas-based performance for very large datasets?**
-Yes → **Glide Data Grid** or **RevoGrid**. Both are MIT-licensed and handle millions of cells.
+### What's the best AG Grid alternative?
 
-**5. Are you building a trading or real-time dashboard?**
-Yes → **@askturret/grid**. The Worker and WASM engines are built for real-time data, and the trading components are included.
+TanStack Table (free, headless, requires building UI) is the most common AG Grid Enterprise replacement. MUI DataGrid Pro ($299/dev/year) is a cheaper polished alternative. Glide Data Grid and RevoGrid are free options for very large datasets.
 
-**6. Do you need grids and charts tightly integrated in a single suite?**
-Yes → **Syncfusion** or **Ignite UI**. The integrated charts save development time, at the cost of vendor lock-in.
+### Is AG Grid free?
 
-For most React teams starting fresh, I recommend **TanStack Table** if you have the engineering capacity to build the UI, and **MUI DataGrid** or **AG Grid Community** if you want a working grid faster. If you need enterprise features, AG Grid Enterprise is the safest choice—but audit whether you actually need the paid features before committing to the license.
+AG Grid Community is free (MIT license) and covers sorting, filtering, column resizing, and basic features. AG Grid Enterprise (~$999/dev/year) adds pivoting, row grouping with aggregation, master-detail views, integrated charts, and clipboard/range selection.
 
-## A Real Story: Migrating from AG Grid to TanStack Table
+### Which data grid library is best for large datasets?
 
-A few months ago, I worked with a team that had been using AG Grid Enterprise for an internal analytics dashboard. The license was coming up for renewal, and the team was questioning the cost. They were using sorting, filtering, column resizing, and export—but not pivoting, grouping, or the integrated charts. They were paying for Enterprise features they didn't use.
+Glide Data Grid and RevoGrid both handle millions of cells efficiently. AG Grid handles tens of thousands smoothly in client-side mode and requires the server-side row model for larger volumes. For real-time trading data, @askturret/grid with Worker/WASM engines is purpose-built.
 
-We evaluated TanStack Table as a replacement. The migration took about three weeks. The team built a custom grid UI on top of TanStack Table's logic, using their existing design system components. The result was a grid that looked exactly how they wanted, performed well for their dataset size (about 20,000 rows), and eliminated the annual license cost.
+### Which data grid is most accessible?
 
-The tradeoff was development time. The team spent those three weeks building cell rendering, virtualization, keyboard navigation, and accessibility—features that AG Grid provided out of the box. But once built, the grid was theirs. No vendor lock-in, no licensing renewals, no feature gates.
+AG Grid and MUI DataGrid both ship with WAI-ARIA best practices, keyboard navigation, and screen reader support out of the box. Syncfusion is also strong. TanStack Table requires you to build accessibility yourself, which is significant work in compliance-heavy industries like healthcare.
 
-The lesson: AG Grid Enterprise is worth the cost if you use the Enterprise features. If you don't, a headless library like TanStack Table can save money at the cost of engineering time. The right choice depends on whether your team's time is more expensive than the license.
+### TanStack Table vs AG Grid: which should I use?
 
-## Wrapping Up
+TanStack Table if you want full control over the UI and are willing to build it. AG Grid if you want a working grid faster or need enterprise features like pivoting and grouping. TanStack Table is smaller (~5KB vs ~200KB) and free; AG Grid gives you more out of the box.
 
-The React data grid landscape in 2026 offers three strong defaults: AG Grid for feature depth, TanStack Table for control, and MUI DataGrid for Material Design integration. Beyond those, Glide Data Grid and RevoGrid offer open-source performance, @askturret/grid serves trading and real-time use cases, and Syncfusion and Ignite UI provide integrated grid-plus-chart suites.
+### How do I integrate charts and grids in a React dashboard?
 
-The decision comes down to three questions: How complex are your grid requirements? How much control do you want over the UI? And what's your budget? Answer those, and the right library becomes clear.
+The most common pattern is independent grid + chart libraries with shared React state. When the user selects rows in the grid, update the chart's data; when they brush a range on the chart, filter the grid. Syncfusion and Ignite UI offer tighter integration if you want to avoid writing the shared-state layer.
 
-If you're building an analytics dashboard, remember that the grid and the chart are separate decisions. Choose the best tool for each, and connect them with shared state. If you're dealing with large datasets, see our guide on [React charting libraries for large datasets](/blog/react-charting-library-for-large-datasets). For the broader visualization landscape, our [React data visualization libraries](/blog/react-data-visualization-libraries) guide covers the full ecosystem.
+### What's the best grid for financial applications?
 
-Now go build a grid that your users don't hate.
+@askturret/grid is purpose-built for trading (order books, position ladders, Worker/WASM engines for real-time). @deepbratt55/db-grid is designed for trading blotters and finance workbooks. For general financial apps, AG Grid or TanStack Table work fine with configuration.
+
+### Is MUI DataGrid free?
+
+MUI DataGrid Community is free and covers basic grid functionality with row and column virtualization. MUI DataGrid Pro ($299/dev/year) adds column pinning, row reordering, and advanced filtering. Premium ($599/dev/year) adds more. For most applications, Community is sufficient to start.
+
+### How do I stop rebuilding table features across projects?
+
+Build a shared internal component library on top of TanStack Table. It gives you the logic (sorting, filtering, grouping, pagination, column resizing, row selection) without imposing UI. Build the UI once, package it, reuse it. This is the standard pattern for teams managing multiple projects.
 
 ---
 
-_Need help choosing or integrating a React data grid for your dashboard? Red Surge Technology specializes in data-rich, high-performance interfaces for enterprise applications. [Get in touch](/contact) to discuss your project._
+_Need help choosing or integrating a React data grid, or building a shared internal component library on top of TanStack Table? Red Surge Technology specializes in data-rich, high-performance interfaces. [Get in touch](/contact) to discuss your project._
