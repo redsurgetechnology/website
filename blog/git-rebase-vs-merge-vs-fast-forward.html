@@ -19,8 +19,8 @@
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Primary Meta Tags -->
-    <title>Git Rebase vs Merge vs Fast-Forward: Real-World Team Workflows 2026</title>
-    <meta name="description" content="Compare git rebase, merge, and fast-forward with real-world team workflows. Learn the differences in commit history, when to use each, and how to configure your platform." />
+    <title>Git Rebase vs Merge vs Fast-Forward vs --ff-only: Complete Guide</title>
+    <meta name="description" content="Git rebase vs merge vs fast-forward vs rebase --ff-only compared. Covers the commit history each produces, the real workflows teams use, and how 'rebase v. ff only' is different from regular rebase." />
     <meta name="author" content="Collin Stewart" />
     <meta name="robots" content="index, follow" />
     
@@ -32,14 +32,14 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://redsurgetechnology.com/blog/git-rebase-vs-merge-vs-fast-forward" />
-    <meta property="og:title" content="Git Rebase vs Merge vs Fast-Forward: Real-World Team Workflows 2026" />
-    <meta property="og:description" content="Compare git rebase, merge, and fast-forward with real-world team workflows. Learn the differences in commit history, when to use each, and how to configure your platform." />
+    <meta property="og:title" content="Git Rebase vs Merge vs Fast-Forward vs --ff-only: Complete Guide" />
+    <meta property="og:description" content="Git rebase vs merge vs fast-forward vs rebase --ff-only compared. Covers the commit history each produces, the real workflows teams use, and how 'rebase v. ff only' is different from regular rebase." />
     <meta property="og:image" content="https://redsurgetechnology.com/images/blog/uploads/git-rebase-vs-merge-vs-fast-forward.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Red Surge Technology" />
     <meta property="article:published_time" content="2026-10-15T10:00:00.000Z" />
-    <meta property="article:modified_time" content="2026-10-15T10:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-12-07T10:00:00.000Z" />
     <meta property="article:section" content="Web Development" />
     <meta property="article:tag" content="Git" />
     <meta property="article:tag" content="Version Control" />
@@ -50,8 +50,8 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://redsurgetechnology.com/blog/git-rebase-vs-merge-vs-fast-forward" />
-    <meta name="twitter:title" content="Git Rebase vs Merge vs Fast-Forward: Real-World Team Workflows 2026" />
-    <meta name="twitter:description" content="Compare git rebase, merge, and fast-forward with real-world team workflows. Learn the differences in commit history, when to use each, and how to configure your platform." />
+    <meta name="twitter:title" content="Git Rebase vs Merge vs Fast-Forward vs --ff-only: Complete Guide" />
+    <meta name="twitter:description" content="Git rebase vs merge vs fast-forward vs rebase --ff-only compared. Covers the commit history each produces, the real workflows teams use, and how 'rebase v. ff only' is different from regular rebase." />
     <meta name="twitter:image" content="https://redsurgetechnology.com/images/blog/uploads/git-rebase-vs-merge-vs-fast-forward.webp" />
 
     <!-- Favicon -->
@@ -73,14 +73,14 @@
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "Git Rebase vs Merge vs Fast-Forward: Real-World Team Workflows 2026",
-        "description": "Compare git rebase, merge, and fast-forward with real-world team workflows. Learn the differences in commit history, when to use each, and how to configure your platform.",
+        "headline": "Git Rebase vs Merge vs Fast-Forward vs --ff-only: Complete Guide",
+        "description": "Git rebase vs merge vs fast-forward vs rebase --ff-only compared. Covers the commit history each produces, the real workflows teams use, and how 'rebase v. ff only' is different from regular rebase.",
         "url": "https://redsurgetechnology.com/blog/git-rebase-vs-merge-vs-fast-forward",
         "datePublished": "2026-10-15T10:00:00.000Z",
-        "dateModified": "2026-10-15T10:00:00.000Z",
+        "dateModified": "2026-12-07T10:00:00.000Z",
         "keywords": "Git, Version Control, Workflow, Web Development, Collaboration",
         "articleSection": "Web Development",
-        "timeRequired": "PT14M",
+        "timeRequired": "PT16M",
         "author": {
           "@type": "Person",
           "name": "Collin Stewart"
@@ -141,6 +141,94 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What's the difference between git rebase and git merge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`git merge` creates a new merge commit with two parents, preserving the branch structure. `git rebase` replays your commits onto the target branch, producing a linear history with new commit hashes. Merge is non-destructive; rebase rewrites history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does --ff-only mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`--ff-only` is a flag on `git merge` that refuses to merge if a fast-forward isn't possible. It prevents the fallback to a merge commit that the default `git merge` would do. Used after a rebase, it enforces linear history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between --ff and --ff-only?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`--ff` (the default) fast-forwards when possible and creates a merge commit when not. `--ff-only` refuses entirely when fast-forward isn't possible. `--ff` is a fallback; `--ff-only` is a strict requirement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"rebase v. ff only\" mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It usually means someone is comparing \"just rebase\" against \"rebase and then merge with `--ff-only`.\" The second option is stricter: it guarantees the result is linear, because `--ff-only` fails if it isn't. Most teams using the rebase workflow pair it with `--ff-only` for that reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is rebase dangerous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rebase is dangerous on shared branches. If anyone else has pulled your branch, rebasing it rewrites history that other people depend on. On your own feature branches, before anyone else pulls them, rebase is safe and often preferred."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between git merge and git rebase for a team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Merge preserves history, including every branch and merge point. Rebase produces a linear history that looks like no branch ever existed. Merge is safer for teams; rebase is cleaner. Most teams choose based on how much they value commit history granularity versus readability."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use --ff-only with rebase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you want to guarantee linear history. `--ff-only` prevents accidental merge commits when the rebase didn't fully catch you up. It fails loudly instead of silently creating a merge commit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between squash and merge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Squash and merge takes all commits on a feature branch and combines them into a single commit on the target branch. Merge commits preserve all individual commits plus a merge commit. Squash produces cleaner history at the cost of granular detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best workflow for a team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on team size and Git skill level. Small, Git-savvy teams often prefer rebase + `--ff-only` for the cleanest history. Larger or mixed-skill teams typically use squash + merge. Very large or compliance-heavy teams often stick with merge commits for the complete audit trail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I switch workflows later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switching from merge commits to squash + merge is easy: just change the platform default. Switching from squash + merge to rebase + `--ff-only` is also straightforward. Switching from a linear history to merge commits is possible but the history becomes mixed going forward—past history doesn't change. --- _Need help standardizing your team's Git workflow or migrating to a cleaner history? Red Surge Technology helps teams adopt version control practices that scale. [Get in touch](/contact) to discuss your workflow._"
+          }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -158,7 +246,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Git Rebase vs Merge vs Fast-Forward: Real-World Workflows for Teams in 2026",
+          "name": "Git Rebase vs Merge vs Fast-Forward: The Complete Comparison (Including --ff-only)",
           "item": "https://redsurgetechnology.com/blog/git-rebase-vs-merge-vs-fast-forward"
         }
       ]
@@ -222,7 +310,7 @@
     <!-- Banner -->
 <div id="banner-712">
   <div class="cs-container">
-    <h1 class="cs-int-title">Git Rebase vs Merge vs Fast-Forward: Real-World Workflows for Teams in 2026</h1>
+    <h1 class="cs-int-title">Git Rebase vs Merge vs Fast-Forward: The Complete Comparison (Including --ff-only)</h1>
   </div>
   <picture class="cs-background">
     <source media="(max-width: 600px)" srcset="/images/banner_bg_red-360w.webp" type="image/webp" fetchpriority="high" />
@@ -245,7 +333,7 @@
           <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
         </li>
         <li class="cs-breadcrumb-item cs-breadcrumb-current" aria-current="page">
-          Git Rebase vs Merge vs Fast-Forward: Real-World Workflows for Teams in 2026
+          Git Rebase vs Merge vs Fast-Forward: The Complete Comparison (Including --ff-only)
         </li>
       </ol>
     </nav>
@@ -265,7 +353,7 @@
       /images/blog/uploads/git-rebase-vs-merge-vs-fast-forward-800.webp 800w
     "
     sizes="(max-width: 1024px) 92vw, 800px"
-    alt="Git Rebase vs Merge vs Fast-Forward: Real-World Workflows for Teams in 2026 - Red Surge Technology Blog"
+    alt="Git Rebase vs Merge vs Fast-Forward: The Complete Comparison (Including --ff-only) - Red Surge Technology Blog"
     width="1280"
     height="720"
   />
@@ -273,8 +361,8 @@
           <div>
             
         <div class="cs-post-meta" itemscope itemtype="https://schema.org/BlogPosting">
-          <meta itemprop="headline" content="Git Rebase vs Merge vs Fast-Forward: Real-World Team Workflows 2026" />
-          <meta itemprop="description" content="Compare git rebase, merge, and fast-forward with real-world team workflows. Learn the differences in commit history, when to use each, and how to configure your platform." />
+          <meta itemprop="headline" content="Git Rebase vs Merge vs Fast-Forward vs --ff-only: Complete Guide" />
+          <meta itemprop="description" content="Git rebase vs merge vs fast-forward vs rebase --ff-only compared. Covers the commit history each produces, the real workflows teams use, and how 'rebase v. ff only' is different from regular rebase." />
           <meta itemprop="url" content="https://redsurgetechnology.com/blog/git-rebase-vs-merge-vs-fast-forward" />
 
           <!-- Published date -->
@@ -288,7 +376,15 @@
             <time itemprop="datePublished" datetime="2026-10-15T10:00:00.000Z">Oct 15, 2026</time>
           </div>
 
-          <meta itemprop="dateModified" content="2026-10-15T10:00:00.000Z" />
+          
+          <!-- Last updated -->
+          <div class="cs-meta-item cs-meta-updated" title="Last updated">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Updated: <time itemprop="dateModified" datetime="2026-12-07T10:00:00.000Z">Dec 07, 2026</time></span>
+          </div>
 
           <!-- Author -->
           <div class="cs-meta-item cs-meta-author" itemprop="author" itemscope itemtype="https://schema.org/Person" title="Author">
@@ -306,7 +402,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span><meta itemprop="timeRequired" content="PT14M" />14 min read</span>
+            <span><meta itemprop="timeRequired" content="PT16M" />16 min read</span>
           </div>
 
           
@@ -330,25 +426,89 @@
         </div>
           </div>
           <div class="cs-post-content">
-            <p>Most Git tutorials explain rebase, merge, and fast-forward as if they&#39;re three equal options. They&#39;re not. They&#39;re three different answers to a question most developers never consciously ask: <em>what should the commit history look like after this branch is integrated?</em></p>
-<p>That question shapes everything. Fast-forward is the simplest—no extra commits, linear history, done. Merge preserves the full branch structure with a merge commit. Rebase rewrites your commits onto a new base, producing a linear history that looks like you never branched. Each produces a meaningfully different <code>git log</code>, and each implies a different workflow.</p>
-<p>The general <a href="/blog/git-rebase-vs-merge">git rebase vs merge</a> comparison covers the philosophical differences. This post is the next level: how fast-forward fits in, what real teams do day to day, and how to configure the platforms you use. If you&#39;re learning rebase for the first time, our <a href="/blog/git-rebase-tutorial">git rebase tutorial</a> is the hands-on companion. If you&#39;re on Bitbucket or GitLab, our <a href="/blog/bitbucket-gitlab-rebase-vs-merge">Bitbucket/GitLab rebase vs merge</a> guide covers the platform-specific options.</p>
-<h2>What Fast-Forward Actually Means</h2>
+            <p>Most Git tutorials explain rebase, merge, and fast-forward as if they&#39;re three equal options. They&#39;re not. They&#39;re different answers to one question most developers never consciously ask: <em>what should the commit history look like after this branch is integrated?</em></p>
+<p>There&#39;s also a fourth option that gets skipped in most comparisons and shows up in search as <strong>&quot;rebase v. ff only&quot;</strong> — the <code>--ff-only</code> flag applied on top of a rebase. It&#39;s not the same thing as a regular rebase, and confusing the two causes real problems.</p>
+<p>This page covers all four. Fast-forward, merge, rebase, and <code>rebase --ff-only</code>, with what each one produces, what it&#39;s for, and how real teams use them.</p>
+<h2>Quick answer: the four options</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it produces</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>git merge</code></strong> (default)</td>
+<td>Merge commit, branch structure preserved</td>
+<td>When you want a full record of history</td>
+</tr>
+<tr>
+<td><strong><code>git merge --ff</code></strong></td>
+<td>Fast-forward if possible, merge commit otherwise</td>
+<td>When linear history is preferred but not required</td>
+</tr>
+<tr>
+<td><strong><code>git merge --ff-only</code></strong></td>
+<td>Fast-forward only, refuses if impossible</td>
+<td>When you want strict linear history, no merges</td>
+</tr>
+<tr>
+<td><strong><code>git rebase</code></strong></td>
+<td>Replays commits onto a new base</td>
+<td>When you want to clean up before merging</td>
+</tr>
+<tr>
+<td><strong><code>git rebase --ff-only</code> equivalent</strong></td>
+<td>Rebase, then merge with <code>--ff-only</code></td>
+<td>When you want rebase + linear history enforced</td>
+</tr>
+</tbody></table>
+<p>The confusing part is that &quot;<code>rebase --ff-only</code>&quot; isn&#39;t a real flag on <code>git rebase</code>. What people mean when they search &quot;rebase v. ff only&quot; is: <strong>rebase the branch onto the target, then fast-forward the target to the rebased branch.</strong> That combination is different from a plain rebase, and different from a plain <code>--ff-only</code> merge.</p>
+<h2>What fast-forward actually is</h2>
 <p>Fast-forward is the simplest integration. When the target branch hasn&#39;t changed since your feature branch was created, Git can just move the target branch&#39;s pointer forward to your latest commit. No new commit is created. No branch structure is recorded. The commits just... appear on the target.</p>
 <pre><code class="language-bash">git checkout main
 git merge feature
 # Fast-forward
 # Updating a1b2c3d..e5f6g7h
 </code></pre>
-<p>If <code>main</code> and <code>feature</code> diverged—if someone else merged something to <code>main</code> after you branched—fast-forward isn&#39;t possible. Git falls back to creating a merge commit (with default <code>--ff</code> behavior) or refuses the merge entirely (with <code>--ff-only</code>).</p>
-<p>The result of a fast-forward merge is a linear history. <code>git log --oneline</code> shows a straight line. There&#39;s no indication that a feature branch ever existed. The commits look as if they were made directly on <code>main</code>.</p>
-<p><strong>The appeal:</strong> Clean, readable history. No merge commits cluttering the log. <code>git bisect</code> works predictably because there are no divergent paths.</p>
-<p><strong>The catch:</strong> Fast-forward only works when the target hasn&#39;t moved. In active teams where <code>main</code> changes frequently, you&#39;ll rarely get a clean fast-forward. You have to rebase first (to catch up with <code>main</code>), then fast-forward. That combination is what most &quot;rebase workflow&quot; teams actually use.</p>
-<h2>How Merge and Rebase Differ (In History, Not Opinion)</h2>
-<p>The mechanics are covered in our <a href="/blog/git-rebase-vs-merge">rebase vs merge</a> post, so I&#39;ll be brief here. What matters for this comparison is the shape of history each one produces.</p>
-<p><strong>Merge</strong> creates a merge commit with two parents. The branch structure is preserved. You can see exactly when the feature was integrated, and <code>git log --graph</code> shows the fork and the merge.</p>
-<p><strong>Rebase</strong> rewrites your commits on top of the target branch. The original commits are abandoned, and new commits with new hashes appear. The history is linear—no branch structure is preserved.</p>
-<p>Here&#39;s the same scenario visualized. Suppose <code>main</code> has commits A, B, C, and your feature branch has D, E, F on top of B:</p>
+<p>The result is a linear history. <code>git log --oneline</code> shows a straight line. There&#39;s no indication a feature branch ever existed.</p>
+<p>The catch: fast-forward only works when the target hasn&#39;t moved. In active teams where <code>main</code> changes frequently, you rarely get a clean fast-forward. You have to rebase first, then fast-forward. That combination is what most &quot;rebase workflow&quot; teams actually use.</p>
+<h2>What --ff-only actually does</h2>
+<p><code>--ff-only</code> is a <em>safety flag</em> on <code>git merge</code>. It tells Git: refuse to merge if a fast-forward isn&#39;t possible.</p>
+<pre><code class="language-bash">git checkout main
+git merge --ff-only feature
+# If main has moved since feature branched: &quot;fatal: Not possible to fast-forward, aborting.&quot;
+# If main hasn&#39;t moved: fast-forwards cleanly
+</code></pre>
+<p>That&#39;s the entire behavior. It doesn&#39;t do anything extra — it just prevents the fallback to a merge commit that the default <code>git merge</code> would do.</p>
+<p>The confusion is that <code>--ff-only</code> is often used <em>after</em> a rebase. The workflow is:</p>
+<ol>
+<li>Rebase your feature branch onto <code>main</code> so it&#39;s caught up.</li>
+<li>Merge with <code>--ff-only</code> so the integration is guaranteed to be linear.</li>
+</ol>
+<p>Step 1 (rebase) makes step 2 (fast-forward) possible. Without the rebase, <code>--ff-only</code> would just fail.</p>
+<h2>What &quot;rebase v. ff only&quot; actually means</h2>
+<p>When you see the search &quot;rebase v. ff only,&quot; it usually means someone is trying to choose between:</p>
+<p><strong>Option A: Regular rebase.</strong> Rebase your branch onto main, then merge. Depending on your team&#39;s setup, the merge might create a merge commit, or it might fast-forward.</p>
+<p><strong>Option B: Rebase + <code>--ff-only</code>.</strong> Rebase your branch onto main, then merge with <code>--ff-only</code> so it <em>must</em> fast-forward. If the rebase didn&#39;t fully catch you up, the merge fails loudly.</p>
+<p>The practical difference: <code>--ff-only</code> is the enforcement mechanism. Rebase does the work; <code>--ff-only</code> guarantees the result is linear.</p>
+<pre><code class="language-bash"># Regular rebase workflow (no enforcement)
+git checkout feature
+git rebase main
+git checkout main
+git merge feature         # creates merge commit if main moved
+
+# Rebase + --ff-only workflow (enforced linear)
+git checkout feature
+git rebase main
+git checkout main
+git merge --ff-only feature   # fails if not possible, succeeds if linear
+</code></pre>
+<p>Most teams that adopt the rebase workflow pair it with <code>--ff-only</code> to prevent accidental merge commits. That&#39;s the &quot;rebase v. ff only&quot; comparison most searchers are actually making.</p>
+<h2>How merge and rebase produce different history</h2>
+<p>The mechanics are covered in our <a href="/blog/git-rebase-vs-merge">rebase vs merge</a> guide, so I&#39;ll be brief here. What matters is the shape of history each produces.</p>
+<p>Suppose <code>main</code> has commits A, B, C, and your feature branch has D, E, F on top of B.</p>
 <p><strong>After merge:</strong></p>
 <pre><code>A --- B --- C --- M  (main)
        \         /
@@ -358,80 +518,76 @@ git merge feature
 <pre><code>A --- B --- C --- D&#39; --- E&#39; --- F&#39;  (main)
 </code></pre>
 <p>The <code>&#39;</code> marks indicate new commit hashes. The commits are the same changes, but they&#39;re different commits because their parent is different.</p>
-<p>The difference is not just cosmetic. It affects:</p>
+<p>The difference is not cosmetic. It affects:</p>
 <ul>
-<li><strong><code>git bisect</code> behavior.</strong> Linear history makes bisecting predictable. Merge history requires choosing a parent at each merge commit.</li>
-<li><strong><code>git log</code> readability.</strong> Linear history reads like a narrative. Merge history shows structure but is noisier.</li>
-<li><strong>Revertability.</strong> Reverting a merge commit is a single operation. Reverting a rebased set of commits requires reversing each one or squashing them first.</li>
+<li><strong><code>git bisect</code> behavior.</strong> Linear history is predictable. Merge history requires choosing a parent at each merge.</li>
+<li><strong><code>git log</code> readability.</strong> Linear reads like a narrative. Merge shows structure but is noisier.</li>
+<li><strong>Revertability.</strong> Reverting a merge commit is one operation. Reverting a rebased set requires reversing each commit or squashing.</li>
 <li><strong>Blame attribution.</strong> Rebase preserves the author of each commit. Merge preserves the committer of the merge commit, but the underlying commits keep their original authorship in both cases.</li>
 </ul>
-<h2>The Real-World Workflows</h2>
-<p>Most teams settle into one of three workflows. Each one uses these three commands differently.</p>
-<h3>Workflow 1: The Merge Commit Team</h3>
-<p>This is the default in most organizations. Developers create feature branches, push commits freely (including &quot;WIP&quot; and &quot;fix typo&quot; commits), and merge into <code>main</code> with a merge commit.</p>
+<h2>The three real team workflows</h2>
+<p>Most teams settle into one of three workflows. Each uses these commands differently.</p>
+<h3>Workflow 1: Merge commit</h3>
+<p>The default in most organizations. Developers create feature branches, push commits freely, and merge into <code>main</code> with a merge commit.</p>
 <p><strong>The flow:</strong></p>
 <ol>
-<li>Create a feature branch off <code>main</code>.</li>
-<li>Commit freely—no discipline required at this stage.</li>
+<li>Create feature branch off <code>main</code>.</li>
+<li>Commit freely—no discipline required.</li>
 <li>Open a pull request.</li>
-<li>Reviewers see individual commits, but the noise is tolerated because the merge commit will be the permanent record.</li>
 <li>Merge via the platform&#39;s &quot;Create a merge commit&quot; option.</li>
 </ol>
-<p><strong>What the history looks like:</strong> <code>main</code> is a series of merge commits, each marking the integration of one feature branch. The commit graph shows the branch structure.</p>
-<p><strong>Why teams choose it:</strong> It&#39;s non-destructive, easy to understand, and never rewrites shared history. New developers don&#39;t have to learn rebase. Reviewers see exactly what was on the branch.</p>
-<p><strong>The tradeoff:</strong> The <code>main</code> history becomes noisy over time. Half the commits are merge commits. <code>git log --oneline</code> on <code>main</code> shows the pattern &quot;Merge branch &#39;feature/x&#39; into main&quot; repeated. <code>git bisect</code> requires choosing a parent at each merge commit. And you can&#39;t easily answer &quot;what changed in this release?&quot; without filtering out merge commits.</p>
-<h3>Workflow 2: The Rebase-and-Fast-Forward Team</h3>
-<p>This is the workflow for teams that want a clean, linear history. Developers rebase their branches against <code>main</code> before merging, and the merge itself is a fast-forward.</p>
+<p><strong>What history looks like:</strong> <code>main</code> is a series of merge commits, each marking one feature branch. The graph shows branch structure.</p>
+<p><strong>Why teams choose it:</strong> Non-destructive, easy to understand, never rewrites shared history. New developers don&#39;t have to learn rebase.</p>
+<p><strong>The tradeoff:</strong> <code>main</code> history becomes noisy. Half the commits are merge commits. <code>git bisect</code> requires choosing a parent at each merge.</p>
+<h3>Workflow 2: Rebase + fast-forward (with <code>--ff-only</code>)</h3>
+<p>For teams that want strict linear history. Developers rebase their branches against <code>main</code>, then merge with <code>--ff-only</code> to enforce linearity.</p>
 <p><strong>The flow:</strong></p>
 <ol>
-<li>Create a feature branch off <code>main</code>.</li>
+<li>Create feature branch off <code>main</code>.</li>
 <li>Commit freely during development.</li>
-<li>Before opening a PR, run an interactive rebase to clean up commits (squash WIPs, reword messages, reorder).</li>
-<li>Rebase against <code>main</code> to catch up with any new commits.</li>
-<li>Push (with <code>--force-with-lease</code> since the history was rewritten).</li>
+<li>Interactive rebase to clean up (squash WIPs, reword messages, reorder).</li>
+<li>Rebase against <code>main</code> to catch up.</li>
+<li>Push with <code>--force-with-lease</code>.</li>
 <li>Open the PR.</li>
-<li>Merge via fast-forward.</li>
+<li>Merge with <code>--ff-only</code> (or the platform&#39;s &quot;fast-forward only&quot; option).</li>
 </ol>
-<p><strong>What the history looks like:</strong> <code>main</code> is a straight line of well-named commits. No merge commits. Each commit represents a logical unit of work.</p>
-<p><strong>Why teams choose it:</strong> The history reads like a story. <code>git log --oneline</code> is genuinely useful. <code>git bisect</code> is trivial. Release notes can be generated from the commit log.</p>
-<p><strong>The tradeoff:</strong> Every developer has to learn rebase. Rebasing shared branches is forbidden. Force-pushing is part of the workflow (with <code>--force-with-lease</code> for safety). And the &quot;when do I rebase?&quot; question never fully goes away—you rebase against <code>main</code> when you&#39;re behind, and you rebase interactively when you&#39;re cleaning up, and these are different rebases.</p>
-<p>The full mechanics of the cleanup rebase are covered in our <a href="/blog/git-rebase-tutorial">git rebase tutorial</a>.</p>
-<h3>Workflow 3: The Squash-and-Merge Team</h3>
-<p>This is a middle ground. Developers commit freely on their branches, and the platform squashes all commits into a single commit on <code>main</code> at merge time.</p>
+<p><strong>What history looks like:</strong> <code>main</code> is a straight line of well-named commits. No merge commits.</p>
+<p><strong>Why teams choose it:</strong> The history reads like a story. <code>git log --oneline</code> is genuinely useful. <code>git bisect</code> is trivial.</p>
+<p><strong>The tradeoff:</strong> Every developer has to learn rebase. Rebasing shared branches is forbidden. Force-pushing is part of the workflow.</p>
+<p>The full mechanics are in our <a href="/blog/git-rebase-tutorial">git rebase tutorial</a>.</p>
+<h3>Workflow 3: Squash and merge</h3>
+<p>The middle ground. Developers commit freely, and the platform squashes all commits into a single commit on <code>main</code> at merge time.</p>
 <p><strong>The flow:</strong></p>
 <ol>
-<li>Create a feature branch.</li>
-<li>Commit freely—as messy as you want.</li>
+<li>Create feature branch.</li>
+<li>Commit freely.</li>
 <li>Open a PR.</li>
-<li>Reviewers see all the individual commits.</li>
 <li>Merge via the platform&#39;s &quot;Squash and merge&quot; option.</li>
 </ol>
-<p><strong>What the history looks like:</strong> <code>main</code> is a linear sequence of single commits, each representing one PR. The individual commits from the branch are gone—the squashed commit is the only record.</p>
-<p><strong>Why teams choose it:</strong> The developer experience is simple—no rebase required. The history on <code>main</code> is clean—one commit per feature. And each commit represents a logical unit (the PR), which makes reverting easy.</p>
-<p><strong>The tradeoff:</strong> You lose the granular commit history of the feature branch. If the branch had 30 commits, <code>main</code> gets one. For a bug that spans multiple logical changes within a single PR, this makes <code>git bisect</code> less precise. But for most teams, this is an acceptable tradeoff for the simplicity.</p>
-<p>Squash-and-merge is the default in many organizations because it&#39;s the easiest to adopt. Developers don&#39;t have to learn rebase, and <code>main</code> still ends up reasonably clean.</p>
-<h2>How the Workflows Compare</h2>
-<p>Here&#39;s a table that lays out the tradeoffs.</p>
+<p><strong>What history looks like:</strong> <code>main</code> is a linear sequence of single commits, one per PR. Individual commits from the branch are gone.</p>
+<p><strong>Why teams choose it:</strong> No rebase required. <code>main</code> stays clean. Each commit represents a logical unit (the PR), which makes reverting easy.</p>
+<p><strong>The tradeoff:</strong> Granular commit history is lost. <code>git bisect</code> is less precise.</p>
+<h2>Comparing the workflows</h2>
 <table>
 <thead>
 <tr>
 <th>Workflow</th>
 <th><code>main</code> history</th>
-<th>Developer skill required</th>
+<th>Skill required</th>
 <th>Rebase needed</th>
 <th>Revert granularity</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>Merge commit</strong></td>
-<td>Branching graph with merge commits</td>
+<td>Branching graph</td>
 <td>Low</td>
 <td>No</td>
 <td>Per-PR or per-commit</td>
 </tr>
 <tr>
-<td><strong>Rebase + fast-forward</strong></td>
-<td>Linear, one commit per logical change</td>
+<td><strong>Rebase + <code>--ff-only</code></strong></td>
+<td>Linear, one commit per change</td>
 <td>High</td>
 <td>Yes</td>
 <td>Per-commit</td>
@@ -444,41 +600,59 @@ git merge feature
 <td>Per-PR only</td>
 </tr>
 </tbody></table>
-<p>Each one has a place. The merge commit workflow is best for teams that value history over cleanliness. The rebase + fast-forward workflow is best for teams that value a readable log and are willing to invest in learning rebase. The squash + merge workflow is a pragmatic middle ground that most teams end up choosing.</p>
-<h2>Configuring Your Platform</h2>
-<p>The workflows aren&#39;t just about commands—they&#39;re about the defaults you set on Bitbucket, GitLab, and GitHub.</p>
-<p><strong>GitHub.</strong> Repository settings let you allow or disable merge commits, squash merges, and rebases. The default is to allow all three. Most teams I&#39;ve worked with configure &quot;Allow squash merging&quot; as the only option, which enforces the squash workflow.</p>
-<p><strong>GitLab.</strong> Merge methods are set at the project level. You choose one of: merge commit, merge commit with semi-linear history, or fast-forward merge. Within that, you can also enable or disable squash. For the rebase + fast-forward workflow, choose &quot;Fast-forward merge&quot; and enable &quot;Squash commits when merging&quot; if you want both linear history and per-PR commits.</p>
-<p><strong>Bitbucket.</strong> Bitbucket offers the most granular options: merge commit, fast-forward, fast-forward only, rebase + merge, rebase + fast-forward, squash, and squash + fast-forward only. For the rebase workflow, choose &quot;Rebase, fast-forward.&quot; For the squash workflow, choose &quot;Squash, fast-forward only.&quot;</p>
-<p>We covered the Bitbucket and GitLab options in more detail in our <a href="/blog/bitbucket-gitlab-rebase-vs-merge">platform-specific guide</a>.</p>
-<h2>A Real Story: Rolling Out Rebase Across a Team</h2>
-<p>A few years ago, I joined a team that had been using merge commits for years. Their <code>main</code> branch was 3,000 commits deep, half of them merge commits. The <code>git log --oneline | wc -l</code> output looked like a phone number. Nobody could tell what had shipped last week without digging through the graph.</p>
-<p>We proposed a switch to rebase + fast-forward. The pitch was simple: linear history, readable log, easy bisect. The response was mixed. Half the team was excited. The other half saw it as unnecessary churn.</p>
-<p>We ran a trial for a month. During the trial, we configured Bitbucket to use &quot;Rebase, fast-forward&quot; for merges to <code>main</code>, and we documented the workflow in the contributing guide. We also set up a team rule: no rebasing shared branches, no force-pushing to <code>main</code>, and always use <code>--force-with-lease</code> when force-pushing a feature branch.</p>
-<p>The first two weeks were rough. Developers hit the &quot;behind on main&quot; state often, and the answer was always &quot;rebase your branch.&quot; Somebody would forget and try to merge, and the platform would reject it. The learning curve was real.</p>
-<p>By week three, the team had adapted. The rebases became second nature. The <code>main</code> history started to look linear. By the end of the month, the <code>git log --oneline</code> on <code>main</code> was a clean sequence of descriptive commits. The team voted to keep the workflow.</p>
-<p>The lesson: the migration is disruptive, but the destination is worth it—if the team is willing to invest in learning the workflow. For teams that aren&#39;t, squash-and-merge gets you 80% of the benefit with 20% of the disruption.</p>
-<h2>Choosing Your Workflow</h2>
-<p>Here&#39;s the decision framework I use when advising teams.</p>
-<p><strong>If your team is small (1–5 developers) and comfortable with Git:</strong> Use rebase + fast-forward. The clean history is worth the effort, and the learning curve is manageable in a small team.</p>
-<p><strong>If your team is growing (5–20 developers) or includes less-experienced developers:</strong> Use squash + merge. It&#39;s the pragmatic middle ground. Individual developers commit freely, and <code>main</code> gets a clean, linear history. The tradeoff—losing granular commit history—is usually acceptable.</p>
-<p><strong>If your team is large, distributed, or has compliance requirements:</strong> Use merge commits. The non-destructive nature of merge commits is safest at scale, and the complete branch history is valuable for auditing and debugging.</p>
-<p><strong>If you&#39;re unsure:</strong> Start with squash + merge. It&#39;s the least disruptive of the clean-history options, and it&#39;s easy to switch to rebase + fast-forward later if the team wants more control.</p>
-<p>Whatever you choose, document it. Write it in the contributing guide. Set the platform defaults to match. Reviewers should know what pattern to expect when they open a PR. Ambiguity is the source of most Git friction on teams.</p>
-<h2>Common Mistakes to Avoid</h2>
-<p><strong>Rebasing shared branches.</strong> This is the cardinal sin. If anyone else has pulled your branch, don&#39;t rebase it. Force-pushing creates chaos for everyone else.</p>
-<p><strong>Force-pushing without <code>--force-with-lease</code>.</strong> <code>--force</code> overwrites whatever&#39;s on the remote. <code>--force-with-lease</code> checks that the remote hasn&#39;t changed since you last fetched. Use the latter.</p>
-<p><strong>Squashing and losing authorship.</strong> When you squash commits, the squashed commit is authored by whoever runs the squash. If you want to preserve the original author&#39;s attribution, use an interactive rebase with <code>squash</code> and <code>reword</code> commands rather than the platform&#39;s squash button.</p>
-<p><strong>Assuming fast-forward always works.</strong> Fast-forward requires the target to be an ancestor of the source. If <code>main</code> has moved on, fast-forward fails. Rebase first, then fast-forward.</p>
-<p><strong>Mixing workflows inconsistently.</strong> If your team uses squash for some PRs and merge commits for others, the history becomes inconsistent. Pick one workflow and stick with it.</p>
-<p><strong>Merging without understanding the history.</strong> Before you merge, know what the history will look like afterward. <code>git log --graph --oneline</code> before and after helps you see the shape.</p>
-<p>If you&#39;re working with rebase conflict resolution, our <a href="/blog/git-rebase-tutorial">git rebase tutorial</a> covers the <code>--continue</code>, <code>--skip</code>, and <code>--abort</code> commands in detail.</p>
-<h2>Wrapping Up</h2>
-<p>Git rebase, merge, and fast-forward produce three different histories. Fast-forward is the simplest, but it only works when the target hasn&#39;t moved. Merge preserves structure but adds noise. Rebase produces a clean linear history at the cost of rewriting commits.</p>
-<p>The real-world workflows built on top of these commands—merge commit, rebase + fast-forward, squash + merge—each serve different team sizes and skill levels. Most teams I&#39;ve worked with end up on squash + merge because it balances simplicity and cleanliness. Smaller, Git-savvy teams often go further and adopt rebase + fast-forward. Larger teams often stick with merge commits for safety.</p>
-<p>The right choice isn&#39;t about which one is &quot;best.&quot; It&#39;s about which one fits your team&#39;s skill level, your tolerance for disruption, and the value you place on a clean commit history.</p>
-<p>For deeper dives, see our <a href="/blog/git-rebase-vs-merge">rebase vs merge</a> comparison for the fundamentals, our <a href="/blog/git-rebase-tutorial">rebase tutorial</a> for hands-on practice, and our <a href="/blog/bitbucket-gitlab-rebase-vs-merge">Bitbucket/GitLab guide</a> for platform-specific configuration.</p>
+<p>Most teams I&#39;ve worked with end up on squash + merge because it balances simplicity and cleanliness. Smaller, Git-savvy teams go further and adopt rebase + fast-forward. Larger teams stick with merge commits for safety.</p>
+<h2>Configuring your platform</h2>
+<p>The workflows aren&#39;t just about commands—they&#39;re about the defaults you set on GitHub, GitLab, and Bitbucket.</p>
+<p><strong>GitHub.</strong> Repository settings let you allow or disable merge commits, squash merges, and rebases. The default is all three. Most teams configure &quot;Allow squash merging&quot; as the only option.</p>
+<p><strong>GitLab.</strong> Merge methods set at the project level: merge commit, merge commit with semi-linear history, or fast-forward merge. For rebase + fast-forward, choose &quot;Fast-forward merge&quot; with &quot;Squash commits when merging&quot; enabled if you want both linear history and per-PR commits.</p>
+<p><strong>Bitbucket.</strong> The most granular options: merge commit, fast-forward, fast-forward only, rebase + merge, rebase + fast-forward, squash, and squash + fast-forward only. For the rebase workflow, choose &quot;Rebase, fast-forward.&quot; For squash, choose &quot;Squash, fast-forward only.&quot;</p>
+<p>We covered these in more detail in our <a href="/blog/bitbucket-gitlab-rebase-vs-merge">Bitbucket/GitLab rebase vs merge</a> guide.</p>
+<h2>A real story: rolling out rebase across a team</h2>
+<p>A few years ago, I joined a team that had been using merge commits for years. Their <code>main</code> branch was 3,000 commits deep, half of them merge commits. <code>git log --oneline | wc -l</code> looked like a phone number. Nobody could tell what shipped last week without digging.</p>
+<p>We proposed switching to rebase + fast-forward with <code>--ff-only</code>. The pitch: linear history, readable log, easy bisect. The response was mixed.</p>
+<p>We ran a month-long trial. We configured Bitbucket to use &quot;Rebase, fast-forward&quot; for merges to <code>main</code> and documented the workflow. Team rules: no rebasing shared branches, no force-pushing to <code>main</code>, always <code>--force-with-lease</code> on feature branches.</p>
+<p>The first two weeks were rough. Developers hit the &quot;behind on main&quot; state often, and the answer was always &quot;rebase your branch.&quot; Somebody would forget and try to merge, and the platform would reject it. Real learning curve.</p>
+<p>By week three, the rebases became second nature. The <code>main</code> history started to look linear. By the end of the month, <code>git log --oneline</code> on <code>main</code> was a clean sequence of descriptive commits. The team voted to keep it.</p>
+<p>The lesson: the migration is disruptive, but the destination is worth it—if the team is willing to invest. For teams that aren&#39;t, squash-and-merge gets you 80% of the benefit with 20% of the disruption.</p>
+<h2>Choosing your workflow</h2>
+<p><strong>If your team is small (1–5) and comfortable with Git:</strong> Use rebase + <code>--ff-only</code>. Clean history, manageable learning curve.</p>
+<p><strong>If your team is growing (5–20) or includes less-experienced developers:</strong> Use squash + merge. Pragmatic middle ground.</p>
+<p><strong>If your team is large, distributed, or has compliance requirements:</strong> Use merge commits. Non-destructive, safe at scale.</p>
+<p><strong>If you&#39;re unsure:</strong> Start with squash + merge. Easy to switch later.</p>
+<p>Document whichever you choose. Write it in the contributing guide. Set platform defaults to match. Ambiguity is the source of most Git friction.</p>
+<h2>Common mistakes to avoid</h2>
+<p><strong>Rebasing shared branches.</strong> The cardinal sin. If anyone else has pulled your branch, don&#39;t rebase it.</p>
+<p><strong>Force-pushing without <code>--force-with-lease</code>.</strong> <code>--force</code> overwrites whatever&#39;s on the remote. <code>--force-with-lease</code> checks the remote hasn&#39;t changed since you last fetched.</p>
+<p><strong>Confusing <code>--ff</code> and <code>--ff-only</code>.</strong> <code>--ff</code> fast-forwards when possible and creates a merge commit when not. <code>--ff-only</code> refuses entirely when not possible. They&#39;re different flags with different behavior.</p>
+<p><strong>Using <code>--ff-only</code> without rebasing first.</strong> If <code>main</code> has moved since you branched, <code>--ff-only</code> will fail. That&#39;s the point—but it means the workflow requires rebasing first.</p>
+<p><strong>Squashing and losing authorship.</strong> Platform squash buttons attribute the squashed commit to whoever runs the squash. Use interactive rebase with <code>squash</code> and <code>reword</code> to preserve original authorship.</p>
+<p><strong>Mixing workflows inconsistently.</strong> Pick one workflow and stick to it. Inconsistent history is worse than imperfect history.</p>
+<h2>Wrapping up</h2>
+<p>Git rebase, merge, fast-forward, and <code>--ff-only</code> produce four different outcomes. Fast-forward is the simplest, but only works when the target hasn&#39;t moved. Merge preserves structure but adds noise. Rebase produces clean linear history at the cost of rewriting commits. And <code>--ff-only</code> is the enforcement flag that prevents accidental merge commits when you&#39;re using the rebase workflow.</p>
+<p>The real-world workflows built on these commands—merge commit, rebase + fast-forward, squash + merge—each serve different team sizes and skill levels. The &quot;rebase v. ff only&quot; comparison usually means &quot;should I rebase and then use <code>--ff-only</code>, or just rebase normally?&quot; The answer is that <code>--ff-only</code> enforces the linearity that rebase produces. If you&#39;re already rebasing, using <code>--ff-only</code> is the correct complement.</p>
+<p>For deeper dives, see our <a href="/blog/git-rebase-vs-merge">rebase vs merge</a> comparison for fundamentals, our <a href="/blog/git-rebase-tutorial">rebase tutorial</a> for hands-on practice, and our <a href="/blog/bitbucket-gitlab-rebase-vs-merge">Bitbucket/GitLab guide</a> for platform configuration.</p>
 <p>Now go make your <code>git log</code> something you don&#39;t dread reading.</p>
+<h2>Frequently asked questions</h2>
+<h3>What&#39;s the difference between git rebase and git merge?</h3>
+<p><code>git merge</code> creates a new merge commit with two parents, preserving the branch structure. <code>git rebase</code> replays your commits onto the target branch, producing a linear history with new commit hashes. Merge is non-destructive; rebase rewrites history.</p>
+<h3>What does --ff-only mean?</h3>
+<p><code>--ff-only</code> is a flag on <code>git merge</code> that refuses to merge if a fast-forward isn&#39;t possible. It prevents the fallback to a merge commit that the default <code>git merge</code> would do. Used after a rebase, it enforces linear history.</p>
+<h3>What&#39;s the difference between --ff and --ff-only?</h3>
+<p><code>--ff</code> (the default) fast-forwards when possible and creates a merge commit when not. <code>--ff-only</code> refuses entirely when fast-forward isn&#39;t possible. <code>--ff</code> is a fallback; <code>--ff-only</code> is a strict requirement.</p>
+<h3>What does &quot;rebase v. ff only&quot; mean?</h3>
+<p>It usually means someone is comparing &quot;just rebase&quot; against &quot;rebase and then merge with <code>--ff-only</code>.&quot; The second option is stricter: it guarantees the result is linear, because <code>--ff-only</code> fails if it isn&#39;t. Most teams using the rebase workflow pair it with <code>--ff-only</code> for that reason.</p>
+<h3>Is rebase dangerous?</h3>
+<p>Rebase is dangerous on shared branches. If anyone else has pulled your branch, rebasing it rewrites history that other people depend on. On your own feature branches, before anyone else pulls them, rebase is safe and often preferred.</p>
+<h3>What&#39;s the difference between git merge and git rebase for a team?</h3>
+<p>Merge preserves history, including every branch and merge point. Rebase produces a linear history that looks like no branch ever existed. Merge is safer for teams; rebase is cleaner. Most teams choose based on how much they value commit history granularity versus readability.</p>
+<h3>Should I use --ff-only with rebase?</h3>
+<p>Yes, if you want to guarantee linear history. <code>--ff-only</code> prevents accidental merge commits when the rebase didn&#39;t fully catch you up. It fails loudly instead of silently creating a merge commit.</p>
+<h3>What&#39;s the difference between squash and merge?</h3>
+<p>Squash and merge takes all commits on a feature branch and combines them into a single commit on the target branch. Merge commits preserve all individual commits plus a merge commit. Squash produces cleaner history at the cost of granular detail.</p>
+<h3>What&#39;s the best workflow for a team?</h3>
+<p>It depends on team size and Git skill level. Small, Git-savvy teams often prefer rebase + <code>--ff-only</code> for the cleanest history. Larger or mixed-skill teams typically use squash + merge. Very large or compliance-heavy teams often stick with merge commits for the complete audit trail.</p>
+<h3>Can I switch workflows later?</h3>
+<p>Yes. Switching from merge commits to squash + merge is easy: just change the platform default. Switching from squash + merge to rebase + <code>--ff-only</code> is also straightforward. Switching from a linear history to merge commits is possible but the history becomes mixed going forward—past history doesn&#39;t change.</p>
 <hr>
 <p><em>Need help standardizing your team&#39;s Git workflow or migrating to a cleaner history? Red Surge Technology helps teams adopt version control practices that scale. <a href="/contact">Get in touch</a> to discuss your workflow.</em></p>
 
@@ -491,6 +665,14 @@ git merge feature
         <h3 class="cs-sidebar-heading">Recent Posts</h3>
         <ul class="cs-sidebar-list">
           
+          <li class="cs-sidebar-item">
+            <a href="/blog/npm-vs-pnpm-vs-yarn-2026.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/npm-vs-pnpm-vs-yarn-2026-100.webp"
+     alt="npm vs pnpm vs yarn in 2026: Which Package Manager Should You Use?" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">npm vs pnpm vs yarn in 2026: Which Package Manager Should You Use?</span>
+            </a>
+          </li>
           <li class="cs-sidebar-item">
             <a href="/blog/trpc-vs-graphql-vs-rest-2026.html" class="cs-sidebar-link">
               <img class="cs-sidebar-thumb"
@@ -521,14 +703,6 @@ git merge feature
      src="/images/blog/uploads/playwright-vs-cypress-2026-100.webp"
      alt="Playwright vs Cypress in 2026: Why Playwright Won (And When Cypress Still Makes Sense)" width="80" height="60" loading="lazy" decoding="async" />
               <span class="cs-sidebar-title">Playwright vs Cypress in 2026: Why Playwright Won (And When Cypress Still Makes Sense)</span>
-            </a>
-          </li>
-          <li class="cs-sidebar-item">
-            <a href="/blog/nextjs-vs-vite-2026.html" class="cs-sidebar-link">
-              <img class="cs-sidebar-thumb"
-     src="/images/blog/uploads/nextjs-vs-vite-2026-100.webp"
-     alt="Next.js vs Vite: When to Use Each for React in 2026" width="80" height="60" loading="lazy" decoding="async" />
-              <span class="cs-sidebar-title">Next.js vs Vite: When to Use Each for React in 2026</span>
             </a>
           </li>
         </ul>
