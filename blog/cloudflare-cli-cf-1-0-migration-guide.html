@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+    <!-- Preload LCP banner image -->
+    <link rel="preload" as="image"
+      href="/images/banner_bg_red-1280w.webp"
+      imagesrcset="/images/banner_bg_red-360w.webp 360w,
+                   /images/banner_bg_red-720w.webp 720w,
+                   /images/banner_bg_red-1280w.webp 1280w"
+      imagesizes="100vw"
+      type="image/webp"
+      fetchpriority="high" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Language" content="en-US" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Primary Meta Tags -->
+    <title>Cloudflare CLI (cf) 1.0: Wrangler Migration Guide 2026</title>
+    <meta name="description" content="Cloudflare CLI (cf) 1.0 replaces Wrangler as the default CLI. Learn the 2,900+ commands, cloudflare.config.ts, Build Output v1, agent support, and the one-command migration." />
+    <meta name="author" content="Collin Stewart" />
+    <meta name="robots" content="index, follow" />
+    
+    <meta name="keywords" content="Cloudflare, CLI, DevOps, Web Development, Tooling" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide" />
+    <meta property="og:title" content="Cloudflare CLI (cf) 1.0: Wrangler Migration Guide 2026" />
+    <meta property="og:description" content="Cloudflare CLI (cf) 1.0 replaces Wrangler as the default CLI. Learn the 2,900+ commands, cloudflare.config.ts, Build Output v1, agent support, and the one-command migration." />
+    <meta property="og:image" content="https://redsurgetechnology.com/images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Red Surge Technology" />
+    <meta property="article:published_time" content="2026-12-11T10:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-12-11T10:00:00.000Z" />
+    <meta property="article:section" content="Web Development" />
+    <meta property="article:tag" content="Cloudflare" />
+    <meta property="article:tag" content="CLI" />
+    <meta property="article:tag" content="DevOps" />
+    <meta property="article:tag" content="Web Development" />
+    <meta property="article:tag" content="Tooling" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide" />
+    <meta name="twitter:title" content="Cloudflare CLI (cf) 1.0: Wrangler Migration Guide 2026" />
+    <meta name="twitter:description" content="Cloudflare CLI (cf) 1.0 replaces Wrangler as the default CLI. Learn the 2,900+ commands, cloudflare.config.ts, Build Output v1, agent support, and the one-command migration." />
+    <meta name="twitter:image" content="https://redsurgetechnology.com/images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide.webp" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#d90700" />
+
+    <!-- CSS: inlined to eliminate render-blocking and prevent FOUC/CLS -->
+    <style>.cs-title,.cs-topper{line-height:1.2em;text-align:inherit}.cs-text,.cs-title,.cs-topper{text-align:inherit}:root{--primary:#d90700;--primaryLight:#ff4d4d;--secondary:#00D2D9;--secondaryLight:#66E5E8;--headerColor:#1a1a1a;--bodyTextColor:#4e4b66;--bodyTextColorWhite:#fafbfc;--topperFontSize:clamp(0.8125rem, 1.6vw, 1rem);--headerFontSize:clamp(1.9375rem, 3.9vw, 3.0625rem);--bodyFontSize:1rem;--sectionPadding:clamp(3.75rem, 7.82vw, 4.25rem) 1rem}body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}*,:after,:before{box-sizing:border-box}.cs-topper{font-size:var(--topperFontSize);text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--primary);margin-bottom:.25rem;display:block}.cs-title{font-size:var(--headerFontSize);font-weight:900;max-width:43.75rem;margin:0 0 1rem;color:var(--headerColor);position:relative}.cs-text{font-size:var(--bodyFontSize);line-height:1.5em;width:100%;max-width:40.625rem;margin:0;color:var(--bodyTextColor)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+    <style>html{scroll-behavior:smooth}@media only screen and (max-width:1023px){#cs-navigation .cs-line1,#cs-navigation .cs-line2{animation-duration:.7s;animation-timing-function:ease;animation-fill-mode:forwards;animation-direction:normal}body.cs-open{overflow:hidden}body.scroll #cs-navigation{transform:translateY(-3.3125rem)}#cs-navigation{width:100%;box-sizing:border-box;background-color:#fff;box-shadow:rgba(149,157,165,.2) 0 8px 24px;position:fixed;z-index:10000;transition:transform .3s}#cs-navigation:before{content:"";width:100%;height:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:absolute;display:block;top:100%;right:0;z-index:-1100;opacity:0;transition:height .5s,opacity .5s}#cs-navigation.cs-active:before{height:150vh;opacity:1}#cs-navigation.cs-active .cs-ul-wrapper{opacity:1;transform:scaleY(1);transition-delay:0.15s}#cs-navigation.cs-active .cs-li{transform:translateY(0);opacity:1}#cs-navigation .cs-top-bar{width:100%;display:flex;justify-content:center;align-items:center}#cs-navigation .cs-top-container{width:100%;padding:1rem 1.5rem;box-sizing:border-box;background-color:#f7f7f7;display:flex;justify-content:space-between;align-items:center;gap:1rem}#cs-navigation .cs-top-contact{width:auto;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:clamp(1rem,2vw,1.5rem)}#cs-navigation .cs-top-link{font-size:.875rem;line-height:1.5em;text-decoration:none;margin:0;color:var(--bodyTextColor);display:flex;justify-content:flex-start;align-items:center;gap:.5rem;position:relative}#cs-navigation .cs-button-solid,#cs-navigation .cs-top-link:nth-of-type(2){display:none}#cs-navigation .cs-link-icon{width:1rem;height:auto;display:block}#cs-navigation .cs-top-social{visibility:visible;opacity:1;display:flex;justify-content:center;align-items:center;gap:.5rem;transition:opacity .3s,visibility .3s,height .3s}#cs-navigation .cs-social-link{text-decoration:none;display:flex;justify-content:center;align-items:center;gap:1rem}#cs-navigation .cs-social-icon{width:1.25rem;height:auto;display:block}#cs-navigation .cs-container{width:100%;padding:1.25rem 1rem;box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;position:relative}#cs-navigation .cs-logo{width:auto;height:2.5rem;margin:0 auto 0 0;padding:0;box-sizing:border-box;display:flex;justify-content:center;align-items:center;order:1;z-index:10}#cs-navigation .cs-logo img{width:175px;height:70px;object-fit:contain}#cs-navigation .cs-nav{order:2}#cs-navigation .cs-toggle{width:2.875rem;height:2.875rem;margin:0 0 0 auto;background-color:var(--primary);border:none;display:flex;justify-content:center;align-items:center;transition:transform .6s}#cs-navigation .cs-toggle.cs-active{transform:rotate(180deg)}#cs-navigation .cs-active .cs-line1{top:50%;transform:translate(-50%,-50%) rotate(225deg)}#cs-navigation .cs-active .cs-line2{top:50%;transform-origin:center;transform:translate(-50%,-50%) translateY(0) rotate(-225deg)}#cs-navigation .cs-active .cs-line3{bottom:100%;opacity:0}#cs-navigation .cs-box{width:clamp(1.5rem,2vw,1.75rem);height:1rem;position:relative}#cs-navigation .cs-line{width:100%;height:2px;border-radius:2px;background-color:#fafbfc;position:absolute;left:50%;transform:translateX(-50%)}#cs-navigation .cs-line1{top:0;transform-origin:center}#cs-navigation .cs-line2{top:50%;transform:translateX(-50%) translateY(-50%);transition:top .3s,left .3s,transform .5s}#cs-navigation .cs-line3{bottom:0;transition:bottom .3s,opacity .3s}#cs-navigation .cs-ul-wrapper{width:100%;height:auto;padding-bottom:3rem;opacity:0;background-color:#fff;box-shadow:inset rgba(0,0,0,.2) 0 8px 24px;overflow:hidden;position:absolute;top:100%;left:0;z-index:-1;transform:scaleY(0);transform-origin:top;transition:transform .4s,opacity .3s}#cs-navigation .cs-ul{margin:0;padding:3rem 0 0;width:100%;height:auto;max-height:65vh;overflow:scroll;display:flex;justify-content:flex-start;flex-direction:column;align-items:center;gap:1.25rem}#cs-navigation .cs-li:first-of-type{transition-delay:50ms}#cs-navigation .cs-li:nth-of-type(2){transition-delay:0.1s}#cs-navigation .cs-li:nth-of-type(3){transition-delay:0.15s}#cs-navigation .cs-li:nth-of-type(4){transition-delay:0.2s}#cs-navigation .cs-li:nth-of-type(5){transition-delay:0.25s}#cs-navigation .cs-li:nth-of-type(6){transition-delay:0.3s}#cs-navigation .cs-li:nth-of-type(7){transition-delay:0.35s}#cs-navigation .cs-li:nth-of-type(8){transition-delay:0.4s}#cs-navigation .cs-li:nth-of-type(9){transition-delay:0.45s}#cs-navigation .cs-li:nth-of-type(10){transition-delay:0.5s}#cs-navigation .cs-li:nth-of-type(11){transition-delay:0.55s}#cs-navigation .cs-li:nth-of-type(12){transition-delay:0.6s}#cs-navigation .cs-li:nth-of-type(13){transition-delay:0.65s}#cs-navigation .cs-li-link{font-size:clamp(1rem, 2.5vw, 1.5rem);line-height:1.2em;text-decoration:none;margin:0;color:var(--headerColor);display:inline-block;position:relative}#cs-navigation .cs-li-link.cs-active,#cs-navigation .cs-li-link:hover{color:var(--primary)}#cs-navigation .cs-li{list-style:none;margin-right:0;transform:translateY(-4.375rem);opacity:0;transition:transform .6s,opacity .9s;text-align:center;width:100%;display:block}#cs-navigation .cs-dropdown{position:relative;color:var(--bodyTextColorWhite)}#cs-navigation .cs-dropdown.cs-active .cs-drop-ul{height:auto;opacity:1;visibility:visible;margin:.75rem 0 0;padding:.75rem 0}#cs-navigation .cs-dropdown.cs-active .cs-drop-link{opacity:1}#cs-navigation .cs-dropdown .cs-li-link{position:relative;transition:opacity .3s}#cs-navigation .cs-drop-icon{width:.9375rem;height:auto;position:absolute;top:50%;right:-1.25rem;transform:translateY(-50%)}#cs-navigation .cs-drop-ul{width:100%;height:0;margin:0;padding:0;background-color:var(--primary);overflow:hidden;opacity:0;visibility:hidden;display:flex;justify-content:flex-start;flex-direction:column;align-items:center;gap:.75rem;transition:padding .3s,margin .3s,height .3s,opacity .3s,visibility .3s}#cs-navigation .cs-drop-li{list-style:none}#cs-navigation .cs-li-link.cs-drop-link{font-size:clamp(.875rem, 2vw, 1.25rem);color:#fff}}@media only screen and (min-width:0rem){#cta-1185,#cta-1185 .cs-content{flex-direction:column;display:flex;width:100%}#cta-1185,#cta-1185 .cs-button-solid{position:relative;z-index:1;box-sizing:border-box}#cta-1185{max-width:80rem;margin:var(--sectionPadding);margin-left:auto;margin-right:auto;margin-top:0;padding:3.75rem clamp(1rem,7vw,3.75rem);border:1px solid #484848;align-items:center;justify-content:center}#cta-1185 .cs-content{text-align:center;max-width:25rem;align-items:center;gap:1.5rem}#cta-1185 .cs-title{width:100%;font-size:1.9375rem;margin:0;color:var(--bodyTextColorWhite)}#cta-1185 .cs-form{width:100%;max-width:45.3125rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;flex:none}#cta-1185 .cs-input{font-size:1rem;width:100%;height:clamp(2.875rem,5.5vw,3.5rem);margin:0;padding:0 0 0 1.25rem;border:none;box-sizing:border-box;display:block}#cta-1185 .cs-input::placeholder{color:#767676}#cta-1185 .cs-button-solid{font-size:1rem;line-height:clamp(2.875rem, 5.5vw, 3.5rem);text-decoration:none;font-weight:700;text-align:center;margin:0;color:#fff;min-width:9.375rem;padding:0 1.5rem;background-color:var(--primary);display:inline-block}#cta-1185 .cs-button-solid:before{content:"";position:absolute;height:100%;width:0%;background:#000;opacity:1;top:0;left:0;z-index:-1;transition:width .3s}#cs-footer-1185 .cs-nav-link:hover:before,#cta-1185 .cs-button-solid:hover:before{width:100%}#cta-1185 .cs-submit{width:100%;border:none;transition:color .3s}#cta-1185 .cs-submit:before{background-color:#fff}#cta-1185 .cs-submit:hover{cursor:pointer;color:var(--primary)}#cs-footer-1185 .cs-copyright-link,#cs-footer-1185 .cs-nav-link{text-decoration:none;transition:color .3s}#cs-footer-1185{padding:var(--sectionPadding);padding-top:clamp(7.5rem,15vw,12.5rem);position:relative}#cs-footer-1185 .cs-container{width:100%;max-width:43.75rem;margin:auto;display:flex;justify-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:2.5rem}#cs-footer-1185 .cs-logo-group{width:100%;position:relative}#cs-footer-1185 .cs-logo{width:12.3125rem;height:auto;display:block;margin-bottom:1.5rem}#cs-footer-1185 .cs-logo-img{width:100%;height:auto}#cs-footer-1185 .cs-logo-img.dark{display:none}#cs-footer-1185 .cs-text{font-size:clamp(.875rem, 2.5vw, 1rem);line-height:1.5em;margin:0;width:78%;max-width:26.25rem;color:var(--bodyTextColorWhite)}#cs-footer-1185 .cs-nav{width:100%;padding:0;margin:0;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:.75rem}#cs-footer-1185 .cs-nav-li{list-style:none;display:flex;justify-content:flex-start;align-items:flex-start}#cs-footer-1185 .cs-header{font-size:1rem;line-height:1.2em;text-transform:uppercase;font-weight:700;margin-bottom:.75rem;color:var(--bodyTextColorWhite);position:relative;display:block}#cs-footer-1185 .cs-nav-link{font-size:1rem;line-height:1.5em;color:var(--bodyTextColorWhite);position:relative;display:inline-block}#cs-footer-1185 .cs-nav-link:before{content:"";width:0%;height:.125rem;background:currentColor;opacity:1;position:absolute;display:block;bottom:-.125rem;left:0;transition:width .3s}#cs-footer-1185 .cs-copyright-link:hover,#cs-footer-1185 .cs-nav-link:hover{color:var(--secondary)}#cs-footer-1185 .cs-icon{width:1.5rem;height:auto;margin-right:.75rem}#cs-footer-1185 .cs-background,#cs-footer-1185 .cs-background img,#cs-footer-1185 .cs-background:before{height:100%;width:100%;position:absolute;top:0;left:0}#cs-footer-1185 .cs-bottom{max-width:80rem;margin:2rem auto auto;padding-top:1.5rem;border-top:1px solid #484848;display:flex;justify-content:space-between;align-items:center;color:#fff;flex-direction:column}#cs-footer-1185 .cs-copyright,#cs-footer-1185 .cs-copyright-link{font-size:1rem;line-height:1.5em;color:var(--bodyTextColorWhite)}#banner-712 .cs-background,#cs-footer-1185 .cs-background{display:block;z-index:-1}#cs-footer-1185 .cs-background:before{content:"";display:block;background:-moz-linear-gradient(left,rgba(26,26,26,.94) 0,#1a1a1a 100%);background:-webkit-linear-gradient(left,rgba(26,26,26,.94) 0,#1a1a1a 100%);background:linear-gradient(to right,rgba(26,26,26,.94) 0,#1a1a1a 100%);opacity:.97;z-index:1}#banner-712 .cs-background img,#cs-footer-1185 .cs-background img{object-fit:cover}#cs-footer-1185 .cs-graphic{width:100%;height:auto;position:absolute;top:0;left:0}#banner-712{padding:clamp(12.9375rem,12vw,14rem) 1rem 5.25rem;position:relative;z-index:1}#banner-712 .cs-container{text-align:center;width:100%;max-width:80rem;margin:auto;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:1rem}#banner-712 .cs-int-title{font-size:clamp(2.4375rem, 6.4vw, 3.8125rem);font-weight:900;line-height:1.2em;text-align:inherit;margin:0;color:var(--bodyTextColorWhite);position:relative}#banner-712 .cs-background,#banner-712 .cs-background img,#banner-712 .cs-background:before{position:absolute;top:0;left:0;height:100%;width:100%}#banner-712 .cs-background:before{content:"";display:block;background:#000;opacity:.75;z-index:1}#content-page-714{box-sizing:border-box;width:100%;max-width:80rem;margin:0 auto;background-color:#fff;position:relative;z-index:1}#content-page-714 .cs-container{width:100%;max-width:80rem;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(3rem,6vw,4rem);position:relative}#content-page-714 .cs-content{text-align:left;width:100%;display:flex;flex-direction:column;align-items:flex-start}#content-page-714 .main-img-container{margin-bottom:1.5rem;width:100%}#content-page-714 .main-img-container img{width:100%;height:auto;margin:1rem 0;display:block}#content-page-714 .cs-title{font-size:var(--headerFontSize);font-weight:900;line-height:1.2em;text-align:inherit;width:100%;max-width:100%;margin:0 0 1rem;color:var(--headerColor);position:relative}#content-page-714 h2,#content-page-714 h3,#content-page-714 h4,#content-page-714 h5,#content-page-714 h6{font-weight:700;text-align:inherit;margin:0 0 1rem;color:var(--headerColor)}#content-page-714 .cs-color,#content-page-714 h3{color:var(--primary)}#content-page-714 h2{font-size:2rem;margin-top:2rem}#content-page-714 h3{font-size:1.5rem}#content-page-714 h4,#content-page-714 h5,#content-page-714 h6{font-size:1.25rem}#content-page-714 .cs-button-solid,#content-page-714 p:last-of-type{margin-bottom:2rem}#content-page-714 p{font-size:var(--bodyFontSize);line-height:1.5em;text-align:inherit;width:100%;margin:0 0 1rem;color:var(--bodyTextColor)}#content-page-714 p a{font-size:inherit;line-height:inherit;text-decoration:underline;color:var(--primary)}#content-page-714 ol,#content-page-714 ul{padding-left:1.5rem;margin:0 0 2rem;color:var(--bodyTextColor);display:flex;flex-direction:column;gap:1rem}#content-page-714 ul li{list-style:none;color:inherit;position:relative}#content-page-714 ul li:before{content:"";width:3px;height:3px;background:currentColor;opacity:1;border-radius:50%;position:absolute;display:block;top:.625rem;left:-.75rem}#content-page-714 .cs-image-group{font-size:min(1vw, 1em);width:33.875em;height:48.3125em;display:none;flex:none;position:relative;z-index:1}#content-page-714 .cs-picture{width:33.875em;height:40.4375em;border-radius:17.8125em;border:.75em solid #fff;background-color:#f7f7f7;box-sizing:border-box;overflow:hidden;display:block;position:absolute;top:0;left:0}#content-page-714 .cs-picture img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0}#content-page-714 .cs-flower{width:22.625em;height:auto;display:block;position:absolute;bottom:-2.375em;right:-3em;z-index:-1;transform:rotate(142deg)}#content-page-714 .cs-sense{width:5em;height:auto;position:absolute;top:-.25em;left:.625em;transform:rotate(90deg)}#content-page-714 .cs-background{display:none}}@media only screen and (min-width:48rem){#cs-navigation .cs-top-link:nth-of-type(2){display:flex}#cta-1185 .cs-container{padding-left:3.75rem;padding-right:3.75rem}#cta-1185 .cs-content{max-width:100%}#cs-footer-1185 .cs-bottom,#cta-1185 .cs-form{flex-direction:row}#cta-1185 .cs-input{width:100%;max-width:32.8125rem}#cta-1185 .cs-submit{width:auto;min-width:11.875rem;flex:none}#cs-footer-1185 .cs-container{row-gap:0;flex-direction:row;justify-content:space-between;row-gap:2.5rem}#cs-footer-1185 .cs-nav{width:auto}#banner-712 .cs-background:before{opacity:1;background:linear-gradient(90.01deg,rgba(0,0,0,.85) 16.86%,rgba(0,0,0,0) 100%)}#content-page-714 .cs-container{flex-direction:column;align-items:flex-start}#content-page-714 .cs-image-group{display:block;order:-1}#content-page-714 .cs-content{margin-left:auto}#content-page-714 .cs-background{width:20%;height:100%;background-color:#f7f7f7;display:block;position:absolute;left:0;top:0;z-index:-1}#content-page-714 .cs-background img{width:100%;height:100%;opacity:.2;object-fit:cover;position:absolute;top:0;left:0;z-index:1}}@media only screen and (min-width:64rem){#cs-navigation .cs-dropdown{position:relative}#cs-navigation .cs-dropdown:hover{cursor:pointer}#cs-navigation .cs-dropdown:hover .cs-drop-ul{transform:scaleY(1);opacity:1;visibility:visible}#cs-navigation .cs-dropdown:hover .cs-drop-li{opacity:1;transform:translateY(0)}#cs-navigation .cs-drop-icon{width:.75rem;height:auto;margin-left:.25rem;display:inline-block}#cs-navigation .cs-drop-ul{min-width:12.5rem;margin:0;padding:0;background-color:#fff;overflow:hidden;opacity:0;visibility:hidden;box-shadow:rgba(149,157,165,.2) 0 10px 16px;border-bottom:5px solid var(--primary);position:absolute;top:100%;z-index:-100;transform:scaleY(0);transform-origin:top;transition:transform .3s,visibility .3s,opacity .3s}#cs-navigation .cs-drop-li{list-style:none;font-size:1rem;text-decoration:none;opacity:0;width:100%;height:auto;display:block;transform:translateY(-.625rem);transition:opacity .6s,transform .6s}#cs-navigation .cs-drop-li:first-of-type{transition-delay:50ms}#cs-navigation .cs-drop-li:nth-of-type(2){transition-delay:0.1s}#cs-navigation .cs-drop-li:nth-of-type(3){transition-delay:0.15s}#cs-navigation .cs-drop-li:nth-of-type(4){transition-delay:0.2s}#cs-navigation .cs-drop-li:nth-of-type(5){transition-delay:0.25s}#cs-navigation .cs-drop-li:nth-of-type(6){transition-delay:0.3s}#cs-navigation .cs-drop-li:nth-of-type(7){transition-delay:0.35s}#cs-navigation .cs-drop-li:nth-of-type(8){transition-delay:0.4s}#cs-navigation .cs-drop-li:nth-of-type(9){transition-delay:0.45s}#cs-navigation .cs-drop-li:nth-of-type(10){transition-delay:0.5s}#cs-navigation .cs-drop-li:nth-of-type(11){transition-delay:0.55s}#cs-navigation .cs-drop-li:nth-of-type(12){transition-delay:0.6s}#cs-navigation .cs-drop-li:nth-of-type(13){transition-delay:0.65s}#cs-navigation .cs-li-link.cs-drop-link{font-size:1rem;white-space:nowrap;line-height:1.5em;text-decoration:none;width:100%;padding:.75rem;box-sizing:border-box;color:var(--bodyTextColor);display:block;transition:color .3s,background-color .3s}#cs-navigation .cs-li-link.cs-drop-link:hover{color:var(--primary);background-color:#f7f7f7}#cs-navigation .cs-li-link.cs-drop-link:before,#cs-navigation .cs-toggle{display:none}body.scroll #cs-navigation{transform:translateY(-3.3125rem)}#cs-navigation{width:100%;padding:0;box-sizing:border-box;background-color:#fff;box-shadow:rgba(149,157,165,.2) 0 8px 24px;position:fixed;z-index:10000;transition:transform .3s}#cs-navigation .cs-top-bar{width:100%;display:flex;justify-content:center;align-items:center}#cs-navigation .cs-top-container{width:100%;max-width:80rem;padding:1rem;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:3.125rem;position:relative;z-index:1}#cs-navigation .cs-top-container:before{content:"";width:100vw;height:100%;background:#f5f5f5;opacity:1;position:absolute;display:block;top:0;left:50%;z-index:-1;transform:translateX(-50%)}#cs-navigation .cs-top-contact{display:flex;justify-content:flex-start;align-items:center;gap:1.5rem}#cs-navigation .cs-top-link{font-size:.875rem;line-height:1.5em;text-decoration:none;margin:0;color:var(--bodyTextColor);display:flex;justify-content:flex-start;align-items:center;gap:.5rem;position:relative}#cs-navigation .cs-top-link:hover{text-decoration:underline}#cs-navigation .cs-link-icon{width:1rem;height:auto;display:block}#cs-navigation .cs-top-social{display:flex;justify-content:center;align-items:center;gap:1rem}#cs-navigation .cs-social-link{text-decoration:none;display:flex;justify-content:center;align-items:center;transition:transform .3s}#cs-navigation .cs-button-solid,#cs-navigation .cs-li-link{text-decoration:none;position:relative;transition:color .3s}#cs-navigation .cs-social-link:hover{transform:scale(1.1)}#cs-navigation .cs-social-icon{width:1.25rem;height:auto;display:block}#cs-navigation .cs-container{width:100%;max-width:80rem;margin:auto;padding:0 1rem;box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:1.5rem;position:relative}#cs-navigation .cs-logo{height:clamp(2.5rem,4vw,2.75rem);margin:0 auto 0 0;padding:0;display:flex;justify-content:center;align-items:center;z-index:100}#cs-navigation .cs-logo img{width:175px;height:70px;object-fit:contain}#cs-navigation .cs-ul{width:100%;margin:0;padding:0;display:flex;justify-content:flex-start;align-items:center;gap:3rem}#cs-navigation .cs-li{list-style:none;padding:1.9375rem 0;flex:none}#cs-navigation .cs-li-link{font-size:clamp(.875rem, 1.3vw, 1rem);line-height:1.5em;margin:0;color:var(--headerColor);display:block}#cs-navigation .cs-li-link:hover{color:var(--primary)}#cs-navigation .cs-li-link.cs-active{font-weight:700;color:var(--headerColor)}#cs-navigation .cs-button-solid{font-size:1rem;line-height:clamp(2.875em, 5.5vw, 3.5em);font-weight:700;text-align:center;margin:0;color:#fff;padding:0 2rem;background-color:var(--primary);overflow:hidden;display:inline-block;z-index:1;box-sizing:border-box}#cs-navigation .cs-button-solid:before{content:"";position:absolute;height:100%;width:0%;background:#1a1a1a;opacity:1;top:0;left:0;z-index:-1;transition:width .3s}#cs-footer-1185 .cs-text,#cs-navigation .cs-button-solid:hover:before{width:100%}#cs-navigation .cs-nav-button{line-height:2.875rem;margin-left:1.5rem}#cs-footer-1185 .cs-container{max-width:80rem;flex-wrap:nowrap;justify-content:flex-end;column-gap:5.25rem}#cs-footer-1185 .cs-logo-group{width:30%;max-width:24.1875rem;margin-right:auto}}@media only screen and (min-width:81.25rem){#cta-1185 .cs-content{flex-direction:row}#cta-1185 .cs-form{width:60%}#content-page-714 .cs-image-group{font-size:inherit;position:absolute;top:0;left:-6.25rem}#content-page-714 .cs-background{width:50%;margin-right:20.9375rem;left:auto;right:50%}}@media only screen and (min-width:112.5rem){#cs-footer-1185{padding-top:12vw}}.cs-breadcrumb{max-width:80rem;margin:0 auto;padding:.75rem 1rem}.cs-breadcrumb-list{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0;font-size:.8125rem;color:#6b7280}.cs-breadcrumb-link{color:#d90700;text-decoration:none;transition:opacity .2s}.cs-breadcrumb-link:hover{opacity:.75;text-decoration:underline}.cs-breadcrumb-sep{color:#9ca3af;margin:0 .15rem}.cs-breadcrumb-current{color:#374151;font-weight:500;max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;padding:.875rem 1rem;margin-bottom:1.5rem;background:#f9fafb;border-left:3px solid #d90700;border-radius:0 6px 6px 0;font-size:.8125rem;color:#4b5563}.cs-meta-item{display:flex;align-items:center;gap:.375rem;line-height:1}.cs-meta-icon{flex-shrink:0;color:#d90700;opacity:.85}.cs-meta-date time{font-weight:600;color:#1f2937}.cs-meta-updated span{font-style:italic;color:#6b7280}.cs-meta-updated time{font-style:normal;font-weight:500;color:#374151}.cs-meta-author [itemprop=name]{font-weight:600;color:#1f2937}.cs-meta-readtime span{font-weight:500}.cs-meta-category span{display:inline-block;background:#d90700;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2em .65em;border-radius:999px;line-height:1.6}@media (min-width:640px){.cs-meta-item+.cs-meta-item::before{content:"";display:inline-block;width:1px;height:1rem;background:#d1d5db;margin-right:.75rem}}.cs-tags{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:2rem}.cs-tags-icon{color:#9ca3af;flex-shrink:0;margin-right:.1rem}.cs-tag{display:inline-block;background:#f3f4f6;color:#374151;border:1px solid #e5e7eb;font-size:.75rem;font-weight:500;padding:.25em .7em;border-radius:999px;line-height:1.6;transition:background .15s,border-color .15s,color .15s;cursor:default}.cs-tag:hover{background:#fef2f2;border-color:#fca5a5;color:#d90700}.cs-card-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;margin-bottom:.75rem}.cs-card-tags .cs-tag{font-size:.7rem}.cs-date,.cs-reading-time{display:inline-flex;align-items:center;gap:.25rem}.cs-date svg,.cs-reading-time svg{color:#d90700;opacity:.8;flex-shrink:0}.cs-pagination{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin-top:2.5rem}@media (max-width:479px){.cs-post-meta{gap:.5rem .75rem;font-size:.75rem}.cs-breadcrumb-current{max-width:24ch}}.cs-post-layout{display:flex;align-items:flex-start;gap:40px;max-width:1280px;margin:0 auto}.cs-post-sidebar{flex:0 0 280px;position:sticky;top:20px}.cs-post-main{flex:1;min-width:0}@media (max-width:900px){.cs-post-layout{flex-direction:column}.cs-post-sidebar{flex:1 1 auto;width:100%;position:static}}.cs-ad-slot{margin:24px 0;text-align:center}.cs-ad-label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#999;margin-bottom:6px}.cs-ad-top{margin:0 0 16px;padding:12px 0}.cs-ad-sidebar{margin:0 0 24px}.cs-sidebar-recent{border:1px solid #eee;border-radius:8px;padding:16px}.cs-sidebar-heading{font-size:16px;margin:0 0 12px}.cs-sidebar-list{list-style:none;margin:0;padding:0}.cs-sidebar-item+.cs-sidebar-item{margin-top:12px}.cs-sidebar-link{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit}.cs-sidebar-thumb{width:80px;height:60px;object-fit:cover;border-radius:4px;flex-shrink:0}.cs-sidebar-title{font-size:13px;line-height:1.35}#content-page-714{box-sizing:border-box;width:100%}#content-page-714 .cs-post-layout{width:100%;max-width:100%;box-sizing:border-box}#content-page-714 .cs-post-content,#content-page-714 .cs-post-main{width:100%;max-width:100%;min-width:0;box-sizing:border-box}#content-page-714 .cs-post-content iframe,#content-page-714 .cs-post-content img,#content-page-714 .cs-post-content video{max-width:100%;height:auto}#content-page-714 .cs-post-content pre{max-width:100%;overflow-x:auto;box-sizing:border-box}#content-page-714 .cs-post-content table{max-width:100%}#content-page-714 .cs-post-content,#content-page-714 .cs-post-content a,#content-page-714 .cs-post-content li,#content-page-714 .cs-post-content p{overflow-wrap:anywhere;word-break:normal}.cs-table-wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:1.75rem 0;border-radius:8px;border:1px solid #e5e7eb;background:#fff;position:relative;background:linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right center/24px 100% no-repeat local,linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left center/24px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.15),rgba(0,0,0,0)) right center/12px 100% no-repeat,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.15),rgba(0,0,0,0)) left center/12px 100% no-repeat,#fff}.cs-table-wrap::-webkit-scrollbar{height:6px}.cs-table-wrap::-webkit-scrollbar-track{background:#f3f4f6;border-radius:0 0 8px 8px}.cs-table-wrap::-webkit-scrollbar-thumb{background:#cbd2d9;border-radius:4px}.cs-table-wrap::-webkit-scrollbar-thumb:hover{background:#9ca3af}#content-page-714 .cs-post-content table,#content-page-714 .cs-table-wrap table{width:100%;border-collapse:collapse;border-spacing:0;font-size:.9375rem;line-height:1.5;color:var(--bodyTextColor);background-color:transparent}#content-page-714 .cs-table-wrap--wide table{min-width:640px}#content-page-714 .cs-post-content thead,#content-page-714 .cs-table-wrap thead{background-color:#fef2f2;border-bottom:2px solid var(--primary)}#content-page-714 .cs-post-content thead th,#content-page-714 .cs-table-wrap thead th{font-size:.875rem;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;color:var(--headerColor);padding:.875rem 1rem;border-bottom:2px solid var(--primary);vertical-align:bottom;white-space:nowrap}#content-page-714 .cs-post-content tbody td,#content-page-714 .cs-table-wrap tbody td{padding:.8125rem 1rem;border-bottom:1px solid #eef0f3;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:normal}#content-page-714 .cs-post-content tbody tr:nth-child(2n),#content-page-714 .cs-table-wrap tbody tr:nth-child(2n){background-color:#fafbfc}@media (hover:hover) and (pointer:fine){#content-page-714 .cs-post-content tbody tr:hover,#content-page-714 .cs-table-wrap tbody tr:hover{background-color:#fef9f9;transition:background-color .15s}}#content-page-714 .cs-post-content tbody tr:last-child td,#content-page-714 .cs-table-wrap tbody tr:last-child td{border-bottom:none}#content-page-714 .cs-post-content td code,#content-page-714 .cs-post-content th code,#content-page-714 .cs-table-wrap td code,#content-page-714 .cs-table-wrap th code{font-size:.85em;background:#f0f0f0;padding:.15em .4em;border-radius:3px;overflow-wrap:anywhere;word-break:break-word}#content-page-714 .cs-post-content td a,#content-page-714 .cs-table-wrap td a{color:var(--primary);text-decoration:underline;text-underline-offset:2px}#content-page-714 .cs-post-content td a:hover,#content-page-714 .cs-table-wrap td a:hover{text-decoration:none}@media (max-width:767px){#content-page-714{padding-left:1rem;padding-right:1rem}#content-page-714 .cs-post-layout{gap:2rem}#content-page-714 .cs-post-main{width:100%}#content-page-714 .cs-post-content h1,#content-page-714 .cs-post-content h2,#content-page-714 .cs-post-content h3,#content-page-714 .cs-post-content h4{max-width:100%;overflow-wrap:anywhere}#content-page-714 .cs-table-wrap{width:calc(100% + 2rem);border-radius:0;border-left:none;border-right:none;margin:1.5rem -1rem}#content-page-714 .cs-table-wrap table{font-size:.875rem}#content-page-714 .cs-post-content thead th,#content-page-714 .cs-table-wrap thead th{font-size:.75rem;padding:.75rem .875rem;letter-spacing:.02em}#content-page-714 .cs-post-content tbody td,#content-page-714 .cs-table-wrap tbody td{padding:.75rem .875rem;font-size:.875rem}#content-page-714 .cs-post-content tbody tr:nth-child(2n),#content-page-714 .cs-table-wrap tbody tr:nth-child(2n){background-color:#f8f9fa}#content-page-714 .cs-post-content td code,#content-page-714 .cs-table-wrap td code{font-size:.8em;padding:.1em .35em}}@media (max-width:600px){#content-page-714 .cs-table-wrap--stack table,#content-page-714 .cs-table-wrap--stack tbody,#content-page-714 .cs-table-wrap--stack td,#content-page-714 .cs-table-wrap--stack th,#content-page-714 .cs-table-wrap--stack thead,#content-page-714 .cs-table-wrap--stack tr{display:block;width:100%}#content-page-714 .cs-table-wrap--stack thead{display:none}#content-page-714 .cs-table-wrap--stack tbody tr{border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1rem;padding:.5rem 0;background:#fff}#content-page-714 .cs-table-wrap--stack tbody tr:nth-child(2n){background:#fff}#content-page-714 .cs-table-wrap--stack tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.625rem 1rem;border-bottom:1px solid #f0f2f5;text-align:right}#content-page-714 .cs-table-wrap--stack tbody tr td:last-child{border-bottom:none}#content-page-714 .cs-table-wrap--stack tbody td::before{content:attr(data-label);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--primary);text-align:left;flex-shrink:0;max-width:45%;line-height:1.4}}</style>
+
+    <!-- JSON-LD: BlogPosting + LocalBusiness -->
+    
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Cloudflare CLI (cf) 1.0: Wrangler Migration Guide 2026",
+        "description": "Cloudflare CLI (cf) 1.0 replaces Wrangler as the default CLI. Learn the 2,900+ commands, cloudflare.config.ts, Build Output v1, agent support, and the one-command migration.",
+        "url": "https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide",
+        "datePublished": "2026-12-11T10:00:00.000Z",
+        "dateModified": "2026-12-11T10:00:00.000Z",
+        "keywords": "Cloudflare, CLI, DevOps, Web Development, Tooling",
+        "articleSection": "Web Development",
+        "timeRequired": "PT15M",
+        "author": {
+          "@type": "Person",
+          "name": "Collin Stewart"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Red Surge Technology",
+          "url": "https://redsurgetechnology.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://redsurgetechnology.com/images/logo_black.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://redsurgetechnology.com/images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide.webp",
+          "width": 1200,
+          "height": 630
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Red Surge Technology",
+        "url": "https://redsurgetechnology.com",
+        "telephone": "+17325203386",
+        "email": "info@redsurgetechnology.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Wall Township",
+          "addressRegion": "NJ",
+          "postalCode": "07753",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Ocean County", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+          { "@type": "AdministrativeArea", "name": "Monmouth County", "containedInPlace": { "@type": "State", "name": "New Jersey" } }
+        ],
+        "priceRange": "$$",
+        "image": "https://redsurgetechnology.com/images/new_redsurgetech_logo.svg",
+        "sameAs": [
+          "https://www.linkedin.com/company/red-surge-technology/",
+          "https://www.instagram.com/redsurgetechnology/",
+          "https://www.facebook.com/redsurgetech"
+        ]
+      }
+    ]
+    </script>
+
+    <!-- JSON-LD: Breadcrumb -->
+    
+  <!-- JSON-LD: FAQ (only if post has FAQ section) -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Cloudflare CLI (cf)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`cf` is Cloudflare's command-line interface for its public API and for Workers projects. It shipped as version 1.0 on December 8, 2026, with more than 2,900 commands generated from Cloudflare's OpenAPI schemas. It replaces Wrangler as the recommended default CLI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Wrangler deprecated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloudflare has stated that Wrangler will publish one final major version after the beta period and point users toward `cf`, but no hard deprecation date has been published. `cf` is now the recommended default for all projects, new and existing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between cf and Wrangler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrangler has ~280 hand-built commands with inconsistent naming across product teams. `cf` has 2,900+ commands generated from the API schema, JSON as the default output, `--dry-run` on every API command, TypeScript configuration via `cloudflare.config.ts`, and natural-language command discovery via `cf cli search`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I migrate from Wrangler to cf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run `cf migrate --dry-run` to inspect the planned changes, then `cf migrate`. It converts your Wrangler config into `cloudflare.config.ts`, preserving Worker name, bindings, resource IDs, routes, and triggers. You'll need to update `package.json` scripts and CI workflows that call `wrangler dev`, `wrangler deploy`, or `wrangler types`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Node version does cf require?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Node.js 22.18 or later. Bun is not supported as of `cf` 1.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my `cf` command not found?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The npm package installs two equivalent commands: `cf` and `cloudflare`. If another tool named `cf` is already on your PATH, use `cloudflare` instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is cloudflare.config.ts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's the new TypeScript-based configuration format that replaces `wrangler.jsonc` and `wrangler.toml`. It's type-checked, infers your Worker's `env` types directly from the entrypoint import, supports real TypeScript logic (imports, helpers, async values), and uses modes instead of duplicated `env` blocks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is `cf cli search`?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A local, credential-free command that takes a plain-language description of a task and returns up to five matching commands, ranked by API description and parameters. It's how agents discover commands without loading thousands of operations into context."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Build Output v1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A standardized build artifact written to `.cloudflare/output/v1/` by `cf build`. It can be consumed by `cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy` with `--prebuilt`, so a CI pipeline can build once, validate without credentials, and deploy the exact artifact it tested."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did Cloudflare replace Wrangler with cf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agent usage of Wrangler grew from single digits in 2025 to 48% by the end of September 2026. Wrangler's ~280 hand-built commands had inconsistent naming across product teams, and many didn't support `--json`. Generating commands from the API schema solved both problems at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does cf work with Vite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. `cf init` scaffolds new projects with Vite+, which includes Vite 8 with the Rolldown bundler, plus formatting, linting, type checking, and tests that run in the Workers runtime. Existing Workers that don't use Vite are built with esbuild as a fallback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use cf without migrating my project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. `cf` resource commands work in an existing Wrangler project without migration. But `cf init .`, `cf dev`, `cf build`, and `cf deploy` stop without modifying files when an unmigrated Wrangler config is present, so project-level commands require the migration. --- _Migrating to Cloudflare CLI across multiple Workers projects, or want a second pair of eyes on your Build Output pipeline? Red Surge Technology modernizes deployment tooling without breaking CI. [Get in touch](/contact) to discuss your migration._"
+          }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://redsurgetechnology.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://redsurgetechnology.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cloudflare CLI (cf) 1.0: What It Is and How to Migrate from Wrangler",
+          "item": "https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide"
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="cs-navigation">
+      <div class="cs-top-bar">
+        <div class="cs-top-container">
+          <div class="cs-top-contact">
+            <a href="tel:7325203386" class="cs-top-link">
+              <img class="cs-link-icon" src="/images/phone-grey.svg" alt="grey phone icon" width="16" height="16" aria-hidden="true" decoding="async" />
+              Call us: (732) 520-3386
+            </a>
+            <a href="mailto:info@redsurgetechnology.com" class="cs-top-link">
+              <img class="cs-link-icon" src="/images/email-grey.svg" alt="grey email icon" width="16" height="16" aria-hidden="true" decoding="async" />
+              Email us: info@redsurgetechnology.com
+            </a>
+          </div>
+          <div class="cs-top-social">
+            <a href="https://www.linkedin.com/company/red-surge-technology/" class="cs-social-link" target="_blank" aria-label="LinkedIn">
+              <img class="cs-social-icon" src="/images/linkedin-grey.svg" alt="grey linkedin icon" width="12" height="12" aria-hidden="true" decoding="async" />
+            </a>
+            <a href="https://www.instagram.com/redsurgetechnology/" class="cs-social-link" target="_blank" aria-label="Instagram">
+              <img class="cs-social-icon" src="/images/insta-grey.svg" alt="grey instagram icon" width="12" height="12" aria-hidden="true" decoding="async" />
+            </a>
+            <a href="https://www.facebook.com/redsurgetech" class="cs-social-link" target="_blank" aria-label="Facebook">
+              <img class="cs-social-icon" src="/images/face-grey.svg" alt="grey facebook icon" width="12" height="12" aria-hidden="true" decoding="async" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="cs-container">
+        <a href="/" class="cs-logo" aria-label="back to home">
+          <img src="/images/new_redsurgetech_logo.svg" alt="logo" width="175" height="63" aria-hidden="true" decoding="async" />
+        </a>
+        <nav class="cs-nav" role="navigation">
+          <button class="cs-toggle" aria-label="mobile menu toggle">
+            <div class="cs-box" aria-hidden="true">
+              <span class="cs-line cs-line1" aria-hidden="true"></span>
+              <span class="cs-line cs-line2" aria-hidden="true"></span>
+              <span class="cs-line cs-line3" aria-hidden="true"></span>
+            </div>
+          </button>
+          <div class="cs-ul-wrapper">
+            <ul id="cs-expanded" class="cs-ul" aria-expanded="false">
+              <li class="cs-li"><a href="/" class="cs-li-link">Home</a></li>
+              <li class="cs-li"><a href="/about" class="cs-li-link">About</a></li>
+              <li class="cs-li"><a href="/portfolio" class="cs-li-link">Portfolio</a></li>
+              <li class="cs-li"><a href="/blog" class="cs-li-link cs-active">Blog</a></li>
+              <li class="cs-li"><a href="/contact" class="cs-li-link">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <a href="/contact" class="cs-button-solid cs-nav-button">Get in Touch</a>
+      </div>
+    </header>
+
+    <!-- Banner -->
+<div id="banner-712">
+  <div class="cs-container">
+    <h1 class="cs-int-title">Cloudflare CLI (cf) 1.0: What It Is and How to Migrate from Wrangler</h1>
+  </div>
+  <picture class="cs-background">
+    <source media="(max-width: 600px)" srcset="/images/banner_bg_red-360w.webp" type="image/webp" fetchpriority="high" />
+    <source media="(min-width: 601px) and (max-width: 1024px)" srcset="/images/banner_bg_red-720w.webp" type="image/webp" fetchpriority="high" />
+    <source media="(min-width: 1025px)" srcset="/images/banner_bg_red-1280w.webp" type="image/webp" fetchpriority="high" />
+    <img fetchpriority="high" src="/images/banner_bg_red-1280w.webp" alt="red technology banner background" width="1280" height="320" aria-hidden="true" />
+  </picture>
+</div>
+
+    <!-- Breadcrumb -->
+    
+    <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+      <ol class="cs-breadcrumb-list">
+        <li class="cs-breadcrumb-item">
+          <a href="/" class="cs-breadcrumb-link">Home</a>
+          <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
+        </li>
+        <li class="cs-breadcrumb-item">
+          <a href="/blog" class="cs-breadcrumb-link">Blog</a>
+          <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
+        </li>
+        <li class="cs-breadcrumb-item cs-breadcrumb-current" aria-current="page">
+          Cloudflare CLI (cf) 1.0: What It Is and How to Migrate from Wrangler
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Content -->
+    <main id="content-page-714">
+      <div class="cs-post-layout">
+        <div class="cs-post-main">
+          
+          <div class="main-img-container">
+  <img
+    fetchpriority="high"
+    decoding="async"
+    src="/images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide.webp"
+    srcset="
+      /images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide-400.webp 400w,
+      /images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide-800.webp 800w
+    "
+    sizes="(max-width: 1024px) 92vw, 800px"
+    alt="Cloudflare CLI (cf) 1.0: What It Is and How to Migrate from Wrangler - Red Surge Technology Blog"
+    width="1280"
+    height="720"
+  />
+</div>
+          <div>
+            
+        <div class="cs-post-meta" itemscope itemtype="https://schema.org/BlogPosting">
+          <meta itemprop="headline" content="Cloudflare CLI (cf) 1.0: Wrangler Migration Guide 2026" />
+          <meta itemprop="description" content="Cloudflare CLI (cf) 1.0 replaces Wrangler as the default CLI. Learn the 2,900+ commands, cloudflare.config.ts, Build Output v1, agent support, and the one-command migration." />
+          <meta itemprop="url" content="https://redsurgetechnology.com/blog/cloudflare-cli-cf-1-0-migration-guide" />
+
+          <!-- Published date -->
+          <div class="cs-meta-item cs-meta-date" title="Published date">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <time itemprop="datePublished" datetime="2026-12-11T10:00:00.000Z">Dec 11, 2026</time>
+          </div>
+
+          <meta itemprop="dateModified" content="2026-12-11T10:00:00.000Z" />
+
+          <!-- Author -->
+          <div class="cs-meta-item cs-meta-author" itemprop="author" itemscope itemtype="https://schema.org/Person" title="Author">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span itemprop="name">Collin Stewart</span>
+          </div>
+
+          
+          <!-- Reading time -->
+          <div class="cs-meta-item cs-meta-readtime" title="Estimated reading time">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span><meta itemprop="timeRequired" content="PT15M" />15 min read</span>
+          </div>
+
+          
+          <!-- Category -->
+          <div class="cs-meta-item cs-meta-category" title="Category">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span itemprop="articleSection">Web Development</span>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        
+        <div class="cs-tags" aria-label="Post tags">
+          <svg class="cs-tags-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span class="cs-tag" itemprop="keywords">Cloudflare</span><span class="cs-tag" itemprop="keywords">CLI</span><span class="cs-tag" itemprop="keywords">DevOps</span><span class="cs-tag" itemprop="keywords">Web Development</span><span class="cs-tag" itemprop="keywords">Tooling</span>
+        </div>
+          </div>
+          <div class="cs-post-content">
+            <p>On December 8, 2026, Cloudflare shipped <strong>Cloudflare CLI (<code>cf</code>) 1.0</strong> as generally available — and declared it the recommended default CLI for all Cloudflare projects, new and existing.</p>
+<p>That&#39;s a bigger deal than it sounds. The previous CLI, Wrangler, had been the entry point to Cloudflare&#39;s developer platform since Workers launched. Every tutorial, every <code>wrangler.jsonc</code> file, every CI pipeline written in the last several years assumes Wrangler. The new CLI doesn&#39;t extend Wrangler — it replaces it, with a different command surface (2,900+ commands vs Wrangler&#39;s ~280), a different configuration format (<code>cloudflare.config.ts</code> vs <code>wrangler.jsonc</code>), and a different output contract (JSON to stdout, everything else to stderr).</p>
+<p>The reason isn&#39;t developer ergonomics. It&#39;s that <strong>48% of Wrangler usage is now AI agents</strong>, and Wrangler wasn&#39;t built for them.</p>
+<p>This guide covers what <code>cf</code> actually is, why Cloudflare made the switch, what the migration looks like, and where the rough edges are. If you&#39;ve been putting off the upgrade because &quot;Wrangler works fine,&quot; this is the post that explains why it&#39;s worth doing now rather than later.</p>
+<h2>Quick answer: what changed?</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Wrangler</th>
+<th><code>cf</code> 1.0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Command count</strong></td>
+<td>~280 hand-built</td>
+<td>2,900+ generated from API schemas</td>
+</tr>
+<tr>
+<td><strong>Configuration</strong></td>
+<td><code>wrangler.jsonc</code> / <code>wrangler.toml</code></td>
+<td><code>cloudflare.config.ts</code> (TypeScript)</td>
+</tr>
+<tr>
+<td><strong>Default output</strong></td>
+<td>Unicode tables, <code>--json</code> on some commands</td>
+<td>JSON to stdout, everything else to stderr</td>
+</tr>
+<tr>
+<td><strong>Command discovery</strong></td>
+<td>Read docs</td>
+<td><code>cf cli search &quot;plain language task&quot;</code></td>
+</tr>
+<tr>
+<td><strong>Dry run</strong></td>
+<td>Per-command</td>
+<td><code>--dry-run</code> on every API command</td>
+</tr>
+<tr>
+<td><strong>Bundler</strong></td>
+<td>esbuild</td>
+<td>Vite 8 + Rolldown (esbuild fallback)</td>
+</tr>
+<tr>
+<td><strong>Build artifacts</strong></td>
+<td>Rebuild per environment</td>
+<td>Build once, deploy with <code>--prebuilt</code></td>
+</tr>
+<tr>
+<td><strong>Migration</strong></td>
+<td>—</td>
+<td><code>cf migrate</code> (one command)</td>
+</tr>
+<tr>
+<td><strong>Node requirement</strong></td>
+<td>18+</td>
+<td><strong>22.18+</strong> (Bun not supported)</td>
+</tr>
+</tbody></table>
+<p><strong>The one-sentence version:</strong> <code>cf</code> is a CLI generated from Cloudflare&#39;s OpenAPI schemas rather than written by hand, which is why it covers every API operation and why the output is machine-readable by default.</p>
+<h2>Why Cloudflare actually replaced Wrangler</h2>
+<p>The public framing is agent usage, and the numbers back it up.</p>
+<p>In 2025, agents were a single-digit percentage of Wrangler usage. By March 2026, they were <strong>25%</strong>. By the end of September 2026, <strong>48%</strong>. And agents behave differently from humans: they use nearly twice as many distinct commands per day, and they&#39;re almost four times more likely to use six or more commands in a session[reference:0].</p>
+<p>That usage pattern collided with Wrangler&#39;s architecture. Wrangler was built by individual product teams, each contributing commands with their own naming conventions. <code>d1 info</code>, <code>hyperdrive get</code>, and <code>workflows describe</code> all mean roughly the same thing — &quot;show me details about this resource&quot; — but each team named it differently[reference:1]. For a human reading documentation, that&#39;s a minor annoyance. For an agent trying to discover the right command without loading 3,000 operations into its context window, it&#39;s a real barrier.</p>
+<p>Cloudflare&#39;s fix was structural: build a new pipeline (<strong>Forge</strong>) that generates CLI commands directly from the same OpenAPI schemas that power the API docs. Instead of 280 hand-written commands, you get 2,900+ generated ones, all following the same conventions, all supporting <code>--dry-run</code>, all emitting JSON by default[reference:2].</p>
+<p>The result is a CLI that a human can use and an agent can <em>navigate</em>. That distinction matters more than it sounds.</p>
+<h2>The config file is now TypeScript</h2>
+<p>The biggest change in your repository isn&#39;t the command names. It&#39;s <code>cloudflare.config.ts</code>.</p>
+<pre><code class="language-typescript">// cloudflare.config.ts
+import { bindings, defineConfig, triggers } from &quot;cf/config&quot;;
+import * as entrypoint from &quot;./src/index.ts&quot; with { type: &quot;cf-worker&quot; };
+
+export default defineConfig(({ mode, isPreview }) =&gt; {
+  const isStaging = mode === &quot;staging&quot;;
+
+  return {
+    worker: {
+      name: isStaging ? &quot;api-staging&quot; : &quot;api&quot;,
+      entrypoint,
+      compatibilityDate: &quot;2026-12-08&quot;,
+      env: {
+        DB: bindings.d1({ id: isStaging ? &quot;&lt;STAGING_DB_ID&gt;&quot; : &quot;&lt;PROD_DB_ID&gt;&quot; }),
+        LOG_LEVEL: bindings.text(isPreview ? &quot;debug&quot; : &quot;info&quot;),
+        CACHE: bindings.kv({ id: isStaging ? &quot;&lt;STAGING_KV&gt;&quot; : &quot;&lt;PROD_KV&gt;&quot; }),
+      },
+      triggers: [
+        triggers.fetch({ pattern: &quot;api.example.com/*&quot; }),
+        triggers.scheduled({ schedule: &quot;0 * * * *&quot; }),
+      ],
+    },
+  };
+});
+</code></pre>
+<p>Three things are happening here that weren&#39;t possible with <code>wrangler.jsonc</code>.</p>
+<p><strong>It type-checks.</strong> The <code>bindings</code> helpers are typed. If you pass a KV namespace ID where a D1 database ID belongs, your editor catches it. So does your coding agent, if it&#39;s using a language server[reference:3].</p>
+<p><strong>It infers Worker types.</strong> The <code>with { type: &quot;cf-worker&quot; }</code> import connects the config directly to your Worker&#39;s <code>env</code> types. You get autocomplete for <code>env.DB</code> inside your Worker code without a separate <code>wrangler types</code> step[reference:4].</p>
+<p><strong>It&#39;s real code.</strong> Imports, helper functions, environment variables, async values — all available. Instead of duplicating <code>env</code> blocks for staging and production, you branch on <code>mode</code> inside one function. Cloudflare reports condensing some internal Wrangler configs by <strong>40%</strong>, from over 5,000 lines to a fraction of that[reference:5].</p>
+<p>That last point is the one that changes how teams work. Duplicated <code>env</code> blocks were a persistent source of drift — production and staging configs that slowly diverged until something broke. A single function that branches on mode eliminates the drift by construction.</p>
+<h2>JSON by default, everything else on stderr</h2>
+<p>This is the design decision that most clearly signals who the CLI is built for.</p>
+<p>In Wrangler, agents had to append <code>--json</code> to every command and then filter the result with <code>jq</code>. But only <em>some</em> commands supported <code>--json</code> — many returned Unicode tables designed for human terminal output, which agents had to parse anyway[reference:6].</p>
+<p><code>cf</code> inverts that. Every API command writes structured JSON to stdout. Prompts, progress indicators, and pagination metadata go to stderr. The two streams are separate, so piping to <code>jq</code> works cleanly and agents get machine-readable output without an extra flag[reference:7].</p>
+<pre><code class="language-bash"># Pipe structured JSON directly to jq
+cf zones list | jq -r &#39;.[].name&#39;
+
+# Preview a request before sending it
+cf dns records create --dry-run
+</code></pre>
+<p>That <code>--dry-run</code> flag is on every API command, not just some. It validates required body input, reads piped secret values, and renders a redacted preview before anything is sent. For agents operating autonomously, that&#39;s the difference between a mistake and a <em>previewed</em> mistake.</p>
+<h2>Command discovery: you don&#39;t memorize 2,900 commands</h2>
+<p>The obvious objection to a 2,900-command CLI is that nobody can hold that in their head. Cloudflare&#39;s answer is <code>cf cli search</code>, which runs entirely locally with no credentials required:</p>
+<pre><code class="language-bash">cf cli search &quot;create a DNS record&quot;
+</code></pre>
+<p>It returns up to five matching commands, ranked by their API description and parameters[reference:8]. For an agent, that&#39;s the whole discovery mechanism — describe the task in plain language, get the command, inspect it with <code>cf schema</code>, preview with <code>--dry-run</code>, then run it. No prior knowledge of <code>cf</code> required.</p>
+<p>For humans, there&#39;s also <code>cf schema &lt;command&gt;</code> to inspect the exact API path, parameters, and body fields, and <code>cf docs search &quot;&lt;query&gt;&quot;</code> to search Cloudflare&#39;s live documentation from the terminal.</p>
+<h2>Build once, deploy the same artifact</h2>
+<p>CI pipelines have historically rebuilt the Worker for every environment. <code>cf</code> introduces <strong>Build Output v1</strong>, which writes a standardized artifact to <code>.cloudflare/output/v1/</code>:</p>
+<pre><code class="language-bash">cf build                        # writes the artifact
+cf deploy --prebuilt --dry-run  # validate without credentials
+cf deploy --prebuilt            # deploy the exact artifact you validated
+</code></pre>
+<p>The same artifact can be consumed by <code>cf deploy</code>, <code>cf previews deploy</code>, <code>cf workers versions create</code>, and <code>cf workers triggers deploy</code>[reference:9]. The pipeline builds once, validates without credentials, then deploys exactly what it tested. That eliminates the class of bugs where a staging build and a production build differ subtly because something in the environment shifted between them.</p>
+<p>There&#39;s also account mismatch protection now: <code>cf deploy</code> fails before sending any API request if <code>CLOUDFLARE_ACCOUNT_ID</code> differs from the account recorded in the Build Output[reference:10]. That&#39;s a guardrail against the &quot;deployed to the wrong account&quot; incident.</p>
+<h2>Vite 8 is the default, with esbuild as fallback</h2>
+<p>New projects created with <code>cf init</code> use <strong>Vite+</strong>, which bundles Vite 8 with formatting, linting, type checking, and tests that run in the Workers runtime. Vite 8 uses Rolldown as its bundler, which Cloudflare cites as <strong>10–30x faster than Rollup</strong> in Rolldown&#39;s benchmarks[reference:11].</p>
+<p>If your existing Worker doesn&#39;t use Vite, <code>cf</code> falls back to Wrangler&#39;s esbuild bundler automatically. You don&#39;t have to rewrite your build pipeline on day one — the migration is incremental.</p>
+<p>If you&#39;ve been following the build tooling story, this is the same shift we covered in our <a href="/blog/webpack-vs-vite">Webpack vs Vite</a> comparison, arriving at the Cloudflare platform layer.</p>
+<h2>Migrating: one command, with a dry run</h2>
+<p>The migration itself is genuinely simple.</p>
+<pre><code class="language-bash">cf migrate --dry-run   # inspect the planned changes
+cf migrate             # run it
+</code></pre>
+<p><code>cf migrate</code> converts <code>wrangler.jsonc</code> or <code>wrangler.toml</code> into <code>cloudflare.config.ts</code>, preserving Worker name, bindings, resource IDs, routes, and triggers. It runs framework detection and project setup automatically, and it lists any remaining steps to finish by hand[reference:12].</p>
+<p>Cloudflare publishes a migration prompt for coding agents that handles the follow-up work: resolving TODO comments in <code>cloudflare.config.ts</code>, updating <code>package.json</code> scripts from <code>wrangler dev</code> to <code>cf dev</code>, and updating CI workflows.</p>
+<p><strong>Before you run it:</strong></p>
+<ul>
+<li><strong>Check your Node version.</strong> <code>cf</code> requires Node.js <strong>22.18 or later</strong>. Bun is not supported[reference:13]. If your team runs Bun, that&#39;s a blocker until support lands — see our <a href="/blog/bun-vs-node-performance">Bun vs Node performance</a> comparison for the broader tradeoff.</li>
+<li><strong>Expect a name collision.</strong> The npm package installs both <code>cf</code> and <code>cloudflare</code> as commands, because a tool named <code>cf</code> may already exist on your PATH (Cloudflare&#39;s own tooling uses <code>cloudflare</code> as the fallback)[reference:14].</li>
+<li><strong>Know the renamed commands.</strong> If you&#39;re upgrading from a release candidate, several generated commands were renamed without aliases: <code>cf dns records batch</code> → <code>cf dns records bulk-apply</code>, <code>cf hyperdrive update</code> → <code>cf hyperdrive edit</code>, and the <code>cf vectorize</code> commands were restructured under <code>cf vectorize vectors</code>[reference:15].</li>
+</ul>
+<h2>A real story: the config file that had drifted for two years</h2>
+<p>A team I worked with ran a Workers API with three environments — development, staging, and production. The <code>wrangler.jsonc</code> had three <code>env</code> blocks, each a near-copy of the others with different resource IDs. Over two years, they&#39;d drifted.</p>
+<p>Staging had a KV binding that production didn&#39;t. Production had a queue trigger that staging was missing. Nobody noticed until a feature that worked perfectly in staging failed in production because the queue wasn&#39;t wired up. The fix took ten minutes; finding it took a day.</p>
+<p>We migrated to <code>cloudflare.config.ts</code> with a single <code>defineConfig</code> function that branches on <code>mode</code>. Every binding is declared once. The environment-specific values are a ternary. The drift is structurally impossible now, because there&#39;s only one place to declare a binding.</p>
+<p>The migration took about four hours, most of it spent resolving TODO comments that <code>cf migrate</code> had flagged. The config file went from 340 lines to 95.</p>
+<p>The lesson: the typed config isn&#39;t just about autocomplete. It&#39;s about making the <em>shape</em> of every environment identical by construction, so divergence can&#39;t happen quietly.</p>
+<h2>Where the rough edges are</h2>
+<p>This is a 1.0, and it shipped five days ago. Some things to know:</p>
+<p><strong>The ecosystem is still catching up.</strong> Tutorials, blog posts, Stack Overflow answers, and third-party guides are overwhelmingly written for Wrangler. When something breaks, you&#39;re more likely to find an answer for the old tool than the new one. Cloudflare&#39;s docs are thorough, but community coverage lags.</p>
+<p><strong>The Wrangler sunset isn&#39;t a date yet.</strong> Cloudflare&#39;s stated direction is that after the beta period ends, Wrangler will publish one final major version and point users toward <code>cf</code>[reference:16]. There&#39;s no hard deprecation date published. That&#39;s good for teams that need time, and bad for teams that want a deadline to plan against.</p>
+<p><strong>The command rename surface is real.</strong> 2,900 generated commands means some names are less intuitive than the hand-written ones they replace. <code>cf cli search</code> and <code>cf schema</code> are the mitigation, but they&#39;re new habits to build.</p>
+<p><strong>Node 22.18+ is a hard floor.</strong> If you&#39;re on an older LTS, you upgrade Node before you upgrade the CLI. Bun users are blocked entirely for now.</p>
+<h2>Should you migrate now?</h2>
+<p><strong>Migrate now if:</strong></p>
+<ul>
+<li>You&#39;re starting a new Cloudflare project. <code>cf</code> is the documented default.</li>
+<li>You have CI pipelines that rebuild per environment — Build Output v1 is a genuine improvement.</li>
+<li>You have multi-environment configs that have drifted, or that you&#39;ve been maintaining by hand.</li>
+<li>Your team uses coding agents for infrastructure work. This is the CLI they&#39;re designed for.</li>
+</ul>
+<p><strong>Wait if:</strong></p>
+<ul>
+<li>You&#39;re mid-release and can&#39;t absorb the config migration.</li>
+<li>You depend on a Wrangler-specific plugin or workflow that hasn&#39;t been verified against <code>cf</code> yet.</li>
+<li>You&#39;re on Bun and can&#39;t switch runtimes.</li>
+</ul>
+<p><strong>The middle path:</strong> run <code>cf migrate --dry-run</code> today, read the diff, and decide from there. It costs nothing and tells you exactly how much work the migration is for your specific project. That&#39;s better information than any comparison article can give you.</p>
+<h2>Wrapping up</h2>
+<p>Cloudflare CLI 1.0 is a rare thing: a major tool replacement driven by a change in <em>who</em> uses the tool, not just how they use it. The agent usage numbers made Wrangler&#39;s hand-built, inconsistently-named command surface untenable. Generating 2,900+ commands from the API schema, making JSON the default, and moving config into TypeScript are all consequences of that shift.</p>
+<p>For human developers, the practical wins are the typed config, the local command search, the build-once-deploy-artifact pipeline, and Vite 8 as the default bundler. For agents, the win is that the CLI is navigable without prior knowledge.</p>
+<p>The migration is a one-command start with a dry run that shows you the scope. That&#39;s about as low-risk as a CLI migration gets.</p>
+<p>For the tooling layers around this, see our <a href="/blog/npm-vs-pnpm-vs-yarn-2026">npm vs pnpm vs yarn</a> comparison for the package manager side and our <a href="/blog/typescript-7-go-rewrite-migration-guide">TypeScript 7 migration guide</a> if you&#39;re also planning a compiler upgrade. If you&#39;re new to the mental model of how these tools stack up, our <a href="/blog/is-tailwind-css-a-build-tool">is Tailwind a build tool?</a> post maps the layers.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is Cloudflare CLI (cf)?</h3>
+<p><code>cf</code> is Cloudflare&#39;s command-line interface for its public API and for Workers projects. It shipped as version 1.0 on December 8, 2026, with more than 2,900 commands generated from Cloudflare&#39;s OpenAPI schemas. It replaces Wrangler as the recommended default CLI.</p>
+<h3>Is Wrangler deprecated?</h3>
+<p>Cloudflare has stated that Wrangler will publish one final major version after the beta period and point users toward <code>cf</code>, but no hard deprecation date has been published. <code>cf</code> is now the recommended default for all projects, new and existing.</p>
+<h3>What&#39;s the difference between cf and Wrangler?</h3>
+<p>Wrangler has ~280 hand-built commands with inconsistent naming across product teams. <code>cf</code> has 2,900+ commands generated from the API schema, JSON as the default output, <code>--dry-run</code> on every API command, TypeScript configuration via <code>cloudflare.config.ts</code>, and natural-language command discovery via <code>cf cli search</code>.</p>
+<h3>How do I migrate from Wrangler to cf?</h3>
+<p>Run <code>cf migrate --dry-run</code> to inspect the planned changes, then <code>cf migrate</code>. It converts your Wrangler config into <code>cloudflare.config.ts</code>, preserving Worker name, bindings, resource IDs, routes, and triggers. You&#39;ll need to update <code>package.json</code> scripts and CI workflows that call <code>wrangler dev</code>, <code>wrangler deploy</code>, or <code>wrangler types</code>.</p>
+<h3>What Node version does cf require?</h3>
+<p>Node.js 22.18 or later. Bun is not supported as of <code>cf</code> 1.0.</p>
+<h3>Why is my <code>cf</code> command not found?</h3>
+<p>The npm package installs two equivalent commands: <code>cf</code> and <code>cloudflare</code>. If another tool named <code>cf</code> is already on your PATH, use <code>cloudflare</code> instead.</p>
+<h3>What is cloudflare.config.ts?</h3>
+<p>It&#39;s the new TypeScript-based configuration format that replaces <code>wrangler.jsonc</code> and <code>wrangler.toml</code>. It&#39;s type-checked, infers your Worker&#39;s <code>env</code> types directly from the entrypoint import, supports real TypeScript logic (imports, helpers, async values), and uses modes instead of duplicated <code>env</code> blocks.</p>
+<h3>What is <code>cf cli search</code>?</h3>
+<p>A local, credential-free command that takes a plain-language description of a task and returns up to five matching commands, ranked by API description and parameters. It&#39;s how agents discover commands without loading thousands of operations into context.</p>
+<h3>What is Build Output v1?</h3>
+<p>A standardized build artifact written to <code>.cloudflare/output/v1/</code> by <code>cf build</code>. It can be consumed by <code>cf deploy</code>, <code>cf previews deploy</code>, <code>cf workers versions create</code>, and <code>cf workers triggers deploy</code> with <code>--prebuilt</code>, so a CI pipeline can build once, validate without credentials, and deploy the exact artifact it tested.</p>
+<h3>Why did Cloudflare replace Wrangler with cf?</h3>
+<p>Agent usage of Wrangler grew from single digits in 2025 to 48% by the end of September 2026. Wrangler&#39;s ~280 hand-built commands had inconsistent naming across product teams, and many didn&#39;t support <code>--json</code>. Generating commands from the API schema solved both problems at once.</p>
+<h3>Does cf work with Vite?</h3>
+<p>Yes. <code>cf init</code> scaffolds new projects with Vite+, which includes Vite 8 with the Rolldown bundler, plus formatting, linting, type checking, and tests that run in the Workers runtime. Existing Workers that don&#39;t use Vite are built with esbuild as a fallback.</p>
+<h3>Can I use cf without migrating my project?</h3>
+<p>Yes. <code>cf</code> resource commands work in an existing Wrangler project without migration. But <code>cf init .</code>, <code>cf dev</code>, <code>cf build</code>, and <code>cf deploy</code> stop without modifying files when an unmigrated Wrangler config is present, so project-level commands require the migration.</p>
+<hr>
+<p><em>Migrating to Cloudflare CLI across multiple Workers projects, or want a second pair of eyes on your Build Output pipeline? Red Surge Technology modernizes deployment tooling without breaking CI. <a href="/contact">Get in touch</a> to discuss your migration.</em></p>
+
+          </div>
+        </div>
+        
+    <aside class="cs-post-sidebar">
+      
+      <div class="cs-sidebar-recent">
+        <h3 class="cs-sidebar-heading">Recent Posts</h3>
+        <ul class="cs-sidebar-list">
+          
+          <li class="cs-sidebar-item">
+            <a href="/blog/vercel-ui-sdk-vs-radix-vs-react-aria.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/vercel-ui-sdk-vs-radix-vs-react-aria-100.webp"
+     alt="Vercel UI SDK vs Radix vs React Aria: Framework-Agnostic Components in 2026" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Vercel UI SDK vs Radix vs React Aria: Framework-Agnostic Components in 2026</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/css-wrapped-2026-features-guide.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/css-wrapped-2026-features-guide-100.webp"
+     alt="CSS Wrapped 2026: The 33 New Features That Actually Matter" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">CSS Wrapped 2026: The 33 New Features That Actually Matter</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/nextjs-16-cache-components-ppr-guide.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/nextjs-16-cache-components-ppr-guide-100.webp"
+     alt="Next.js 16 Cache Components & Partial Prerendering: The Complete Guide" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Next.js 16 Cache Components & Partial Prerendering: The Complete Guide</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/npm-vs-pnpm-vs-yarn-2026.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/npm-vs-pnpm-vs-yarn-2026-100.webp"
+     alt="npm vs pnpm vs yarn in 2026: Which Package Manager Should You Use?" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">npm vs pnpm vs yarn in 2026: Which Package Manager Should You Use?</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/trpc-vs-graphql-vs-rest-2026.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/trpc-vs-graphql-vs-rest-2026-100.webp"
+     alt="tRPC vs GraphQL vs REST in 2026: Which API Paradigm Should You Use?" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">tRPC vs GraphQL vs REST in 2026: Which API Paradigm Should You Use?</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="cs-footer-1185">
+      <img class="cs-graphic" aria-hidden="true" loading="lazy" decoding="async" src="/images/footer-v.svg" alt="logo" width="1920" height="163" />
+      <div id="cta-1185">
+        <div class="cs-content">
+          <h2 class="cs-title">Stay in the Loop</h2>
+          <form class="cs-form" name="Contact Form" method="post" id="subscribe-form">
+            <label for="cs-email-1185" class="visually-hidden">Email Address</label>
+            <input class="cs-input" type="email" id="cs-email-1185" name="find-us" placeholder="Email Address" />
+            <button class="cs-button-solid cs-submit" type="submit">Subscribe Now</button>
+          </form>
+        </div>
+      </div>
+      <div class="cs-container">
+        <div class="cs-logo-group">
+          <a aria-label="go back to home" class="cs-logo" href="/">
+            <img class="cs-logo-img" aria-hidden="true" loading="lazy" decoding="async" src="/images/new_redsurgetech_logo_white.svg" alt="red surge technology white logo" width="197" height="71" />
+          </a>
+          <p class="cs-text">A professional website design and development company working with small businesses around the world to create a strong presence on the web.</p>
+        </div>
+        <ul class="cs-nav">
+          <li class="cs-nav-li"><span class="cs-header">Quick Links</span></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/">Home</a></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/about">About</a></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/portfolio">Portfolio</a></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/contact">Contact</a></li>
+        </ul>
+        <ul class="cs-nav">
+          <li class="cs-nav-li"><span class="cs-header">Contact</span></li>
+          <li class="cs-nav-li">
+            <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="/images/phone-stroke-footer.svg" alt="phone icon white" width="24" height="24" />
+            <a class="cs-nav-link cs-phone" href="tel:+17325203386">(732) 520-3386</a>
+          </li>
+          <li class="cs-nav-li">
+            <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="/images/email-stroke-footer.svg" alt="email icon white" width="24" height="24" />
+            <a class="cs-nav-link cs-email" href="mailto:info@redsurgetechnology.com">info@redsurgetechnology.com</a>
+          </li>
+          <li class="cs-nav-li">
+            <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="/images/pin-stroke-footer.svg" alt="pin icon white" width="24" height="24" />
+            <a class="cs-nav-link cs-address" href="https://www.google.com/maps/place/Wall+Township,+NJ/" target="_blank" rel="noopener">
+              Monmouth County<br />Wall Township, NJ 07753
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="cs-bottom">
+        <div>
+          <p>© Copyright 2026 &mdash; <a href="https://redsurgetechnology.com/" class="cs-nav-link">Red Surge Technology</a></p>
+        </div>
+        <div>
+          <a href="/privacy-policy" class="cs-nav-link">Privacy Policy</a>
+          <span>|</span>
+          <a href="/terms-of-use" class="cs-nav-link">Terms of Use</a>
+        </div>
+      </div>
+      <picture class="cs-background">
+        <source media="(max-width: 600px)" srcset="/images/footer_bg-360w.webp" type="image/webp" />
+        <source media="(min-width: 601px) and (max-width: 1024px)" srcset="/images/footer_bg-720w.webp" type="image/webp" />
+        <source media="(min-width: 1025px)" srcset="/images/footer_bg-1280w.webp" type="image/webp" />
+        <img loading="lazy" decoding="async" src="/images/footer_bg-1280w.webp" alt="code being edited" width="1280" height="586" />
+      </picture>
+    </footer>
+
+    <script src="/js/main.js" defer></script>
+    <script src="/js/posts.js" defer></script>
+    <script>
+      document.getElementById('subscribe-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const email = document.getElementById('cs-email-1185').value;
+        try {
+          const response = await fetch('/.netlify/functions/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, listIds: [11], updateEnabled: true })
+          });
+          if (response.ok) {
+            alert('Thanks for subscribing!');
+          } else {
+            const errorData = await response.json();
+            alert('Error: ' + errorData.message);
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          alert('An error occurred.');
+        }
+      });
+    </script>
+  </body>
+</html>
