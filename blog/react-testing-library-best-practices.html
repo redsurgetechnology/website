@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+    <!-- Preload LCP banner image -->
+    <link rel="preload" as="image"
+      href="/images/banner_bg_red-1280w.webp"
+      imagesrcset="/images/banner_bg_red-360w.webp 360w,
+                   /images/banner_bg_red-720w.webp 720w,
+                   /images/banner_bg_red-1280w.webp 1280w"
+      imagesizes="100vw"
+      type="image/webp"
+      fetchpriority="high" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Language" content="en-US" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Primary Meta Tags -->
+    <title>React Testing Library Best Practices: userEvent vs fireEvent (2026)</title>
+    <meta name="description" content="React Testing Library best practices for 2026. userEvent vs fireEvent, query priority, findBy vs waitFor, MSW for network mocking, and the mistakes AI assistants repeat." />
+    <meta name="author" content="Collin Stewart" />
+    <meta name="robots" content="index, follow" />
+    
+    <meta name="keywords" content="React, Testing, React Testing Library, JavaScript, Web Development" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://redsurgetechnology.com/blog/react-testing-library-best-practices" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://redsurgetechnology.com/blog/react-testing-library-best-practices" />
+    <meta property="og:title" content="React Testing Library Best Practices: userEvent vs fireEvent (2026)" />
+    <meta property="og:description" content="React Testing Library best practices for 2026. userEvent vs fireEvent, query priority, findBy vs waitFor, MSW for network mocking, and the mistakes AI assistants repeat." />
+    <meta property="og:image" content="https://redsurgetechnology.com/images/blog/uploads/react-testing-library-best-practices.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Red Surge Technology" />
+    <meta property="article:published_time" content="2026-12-14T10:00:00.000Z" />
+    <meta property="article:modified_time" content="2026-12-14T10:00:00.000Z" />
+    <meta property="article:section" content="JavaScript" />
+    <meta property="article:tag" content="React" />
+    <meta property="article:tag" content="Testing" />
+    <meta property="article:tag" content="React Testing Library" />
+    <meta property="article:tag" content="JavaScript" />
+    <meta property="article:tag" content="Web Development" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://redsurgetechnology.com/blog/react-testing-library-best-practices" />
+    <meta name="twitter:title" content="React Testing Library Best Practices: userEvent vs fireEvent (2026)" />
+    <meta name="twitter:description" content="React Testing Library best practices for 2026. userEvent vs fireEvent, query priority, findBy vs waitFor, MSW for network mocking, and the mistakes AI assistants repeat." />
+    <meta name="twitter:image" content="https://redsurgetechnology.com/images/blog/uploads/react-testing-library-best-practices.webp" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#d90700" />
+
+    <!-- CSS: inlined to eliminate render-blocking and prevent FOUC/CLS -->
+    <style>.cs-title,.cs-topper{line-height:1.2em;text-align:inherit}.cs-text,.cs-title,.cs-topper{text-align:inherit}:root{--primary:#d90700;--primaryLight:#ff4d4d;--secondary:#00D2D9;--secondaryLight:#66E5E8;--headerColor:#1a1a1a;--bodyTextColor:#4e4b66;--bodyTextColorWhite:#fafbfc;--topperFontSize:clamp(0.8125rem, 1.6vw, 1rem);--headerFontSize:clamp(1.9375rem, 3.9vw, 3.0625rem);--bodyFontSize:1rem;--sectionPadding:clamp(3.75rem, 7.82vw, 4.25rem) 1rem}body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}*,:after,:before{box-sizing:border-box}.cs-topper{font-size:var(--topperFontSize);text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--primary);margin-bottom:.25rem;display:block}.cs-title{font-size:var(--headerFontSize);font-weight:900;max-width:43.75rem;margin:0 0 1rem;color:var(--headerColor);position:relative}.cs-text{font-size:var(--bodyFontSize);line-height:1.5em;width:100%;max-width:40.625rem;margin:0;color:var(--bodyTextColor)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+    <style>html{scroll-behavior:smooth}@media only screen and (max-width:1023px){#cs-navigation .cs-line1,#cs-navigation .cs-line2{animation-duration:.7s;animation-timing-function:ease;animation-fill-mode:forwards;animation-direction:normal}body.cs-open{overflow:hidden}body.scroll #cs-navigation{transform:translateY(-3.3125rem)}#cs-navigation{width:100%;box-sizing:border-box;background-color:#fff;box-shadow:rgba(149,157,165,.2) 0 8px 24px;position:fixed;z-index:10000;transition:transform .3s}#cs-navigation:before{content:"";width:100%;height:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:absolute;display:block;top:100%;right:0;z-index:-1100;opacity:0;transition:height .5s,opacity .5s}#cs-navigation.cs-active:before{height:150vh;opacity:1}#cs-navigation.cs-active .cs-ul-wrapper{opacity:1;transform:scaleY(1);transition-delay:0.15s}#cs-navigation.cs-active .cs-li{transform:translateY(0);opacity:1}#cs-navigation .cs-top-bar{width:100%;display:flex;justify-content:center;align-items:center}#cs-navigation .cs-top-container{width:100%;padding:1rem 1.5rem;box-sizing:border-box;background-color:#f7f7f7;display:flex;justify-content:space-between;align-items:center;gap:1rem}#cs-navigation .cs-top-contact{width:auto;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:clamp(1rem,2vw,1.5rem)}#cs-navigation .cs-top-link{font-size:.875rem;line-height:1.5em;text-decoration:none;margin:0;color:var(--bodyTextColor);display:flex;justify-content:flex-start;align-items:center;gap:.5rem;position:relative}#cs-navigation .cs-button-solid,#cs-navigation .cs-top-link:nth-of-type(2){display:none}#cs-navigation .cs-link-icon{width:1rem;height:auto;display:block}#cs-navigation .cs-top-social{visibility:visible;opacity:1;display:flex;justify-content:center;align-items:center;gap:.5rem;transition:opacity .3s,visibility .3s,height .3s}#cs-navigation .cs-social-link{text-decoration:none;display:flex;justify-content:center;align-items:center;gap:1rem}#cs-navigation .cs-social-icon{width:1.25rem;height:auto;display:block}#cs-navigation .cs-container{width:100%;padding:1.25rem 1rem;box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;position:relative}#cs-navigation .cs-logo{width:auto;height:2.5rem;margin:0 auto 0 0;padding:0;box-sizing:border-box;display:flex;justify-content:center;align-items:center;order:1;z-index:10}#cs-navigation .cs-logo img{width:175px;height:70px;object-fit:contain}#cs-navigation .cs-nav{order:2}#cs-navigation .cs-toggle{width:2.875rem;height:2.875rem;margin:0 0 0 auto;background-color:var(--primary);border:none;display:flex;justify-content:center;align-items:center;transition:transform .6s}#cs-navigation .cs-toggle.cs-active{transform:rotate(180deg)}#cs-navigation .cs-active .cs-line1{top:50%;transform:translate(-50%,-50%) rotate(225deg)}#cs-navigation .cs-active .cs-line2{top:50%;transform-origin:center;transform:translate(-50%,-50%) translateY(0) rotate(-225deg)}#cs-navigation .cs-active .cs-line3{bottom:100%;opacity:0}#cs-navigation .cs-box{width:clamp(1.5rem,2vw,1.75rem);height:1rem;position:relative}#cs-navigation .cs-line{width:100%;height:2px;border-radius:2px;background-color:#fafbfc;position:absolute;left:50%;transform:translateX(-50%)}#cs-navigation .cs-line1{top:0;transform-origin:center}#cs-navigation .cs-line2{top:50%;transform:translateX(-50%) translateY(-50%);transition:top .3s,left .3s,transform .5s}#cs-navigation .cs-line3{bottom:0;transition:bottom .3s,opacity .3s}#cs-navigation .cs-ul-wrapper{width:100%;height:auto;padding-bottom:3rem;opacity:0;background-color:#fff;box-shadow:inset rgba(0,0,0,.2) 0 8px 24px;overflow:hidden;position:absolute;top:100%;left:0;z-index:-1;transform:scaleY(0);transform-origin:top;transition:transform .4s,opacity .3s}#cs-navigation .cs-ul{margin:0;padding:3rem 0 0;width:100%;height:auto;max-height:65vh;overflow:scroll;display:flex;justify-content:flex-start;flex-direction:column;align-items:center;gap:1.25rem}#cs-navigation .cs-li:first-of-type{transition-delay:50ms}#cs-navigation .cs-li:nth-of-type(2){transition-delay:0.1s}#cs-navigation .cs-li:nth-of-type(3){transition-delay:0.15s}#cs-navigation .cs-li:nth-of-type(4){transition-delay:0.2s}#cs-navigation .cs-li:nth-of-type(5){transition-delay:0.25s}#cs-navigation .cs-li:nth-of-type(6){transition-delay:0.3s}#cs-navigation .cs-li:nth-of-type(7){transition-delay:0.35s}#cs-navigation .cs-li:nth-of-type(8){transition-delay:0.4s}#cs-navigation .cs-li:nth-of-type(9){transition-delay:0.45s}#cs-navigation .cs-li:nth-of-type(10){transition-delay:0.5s}#cs-navigation .cs-li:nth-of-type(11){transition-delay:0.55s}#cs-navigation .cs-li:nth-of-type(12){transition-delay:0.6s}#cs-navigation .cs-li:nth-of-type(13){transition-delay:0.65s}#cs-navigation .cs-li-link{font-size:clamp(1rem, 2.5vw, 1.5rem);line-height:1.2em;text-decoration:none;margin:0;color:var(--headerColor);display:inline-block;position:relative}#cs-navigation .cs-li-link.cs-active,#cs-navigation .cs-li-link:hover{color:var(--primary)}#cs-navigation .cs-li{list-style:none;margin-right:0;transform:translateY(-4.375rem);opacity:0;transition:transform .6s,opacity .9s;text-align:center;width:100%;display:block}#cs-navigation .cs-dropdown{position:relative;color:var(--bodyTextColorWhite)}#cs-navigation .cs-dropdown.cs-active .cs-drop-ul{height:auto;opacity:1;visibility:visible;margin:.75rem 0 0;padding:.75rem 0}#cs-navigation .cs-dropdown.cs-active .cs-drop-link{opacity:1}#cs-navigation .cs-dropdown .cs-li-link{position:relative;transition:opacity .3s}#cs-navigation .cs-drop-icon{width:.9375rem;height:auto;position:absolute;top:50%;right:-1.25rem;transform:translateY(-50%)}#cs-navigation .cs-drop-ul{width:100%;height:0;margin:0;padding:0;background-color:var(--primary);overflow:hidden;opacity:0;visibility:hidden;display:flex;justify-content:flex-start;flex-direction:column;align-items:center;gap:.75rem;transition:padding .3s,margin .3s,height .3s,opacity .3s,visibility .3s}#cs-navigation .cs-drop-li{list-style:none}#cs-navigation .cs-li-link.cs-drop-link{font-size:clamp(.875rem, 2vw, 1.25rem);color:#fff}}@media only screen and (min-width:0rem){#cta-1185,#cta-1185 .cs-content{flex-direction:column;display:flex;width:100%}#cta-1185,#cta-1185 .cs-button-solid{position:relative;z-index:1;box-sizing:border-box}#cta-1185{max-width:80rem;margin:var(--sectionPadding);margin-left:auto;margin-right:auto;margin-top:0;padding:3.75rem clamp(1rem,7vw,3.75rem);border:1px solid #484848;align-items:center;justify-content:center}#cta-1185 .cs-content{text-align:center;max-width:25rem;align-items:center;gap:1.5rem}#cta-1185 .cs-title{width:100%;font-size:1.9375rem;margin:0;color:var(--bodyTextColorWhite)}#cta-1185 .cs-form{width:100%;max-width:45.3125rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;flex:none}#cta-1185 .cs-input{font-size:1rem;width:100%;height:clamp(2.875rem,5.5vw,3.5rem);margin:0;padding:0 0 0 1.25rem;border:none;box-sizing:border-box;display:block}#cta-1185 .cs-input::placeholder{color:#767676}#cta-1185 .cs-button-solid{font-size:1rem;line-height:clamp(2.875rem, 5.5vw, 3.5rem);text-decoration:none;font-weight:700;text-align:center;margin:0;color:#fff;min-width:9.375rem;padding:0 1.5rem;background-color:var(--primary);display:inline-block}#cta-1185 .cs-button-solid:before{content:"";position:absolute;height:100%;width:0%;background:#000;opacity:1;top:0;left:0;z-index:-1;transition:width .3s}#cs-footer-1185 .cs-nav-link:hover:before,#cta-1185 .cs-button-solid:hover:before{width:100%}#cta-1185 .cs-submit{width:100%;border:none;transition:color .3s}#cta-1185 .cs-submit:before{background-color:#fff}#cta-1185 .cs-submit:hover{cursor:pointer;color:var(--primary)}#cs-footer-1185 .cs-copyright-link,#cs-footer-1185 .cs-nav-link{text-decoration:none;transition:color .3s}#cs-footer-1185{padding:var(--sectionPadding);padding-top:clamp(7.5rem,15vw,12.5rem);position:relative}#cs-footer-1185 .cs-container{width:100%;max-width:43.75rem;margin:auto;display:flex;justify-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:2.5rem}#cs-footer-1185 .cs-logo-group{width:100%;position:relative}#cs-footer-1185 .cs-logo{width:12.3125rem;height:auto;display:block;margin-bottom:1.5rem}#cs-footer-1185 .cs-logo-img{width:100%;height:auto}#cs-footer-1185 .cs-logo-img.dark{display:none}#cs-footer-1185 .cs-text{font-size:clamp(.875rem, 2.5vw, 1rem);line-height:1.5em;margin:0;width:78%;max-width:26.25rem;color:var(--bodyTextColorWhite)}#cs-footer-1185 .cs-nav{width:100%;padding:0;margin:0;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:.75rem}#cs-footer-1185 .cs-nav-li{list-style:none;display:flex;justify-content:flex-start;align-items:flex-start}#cs-footer-1185 .cs-header{font-size:1rem;line-height:1.2em;text-transform:uppercase;font-weight:700;margin-bottom:.75rem;color:var(--bodyTextColorWhite);position:relative;display:block}#cs-footer-1185 .cs-nav-link{font-size:1rem;line-height:1.5em;color:var(--bodyTextColorWhite);position:relative;display:inline-block}#cs-footer-1185 .cs-nav-link:before{content:"";width:0%;height:.125rem;background:currentColor;opacity:1;position:absolute;display:block;bottom:-.125rem;left:0;transition:width .3s}#cs-footer-1185 .cs-copyright-link:hover,#cs-footer-1185 .cs-nav-link:hover{color:var(--secondary)}#cs-footer-1185 .cs-icon{width:1.5rem;height:auto;margin-right:.75rem}#cs-footer-1185 .cs-background,#cs-footer-1185 .cs-background img,#cs-footer-1185 .cs-background:before{height:100%;width:100%;position:absolute;top:0;left:0}#cs-footer-1185 .cs-bottom{max-width:80rem;margin:2rem auto auto;padding-top:1.5rem;border-top:1px solid #484848;display:flex;justify-content:space-between;align-items:center;color:#fff;flex-direction:column}#cs-footer-1185 .cs-copyright,#cs-footer-1185 .cs-copyright-link{font-size:1rem;line-height:1.5em;color:var(--bodyTextColorWhite)}#banner-712 .cs-background,#cs-footer-1185 .cs-background{display:block;z-index:-1}#cs-footer-1185 .cs-background:before{content:"";display:block;background:-moz-linear-gradient(left,rgba(26,26,26,.94) 0,#1a1a1a 100%);background:-webkit-linear-gradient(left,rgba(26,26,26,.94) 0,#1a1a1a 100%);background:linear-gradient(to right,rgba(26,26,26,.94) 0,#1a1a1a 100%);opacity:.97;z-index:1}#banner-712 .cs-background img,#cs-footer-1185 .cs-background img{object-fit:cover}#cs-footer-1185 .cs-graphic{width:100%;height:auto;position:absolute;top:0;left:0}#banner-712{padding:clamp(12.9375rem,12vw,14rem) 1rem 5.25rem;position:relative;z-index:1}#banner-712 .cs-container{text-align:center;width:100%;max-width:80rem;margin:auto;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:1rem}#banner-712 .cs-int-title{font-size:clamp(2.4375rem, 6.4vw, 3.8125rem);font-weight:900;line-height:1.2em;text-align:inherit;margin:0;color:var(--bodyTextColorWhite);position:relative}#banner-712 .cs-background,#banner-712 .cs-background img,#banner-712 .cs-background:before{position:absolute;top:0;left:0;height:100%;width:100%}#banner-712 .cs-background:before{content:"";display:block;background:#000;opacity:.75;z-index:1}#content-page-714{box-sizing:border-box;width:100%;max-width:80rem;margin:0 auto;background-color:#fff;position:relative;z-index:1}#content-page-714 .cs-container{width:100%;max-width:80rem;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(3rem,6vw,4rem);position:relative}#content-page-714 .cs-content{text-align:left;width:100%;display:flex;flex-direction:column;align-items:flex-start}#content-page-714 .main-img-container{margin-bottom:1.5rem;width:100%}#content-page-714 .main-img-container img{width:100%;height:auto;margin:1rem 0;display:block}#content-page-714 .cs-title{font-size:var(--headerFontSize);font-weight:900;line-height:1.2em;text-align:inherit;width:100%;max-width:100%;margin:0 0 1rem;color:var(--headerColor);position:relative}#content-page-714 h2,#content-page-714 h3,#content-page-714 h4,#content-page-714 h5,#content-page-714 h6{font-weight:700;text-align:inherit;margin:0 0 1rem;color:var(--headerColor)}#content-page-714 .cs-color,#content-page-714 h3{color:var(--primary)}#content-page-714 h2{font-size:2rem;margin-top:2rem}#content-page-714 h3{font-size:1.5rem}#content-page-714 h4,#content-page-714 h5,#content-page-714 h6{font-size:1.25rem}#content-page-714 .cs-button-solid,#content-page-714 p:last-of-type{margin-bottom:2rem}#content-page-714 p{font-size:var(--bodyFontSize);line-height:1.5em;text-align:inherit;width:100%;margin:0 0 1rem;color:var(--bodyTextColor)}#content-page-714 p a{font-size:inherit;line-height:inherit;text-decoration:underline;color:var(--primary)}#content-page-714 ol,#content-page-714 ul{padding-left:1.5rem;margin:0 0 2rem;color:var(--bodyTextColor);display:flex;flex-direction:column;gap:1rem}#content-page-714 ul li{list-style:none;color:inherit;position:relative}#content-page-714 ul li:before{content:"";width:3px;height:3px;background:currentColor;opacity:1;border-radius:50%;position:absolute;display:block;top:.625rem;left:-.75rem}#content-page-714 .cs-image-group{font-size:min(1vw, 1em);width:33.875em;height:48.3125em;display:none;flex:none;position:relative;z-index:1}#content-page-714 .cs-picture{width:33.875em;height:40.4375em;border-radius:17.8125em;border:.75em solid #fff;background-color:#f7f7f7;box-sizing:border-box;overflow:hidden;display:block;position:absolute;top:0;left:0}#content-page-714 .cs-picture img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0}#content-page-714 .cs-flower{width:22.625em;height:auto;display:block;position:absolute;bottom:-2.375em;right:-3em;z-index:-1;transform:rotate(142deg)}#content-page-714 .cs-sense{width:5em;height:auto;position:absolute;top:-.25em;left:.625em;transform:rotate(90deg)}#content-page-714 .cs-background{display:none}}@media only screen and (min-width:48rem){#cs-navigation .cs-top-link:nth-of-type(2){display:flex}#cta-1185 .cs-container{padding-left:3.75rem;padding-right:3.75rem}#cta-1185 .cs-content{max-width:100%}#cs-footer-1185 .cs-bottom,#cta-1185 .cs-form{flex-direction:row}#cta-1185 .cs-input{width:100%;max-width:32.8125rem}#cta-1185 .cs-submit{width:auto;min-width:11.875rem;flex:none}#cs-footer-1185 .cs-container{row-gap:0;flex-direction:row;justify-content:space-between;row-gap:2.5rem}#cs-footer-1185 .cs-nav{width:auto}#banner-712 .cs-background:before{opacity:1;background:linear-gradient(90.01deg,rgba(0,0,0,.85) 16.86%,rgba(0,0,0,0) 100%)}#content-page-714 .cs-container{flex-direction:column;align-items:flex-start}#content-page-714 .cs-image-group{display:block;order:-1}#content-page-714 .cs-content{margin-left:auto}#content-page-714 .cs-background{width:20%;height:100%;background-color:#f7f7f7;display:block;position:absolute;left:0;top:0;z-index:-1}#content-page-714 .cs-background img{width:100%;height:100%;opacity:.2;object-fit:cover;position:absolute;top:0;left:0;z-index:1}}@media only screen and (min-width:64rem){#cs-navigation .cs-dropdown{position:relative}#cs-navigation .cs-dropdown:hover{cursor:pointer}#cs-navigation .cs-dropdown:hover .cs-drop-ul{transform:scaleY(1);opacity:1;visibility:visible}#cs-navigation .cs-dropdown:hover .cs-drop-li{opacity:1;transform:translateY(0)}#cs-navigation .cs-drop-icon{width:.75rem;height:auto;margin-left:.25rem;display:inline-block}#cs-navigation .cs-drop-ul{min-width:12.5rem;margin:0;padding:0;background-color:#fff;overflow:hidden;opacity:0;visibility:hidden;box-shadow:rgba(149,157,165,.2) 0 10px 16px;border-bottom:5px solid var(--primary);position:absolute;top:100%;z-index:-100;transform:scaleY(0);transform-origin:top;transition:transform .3s,visibility .3s,opacity .3s}#cs-navigation .cs-drop-li{list-style:none;font-size:1rem;text-decoration:none;opacity:0;width:100%;height:auto;display:block;transform:translateY(-.625rem);transition:opacity .6s,transform .6s}#cs-navigation .cs-drop-li:first-of-type{transition-delay:50ms}#cs-navigation .cs-drop-li:nth-of-type(2){transition-delay:0.1s}#cs-navigation .cs-drop-li:nth-of-type(3){transition-delay:0.15s}#cs-navigation .cs-drop-li:nth-of-type(4){transition-delay:0.2s}#cs-navigation .cs-drop-li:nth-of-type(5){transition-delay:0.25s}#cs-navigation .cs-drop-li:nth-of-type(6){transition-delay:0.3s}#cs-navigation .cs-drop-li:nth-of-type(7){transition-delay:0.35s}#cs-navigation .cs-drop-li:nth-of-type(8){transition-delay:0.4s}#cs-navigation .cs-drop-li:nth-of-type(9){transition-delay:0.45s}#cs-navigation .cs-drop-li:nth-of-type(10){transition-delay:0.5s}#cs-navigation .cs-drop-li:nth-of-type(11){transition-delay:0.55s}#cs-navigation .cs-drop-li:nth-of-type(12){transition-delay:0.6s}#cs-navigation .cs-drop-li:nth-of-type(13){transition-delay:0.65s}#cs-navigation .cs-li-link.cs-drop-link{font-size:1rem;white-space:nowrap;line-height:1.5em;text-decoration:none;width:100%;padding:.75rem;box-sizing:border-box;color:var(--bodyTextColor);display:block;transition:color .3s,background-color .3s}#cs-navigation .cs-li-link.cs-drop-link:hover{color:var(--primary);background-color:#f7f7f7}#cs-navigation .cs-li-link.cs-drop-link:before,#cs-navigation .cs-toggle{display:none}body.scroll #cs-navigation{transform:translateY(-3.3125rem)}#cs-navigation{width:100%;padding:0;box-sizing:border-box;background-color:#fff;box-shadow:rgba(149,157,165,.2) 0 8px 24px;position:fixed;z-index:10000;transition:transform .3s}#cs-navigation .cs-top-bar{width:100%;display:flex;justify-content:center;align-items:center}#cs-navigation .cs-top-container{width:100%;max-width:80rem;padding:1rem;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:3.125rem;position:relative;z-index:1}#cs-navigation .cs-top-container:before{content:"";width:100vw;height:100%;background:#f5f5f5;opacity:1;position:absolute;display:block;top:0;left:50%;z-index:-1;transform:translateX(-50%)}#cs-navigation .cs-top-contact{display:flex;justify-content:flex-start;align-items:center;gap:1.5rem}#cs-navigation .cs-top-link{font-size:.875rem;line-height:1.5em;text-decoration:none;margin:0;color:var(--bodyTextColor);display:flex;justify-content:flex-start;align-items:center;gap:.5rem;position:relative}#cs-navigation .cs-top-link:hover{text-decoration:underline}#cs-navigation .cs-link-icon{width:1rem;height:auto;display:block}#cs-navigation .cs-top-social{display:flex;justify-content:center;align-items:center;gap:1rem}#cs-navigation .cs-social-link{text-decoration:none;display:flex;justify-content:center;align-items:center;transition:transform .3s}#cs-navigation .cs-button-solid,#cs-navigation .cs-li-link{text-decoration:none;position:relative;transition:color .3s}#cs-navigation .cs-social-link:hover{transform:scale(1.1)}#cs-navigation .cs-social-icon{width:1.25rem;height:auto;display:block}#cs-navigation .cs-container{width:100%;max-width:80rem;margin:auto;padding:0 1rem;box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:1.5rem;position:relative}#cs-navigation .cs-logo{height:clamp(2.5rem,4vw,2.75rem);margin:0 auto 0 0;padding:0;display:flex;justify-content:center;align-items:center;z-index:100}#cs-navigation .cs-logo img{width:175px;height:70px;object-fit:contain}#cs-navigation .cs-ul{width:100%;margin:0;padding:0;display:flex;justify-content:flex-start;align-items:center;gap:3rem}#cs-navigation .cs-li{list-style:none;padding:1.9375rem 0;flex:none}#cs-navigation .cs-li-link{font-size:clamp(.875rem, 1.3vw, 1rem);line-height:1.5em;margin:0;color:var(--headerColor);display:block}#cs-navigation .cs-li-link:hover{color:var(--primary)}#cs-navigation .cs-li-link.cs-active{font-weight:700;color:var(--headerColor)}#cs-navigation .cs-button-solid{font-size:1rem;line-height:clamp(2.875em, 5.5vw, 3.5em);font-weight:700;text-align:center;margin:0;color:#fff;padding:0 2rem;background-color:var(--primary);overflow:hidden;display:inline-block;z-index:1;box-sizing:border-box}#cs-navigation .cs-button-solid:before{content:"";position:absolute;height:100%;width:0%;background:#1a1a1a;opacity:1;top:0;left:0;z-index:-1;transition:width .3s}#cs-footer-1185 .cs-text,#cs-navigation .cs-button-solid:hover:before{width:100%}#cs-navigation .cs-nav-button{line-height:2.875rem;margin-left:1.5rem}#cs-footer-1185 .cs-container{max-width:80rem;flex-wrap:nowrap;justify-content:flex-end;column-gap:5.25rem}#cs-footer-1185 .cs-logo-group{width:30%;max-width:24.1875rem;margin-right:auto}}@media only screen and (min-width:81.25rem){#cta-1185 .cs-content{flex-direction:row}#cta-1185 .cs-form{width:60%}#content-page-714 .cs-image-group{font-size:inherit;position:absolute;top:0;left:-6.25rem}#content-page-714 .cs-background{width:50%;margin-right:20.9375rem;left:auto;right:50%}}@media only screen and (min-width:112.5rem){#cs-footer-1185{padding-top:12vw}}.cs-breadcrumb{max-width:80rem;margin:0 auto;padding:.75rem 1rem}.cs-breadcrumb-list{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0;font-size:.8125rem;color:#6b7280}.cs-breadcrumb-link{color:#d90700;text-decoration:none;transition:opacity .2s}.cs-breadcrumb-link:hover{opacity:.75;text-decoration:underline}.cs-breadcrumb-sep{color:#9ca3af;margin:0 .15rem}.cs-breadcrumb-current{color:#374151;font-weight:500;max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;padding:.875rem 1rem;margin-bottom:1.5rem;background:#f9fafb;border-left:3px solid #d90700;border-radius:0 6px 6px 0;font-size:.8125rem;color:#4b5563}.cs-meta-item{display:flex;align-items:center;gap:.375rem;line-height:1}.cs-meta-icon{flex-shrink:0;color:#d90700;opacity:.85}.cs-meta-date time{font-weight:600;color:#1f2937}.cs-meta-updated span{font-style:italic;color:#6b7280}.cs-meta-updated time{font-style:normal;font-weight:500;color:#374151}.cs-meta-author [itemprop=name]{font-weight:600;color:#1f2937}.cs-meta-readtime span{font-weight:500}.cs-meta-category span{display:inline-block;background:#d90700;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2em .65em;border-radius:999px;line-height:1.6}@media (min-width:640px){.cs-meta-item+.cs-meta-item::before{content:"";display:inline-block;width:1px;height:1rem;background:#d1d5db;margin-right:.75rem}}.cs-tags{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:2rem}.cs-tags-icon{color:#9ca3af;flex-shrink:0;margin-right:.1rem}.cs-tag{display:inline-block;background:#f3f4f6;color:#374151;border:1px solid #e5e7eb;font-size:.75rem;font-weight:500;padding:.25em .7em;border-radius:999px;line-height:1.6;transition:background .15s,border-color .15s,color .15s;cursor:default}.cs-tag:hover{background:#fef2f2;border-color:#fca5a5;color:#d90700}.cs-card-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;margin-bottom:.75rem}.cs-card-tags .cs-tag{font-size:.7rem}.cs-date,.cs-reading-time{display:inline-flex;align-items:center;gap:.25rem}.cs-date svg,.cs-reading-time svg{color:#d90700;opacity:.8;flex-shrink:0}.cs-pagination{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin-top:2.5rem}@media (max-width:479px){.cs-post-meta{gap:.5rem .75rem;font-size:.75rem}.cs-breadcrumb-current{max-width:24ch}}.cs-post-layout{display:flex;align-items:flex-start;gap:40px;max-width:1280px;margin:0 auto}.cs-post-sidebar{flex:0 0 280px;position:sticky;top:20px}.cs-post-main{flex:1;min-width:0}@media (max-width:900px){.cs-post-layout{flex-direction:column}.cs-post-sidebar{flex:1 1 auto;width:100%;position:static}}.cs-ad-slot{margin:24px 0;text-align:center}.cs-ad-label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#999;margin-bottom:6px}.cs-ad-top{margin:0 0 16px;padding:12px 0}.cs-ad-sidebar{margin:0 0 24px}.cs-sidebar-recent{border:1px solid #eee;border-radius:8px;padding:16px}.cs-sidebar-heading{font-size:16px;margin:0 0 12px}.cs-sidebar-list{list-style:none;margin:0;padding:0}.cs-sidebar-item+.cs-sidebar-item{margin-top:12px}.cs-sidebar-link{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit}.cs-sidebar-thumb{width:80px;height:60px;object-fit:cover;border-radius:4px;flex-shrink:0}.cs-sidebar-title{font-size:13px;line-height:1.35}#content-page-714{box-sizing:border-box;width:100%}#content-page-714 .cs-post-layout{width:100%;max-width:100%;box-sizing:border-box}#content-page-714 .cs-post-content,#content-page-714 .cs-post-main{width:100%;max-width:100%;min-width:0;box-sizing:border-box}#content-page-714 .cs-post-content iframe,#content-page-714 .cs-post-content img,#content-page-714 .cs-post-content video{max-width:100%;height:auto}#content-page-714 .cs-post-content pre{max-width:100%;overflow-x:auto;box-sizing:border-box}#content-page-714 .cs-post-content table{max-width:100%}#content-page-714 .cs-post-content,#content-page-714 .cs-post-content a,#content-page-714 .cs-post-content li,#content-page-714 .cs-post-content p{overflow-wrap:anywhere;word-break:normal}.cs-table-wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:1.75rem 0;border-radius:8px;border:1px solid #e5e7eb;background:#fff;position:relative;background:linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right center/24px 100% no-repeat local,linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left center/24px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.15),rgba(0,0,0,0)) right center/12px 100% no-repeat,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.15),rgba(0,0,0,0)) left center/12px 100% no-repeat,#fff}.cs-table-wrap::-webkit-scrollbar{height:6px}.cs-table-wrap::-webkit-scrollbar-track{background:#f3f4f6;border-radius:0 0 8px 8px}.cs-table-wrap::-webkit-scrollbar-thumb{background:#cbd2d9;border-radius:4px}.cs-table-wrap::-webkit-scrollbar-thumb:hover{background:#9ca3af}#content-page-714 .cs-post-content table,#content-page-714 .cs-table-wrap table{width:100%;border-collapse:collapse;border-spacing:0;font-size:.9375rem;line-height:1.5;color:var(--bodyTextColor);background-color:transparent}#content-page-714 .cs-table-wrap--wide table{min-width:640px}#content-page-714 .cs-post-content thead,#content-page-714 .cs-table-wrap thead{background-color:#fef2f2;border-bottom:2px solid var(--primary)}#content-page-714 .cs-post-content thead th,#content-page-714 .cs-table-wrap thead th{font-size:.875rem;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;color:var(--headerColor);padding:.875rem 1rem;border-bottom:2px solid var(--primary);vertical-align:bottom;white-space:nowrap}#content-page-714 .cs-post-content tbody td,#content-page-714 .cs-table-wrap tbody td{padding:.8125rem 1rem;border-bottom:1px solid #eef0f3;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:normal}#content-page-714 .cs-post-content tbody tr:nth-child(2n),#content-page-714 .cs-table-wrap tbody tr:nth-child(2n){background-color:#fafbfc}@media (hover:hover) and (pointer:fine){#content-page-714 .cs-post-content tbody tr:hover,#content-page-714 .cs-table-wrap tbody tr:hover{background-color:#fef9f9;transition:background-color .15s}}#content-page-714 .cs-post-content tbody tr:last-child td,#content-page-714 .cs-table-wrap tbody tr:last-child td{border-bottom:none}#content-page-714 .cs-post-content td code,#content-page-714 .cs-post-content th code,#content-page-714 .cs-table-wrap td code,#content-page-714 .cs-table-wrap th code{font-size:.85em;background:#f0f0f0;padding:.15em .4em;border-radius:3px;overflow-wrap:anywhere;word-break:break-word}#content-page-714 .cs-post-content td a,#content-page-714 .cs-table-wrap td a{color:var(--primary);text-decoration:underline;text-underline-offset:2px}#content-page-714 .cs-post-content td a:hover,#content-page-714 .cs-table-wrap td a:hover{text-decoration:none}@media (max-width:767px){#content-page-714{padding-left:1rem;padding-right:1rem}#content-page-714 .cs-post-layout{gap:2rem}#content-page-714 .cs-post-main{width:100%}#content-page-714 .cs-post-content h1,#content-page-714 .cs-post-content h2,#content-page-714 .cs-post-content h3,#content-page-714 .cs-post-content h4{max-width:100%;overflow-wrap:anywhere}#content-page-714 .cs-table-wrap{width:calc(100% + 2rem);border-radius:0;border-left:none;border-right:none;margin:1.5rem -1rem}#content-page-714 .cs-table-wrap table{font-size:.875rem}#content-page-714 .cs-post-content thead th,#content-page-714 .cs-table-wrap thead th{font-size:.75rem;padding:.75rem .875rem;letter-spacing:.02em}#content-page-714 .cs-post-content tbody td,#content-page-714 .cs-table-wrap tbody td{padding:.75rem .875rem;font-size:.875rem}#content-page-714 .cs-post-content tbody tr:nth-child(2n),#content-page-714 .cs-table-wrap tbody tr:nth-child(2n){background-color:#f8f9fa}#content-page-714 .cs-post-content td code,#content-page-714 .cs-table-wrap td code{font-size:.8em;padding:.1em .35em}}@media (max-width:600px){#content-page-714 .cs-table-wrap--stack table,#content-page-714 .cs-table-wrap--stack tbody,#content-page-714 .cs-table-wrap--stack td,#content-page-714 .cs-table-wrap--stack th,#content-page-714 .cs-table-wrap--stack thead,#content-page-714 .cs-table-wrap--stack tr{display:block;width:100%}#content-page-714 .cs-table-wrap--stack thead{display:none}#content-page-714 .cs-table-wrap--stack tbody tr{border:1px solid #e5e7eb;border-radius:8px;margin-bottom:1rem;padding:.5rem 0;background:#fff}#content-page-714 .cs-table-wrap--stack tbody tr:nth-child(2n){background:#fff}#content-page-714 .cs-table-wrap--stack tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.625rem 1rem;border-bottom:1px solid #f0f2f5;text-align:right}#content-page-714 .cs-table-wrap--stack tbody tr td:last-child{border-bottom:none}#content-page-714 .cs-table-wrap--stack tbody td::before{content:attr(data-label);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--primary);text-align:left;flex-shrink:0;max-width:45%;line-height:1.4}}</style>
+
+    <!-- JSON-LD: BlogPosting + LocalBusiness -->
+    
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "React Testing Library Best Practices: userEvent vs fireEvent (2026)",
+        "description": "React Testing Library best practices for 2026. userEvent vs fireEvent, query priority, findBy vs waitFor, MSW for network mocking, and the mistakes AI assistants repeat.",
+        "url": "https://redsurgetechnology.com/blog/react-testing-library-best-practices",
+        "datePublished": "2026-12-14T10:00:00.000Z",
+        "dateModified": "2026-12-14T10:00:00.000Z",
+        "keywords": "React, Testing, React Testing Library, JavaScript, Web Development",
+        "articleSection": "JavaScript",
+        "timeRequired": "PT15M",
+        "author": {
+          "@type": "Person",
+          "name": "Collin Stewart"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Red Surge Technology",
+          "url": "https://redsurgetechnology.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://redsurgetechnology.com/images/logo_black.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://redsurgetechnology.com/images/blog/uploads/react-testing-library-best-practices.webp",
+          "width": 1200,
+          "height": 630
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://redsurgetechnology.com/blog/react-testing-library-best-practices"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Red Surge Technology",
+        "url": "https://redsurgetechnology.com",
+        "telephone": "+17325203386",
+        "email": "info@redsurgetechnology.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Wall Township",
+          "addressRegion": "NJ",
+          "postalCode": "07753",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Ocean County", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+          { "@type": "AdministrativeArea", "name": "Monmouth County", "containedInPlace": { "@type": "State", "name": "New Jersey" } }
+        ],
+        "priceRange": "$$",
+        "image": "https://redsurgetechnology.com/images/new_redsurgetech_logo.svg",
+        "sameAs": [
+          "https://www.linkedin.com/company/red-surge-technology/",
+          "https://www.instagram.com/redsurgetechnology/",
+          "https://www.facebook.com/redsurgetech"
+        ]
+      }
+    ]
+    </script>
+
+    <!-- JSON-LD: Breadcrumb -->
+    
+  <!-- JSON-LD: FAQ (only if post has FAQ section) -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I use userEvent or fireEvent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use `userEvent` by default. It simulates the full interaction a real browser would perform, including checking that the element is visible, enabled, and not covered. `fireEvent` dispatches a single DOM event and skips all of that. Reach for `fireEvent` only when you need precise control over a specific event that a user couldn't trigger normally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is userEvent async?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Since user-event v14, every method is async. You call `const user = userEvent.setup()` at the top of the test, then `await user.click(element)`. Synchronous `userEvent.click()` is the pre-v14 API and is out of date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between getBy, queryBy, and findBy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`getBy` expects the element to exist and throws if it doesn't. `queryBy` returns `null` if the element is missing — it's for asserting absence. `findBy` returns a promise and retries until the element appears — it's for async content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use screen or destructure from render?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use `screen`. It's the recommended pattern, avoids scoping bugs, and means you don't have to pass queries around or destructure them per test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need act() in React Testing Library?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost never in component tests. RTL wraps `render()`, `fireEvent`, and `userEvent` in `act()` automatically. Manual `act()` usually indicates a missing await somewhere else. It's legitimate when testing hooks directly with `renderHook`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best way to mock API calls in React Testing Library?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MSW (Mock Service Worker). It intercepts requests at the network level, so your component makes a real `fetch` call and gets a mocked response. That's more realistic than mocking `fetch` directly and doesn't couple the test to the HTTP library."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does React Testing Library support React 19?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, from v16.1.0. If you see `ERESOLVE` errors after upgrading React, upgrade RTL rather than downgrading React. Use v16.3.x or later for the act() re-entrancy fix from August 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my test pass locally but fail in CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually a missing `await` on a user event or an async query. The second most common cause is a synchronous `userEvent` call from the old API. Look for a missing `await` before you blame CI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What query should I use for a button?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`screen.getByRole('button', { name: /save/i })`. Role-based queries are the closest match to how a user finds the element, and they fail loudly if the element isn't accessible. Fall back to `getByTestId` only when there's no accessible way to query."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are snapshot tests still worth it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For small, stable output, yes. For large components, no. A snapshot of a 200-line component fails on every change, which trains people to update it without reading. Prefer explicit assertions on the behaviour you care about. --- _Testing suite full of fireEvent calls that pass even when the component is broken? Red Surge Technology helps teams build test suites that actually catch regressions. [Get in touch](/contact) to discuss your project._"
+          }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://redsurgetechnology.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://redsurgetechnology.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "React Testing Library Best Practices: userEvent vs fireEvent and the Patterns That Actually Matter",
+          "item": "https://redsurgetechnology.com/blog/react-testing-library-best-practices"
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="cs-navigation">
+      <div class="cs-top-bar">
+        <div class="cs-top-container">
+          <div class="cs-top-contact">
+            <a href="tel:7325203386" class="cs-top-link">
+              <img class="cs-link-icon" src="/images/phone-grey.svg" alt="grey phone icon" width="16" height="16" aria-hidden="true" decoding="async" />
+              Call us: (732) 520-3386
+            </a>
+            <a href="mailto:info@redsurgetechnology.com" class="cs-top-link">
+              <img class="cs-link-icon" src="/images/email-grey.svg" alt="grey email icon" width="16" height="16" aria-hidden="true" decoding="async" />
+              Email us: info@redsurgetechnology.com
+            </a>
+          </div>
+          <div class="cs-top-social">
+            <a href="https://www.linkedin.com/company/red-surge-technology/" class="cs-social-link" target="_blank" aria-label="LinkedIn">
+              <img class="cs-social-icon" src="/images/linkedin-grey.svg" alt="grey linkedin icon" width="12" height="12" aria-hidden="true" decoding="async" />
+            </a>
+            <a href="https://www.instagram.com/redsurgetechnology/" class="cs-social-link" target="_blank" aria-label="Instagram">
+              <img class="cs-social-icon" src="/images/insta-grey.svg" alt="grey instagram icon" width="12" height="12" aria-hidden="true" decoding="async" />
+            </a>
+            <a href="https://www.facebook.com/redsurgetech" class="cs-social-link" target="_blank" aria-label="Facebook">
+              <img class="cs-social-icon" src="/images/face-grey.svg" alt="grey facebook icon" width="12" height="12" aria-hidden="true" decoding="async" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="cs-container">
+        <a href="/" class="cs-logo" aria-label="back to home">
+          <img src="/images/new_redsurgetech_logo.svg" alt="logo" width="175" height="63" aria-hidden="true" decoding="async" />
+        </a>
+        <nav class="cs-nav" role="navigation">
+          <button class="cs-toggle" aria-label="mobile menu toggle">
+            <div class="cs-box" aria-hidden="true">
+              <span class="cs-line cs-line1" aria-hidden="true"></span>
+              <span class="cs-line cs-line2" aria-hidden="true"></span>
+              <span class="cs-line cs-line3" aria-hidden="true"></span>
+            </div>
+          </button>
+          <div class="cs-ul-wrapper">
+            <ul id="cs-expanded" class="cs-ul" aria-expanded="false">
+              <li class="cs-li"><a href="/" class="cs-li-link">Home</a></li>
+              <li class="cs-li"><a href="/about" class="cs-li-link">About</a></li>
+              <li class="cs-li"><a href="/portfolio" class="cs-li-link">Portfolio</a></li>
+              <li class="cs-li"><a href="/blog" class="cs-li-link cs-active">Blog</a></li>
+              <li class="cs-li"><a href="/contact" class="cs-li-link">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <a href="/contact" class="cs-button-solid cs-nav-button">Get in Touch</a>
+      </div>
+    </header>
+
+    <!-- Banner -->
+<div id="banner-712">
+  <div class="cs-container">
+    <h1 class="cs-int-title">React Testing Library Best Practices: userEvent vs fireEvent and the Patterns That Actually Matter</h1>
+  </div>
+  <picture class="cs-background">
+    <source media="(max-width: 600px)" srcset="/images/banner_bg_red-360w.webp" type="image/webp" fetchpriority="high" />
+    <source media="(min-width: 601px) and (max-width: 1024px)" srcset="/images/banner_bg_red-720w.webp" type="image/webp" fetchpriority="high" />
+    <source media="(min-width: 1025px)" srcset="/images/banner_bg_red-1280w.webp" type="image/webp" fetchpriority="high" />
+    <img fetchpriority="high" src="/images/banner_bg_red-1280w.webp" alt="red technology banner background" width="1280" height="320" aria-hidden="true" />
+  </picture>
+</div>
+
+    <!-- Breadcrumb -->
+    
+    <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+      <ol class="cs-breadcrumb-list">
+        <li class="cs-breadcrumb-item">
+          <a href="/" class="cs-breadcrumb-link">Home</a>
+          <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
+        </li>
+        <li class="cs-breadcrumb-item">
+          <a href="/blog" class="cs-breadcrumb-link">Blog</a>
+          <span class="cs-breadcrumb-sep" aria-hidden="true">/</span>
+        </li>
+        <li class="cs-breadcrumb-item cs-breadcrumb-current" aria-current="page">
+          React Testing Library Best Practices: userEvent vs fireEvent and the Patterns That Actually Matter
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Content -->
+    <main id="content-page-714">
+      <div class="cs-post-layout">
+        <div class="cs-post-main">
+          
+          <div class="main-img-container">
+  <img
+    fetchpriority="high"
+    decoding="async"
+    src="/images/blog/uploads/react-testing-library-best-practices.webp"
+    srcset="
+      /images/blog/uploads/react-testing-library-best-practices-400.webp 400w,
+      /images/blog/uploads/react-testing-library-best-practices-800.webp 800w
+    "
+    sizes="(max-width: 1024px) 92vw, 800px"
+    alt="React Testing Library Best Practices: userEvent vs fireEvent and the Patterns That Actually Matter - Red Surge Technology Blog"
+    width="1280"
+    height="720"
+  />
+</div>
+          <div>
+            
+        <div class="cs-post-meta" itemscope itemtype="https://schema.org/BlogPosting">
+          <meta itemprop="headline" content="React Testing Library Best Practices: userEvent vs fireEvent (2026)" />
+          <meta itemprop="description" content="React Testing Library best practices for 2026. userEvent vs fireEvent, query priority, findBy vs waitFor, MSW for network mocking, and the mistakes AI assistants repeat." />
+          <meta itemprop="url" content="https://redsurgetechnology.com/blog/react-testing-library-best-practices" />
+
+          <!-- Published date -->
+          <div class="cs-meta-item cs-meta-date" title="Published date">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <time itemprop="datePublished" datetime="2026-12-14T10:00:00.000Z">Dec 14, 2026</time>
+          </div>
+
+          <meta itemprop="dateModified" content="2026-12-14T10:00:00.000Z" />
+
+          <!-- Author -->
+          <div class="cs-meta-item cs-meta-author" itemprop="author" itemscope itemtype="https://schema.org/Person" title="Author">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span itemprop="name">Collin Stewart</span>
+          </div>
+
+          
+          <!-- Reading time -->
+          <div class="cs-meta-item cs-meta-readtime" title="Estimated reading time">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span><meta itemprop="timeRequired" content="PT15M" />15 min read</span>
+          </div>
+
+          
+          <!-- Category -->
+          <div class="cs-meta-item cs-meta-category" title="Category">
+            <svg class="cs-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span itemprop="articleSection">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        
+        <div class="cs-tags" aria-label="Post tags">
+          <svg class="cs-tags-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span class="cs-tag" itemprop="keywords">React</span><span class="cs-tag" itemprop="keywords">Testing</span><span class="cs-tag" itemprop="keywords">React Testing Library</span><span class="cs-tag" itemprop="keywords">JavaScript</span><span class="cs-tag" itemprop="keywords">Web Development</span>
+        </div>
+          </div>
+          <div class="cs-post-content">
+            <p>A lot of React Testing Library tutorials are stuck in 2020. They use <code>fireEvent</code> everywhere. They call <code>userEvent.click()</code> synchronously. They wrap things in manual <code>act()</code>. They destructure queries from <code>render()</code> instead of using <code>screen</code>.</p>
+<p>It&#39;s not because those tutorials were wrong when they were written. It&#39;s because the API changed, the recommended patterns changed, and the average AI assistant is trained on the old material. If you&#39;ve noticed that generated tests look like they came from a different era of the library, that&#39;s why — the model learned from RTL 12-13 code, where <code>userEvent</code> was synchronous and <code>fireEvent</code> was the default.</p>
+<p>This guide covers what the current patterns actually are, starting with the single decision that matters most: <code>userEvent</code> versus <code>fireEvent</code>.</p>
+<p>If you&#39;re still choosing a test runner, our <a href="/blog/vitest-vs-jest-2026">Vitest vs Jest comparison</a> covers that layer. If you&#39;re working on the end-to-end layer, <a href="/blog/playwright-vs-cypress-2026">Playwright vs Cypress</a> covers that one. This post is about the component layer in between.</p>
+<h2>Quick answer: the decisions that matter</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>userEvent or fireEvent?</strong></td>
+<td><strong>userEvent</strong> by default. <code>fireEvent</code> for precise, non-user-initiated events.</td>
+</tr>
+<tr>
+<td><strong>Synchronous or async?</strong></td>
+<td><strong>Async.</strong> <code>const user = userEvent.setup()</code>, then <code>await user.click(el)</code>.</td>
+</tr>
+<tr>
+<td><strong>Destructure from render or use screen?</strong></td>
+<td><strong><code>screen</code>.</strong> Always.</td>
+</tr>
+<tr>
+<td><strong>findBy, getBy, or queryBy?</strong></td>
+<td><code>getBy</code> for present, <code>queryBy</code> for absent, <code>findBy</code> for async.</td>
+</tr>
+<tr>
+<td><strong>waitFor or findBy?</strong></td>
+<td><strong><code>findBy</code></strong> when you can. <code>waitFor</code> only for compound conditions.</td>
+</tr>
+<tr>
+<td><strong>Manual act()?</strong></td>
+<td><strong>Almost never.</strong> RTL wraps rendering and user interactions for you.</td>
+</tr>
+<tr>
+<td><strong>Mock fetch or use MSW?</strong></td>
+<td><strong>MSW</strong> for anything network-adjacent.</td>
+</tr>
+<tr>
+<td><strong>Which query type first?</strong></td>
+<td><code>getByRole</code>. It&#39;s the closest thing to how a user finds an element.</td>
+</tr>
+</tbody></table>
+<p>The rest of this post is the reasoning behind each of those.</p>
+<h2>userEvent vs fireEvent: the one that actually matters</h2>
+<p>This is the decision that shapes everything else. Getting it wrong produces tests that pass even when the component is broken.</p>
+<p><code>fireEvent</code> dispatches a single DOM event directly on an element. <code>fireEvent.click(button)</code> fires a <code>click</code> event. That&#39;s it. It skips everything a real browser does.</p>
+<p><code>userEvent</code> simulates the full interaction. <code>await user.click(button)</code> moves the pointer, checks the element is visible and not disabled, checks it&#39;s not covered by another element, fires pointer events, fires mouse events, fires the click, and handles focus changes along the way. It also fires multiple events where the browser would — because a real click isn&#39;t one event.</p>
+<p>The practical difference shows up in exactly the cases where your component is subtly broken:</p>
+<pre><code class="language-javascript">// fireEvent — passes even if the button is disabled
+fireEvent.click(button);
+// Component has onClick handler that fires. Test passes.
+// Real user: cannot click a disabled button. Bug ships.
+
+// userEvent — fails because a user couldn&#39;t click it
+await user.click(button);
+// Throws: &quot;Unable to perform pointer interaction as the element has
+// `pointer-events: none` or `disabled`.&quot;
+</code></pre>
+<p>That&#39;s the whole argument. <code>fireEvent</code> tests whether your handler is wired up. <code>userEvent</code> tests whether a user could actually trigger it.</p>
+<h3>The current API is async</h3>
+<p>This is the change most old tutorials get wrong. Since user-event v14, every method is async and you call <code>setup()</code> first:</p>
+<pre><code class="language-javascript">import userEvent from &quot;@testing-library/user-event&quot;;
+
+test(&quot;submits the form&quot;, async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;LoginForm /&gt;);
+
+  await user.type(screen.getByLabelText(/email/i), &quot;a@b.com&quot;);
+  await user.type(screen.getByLabelText(/password/i), &quot;hunter2&quot;);
+  await user.click(screen.getByRole(&quot;button&quot;, { name: /sign in/i }));
+
+  expect(await screen.findByText(/welcome/i)).toBeInTheDocument();
+});
+</code></pre>
+<p>Before v14 it was synchronous — <code>userEvent.click(el)</code> with no <code>await</code> and no <code>setup()</code>. If you see that pattern in a tutorial or a generated test, it&#39;s out of date.</p>
+<h3>When fireEvent is still correct</h3>
+<p><code>fireEvent</code> isn&#39;t obsolete. It&#39;s the right tool when you need to trigger something a user <em>can&#39;t</em> do through normal interaction:</p>
+<ul>
+<li>Dispatching a custom event</li>
+<li>Testing a <code>scroll</code> handler</li>
+<li>Triggering <code>mouseEnter</code> on a component that needs a specific event</li>
+<li>Testing a handler that only listens for <code>blur</code> without a full focus/blur sequence</li>
+</ul>
+<p>The rule from the Testing Library docs is straightforward: prefer <code>userEvent</code> for anything resembling a user action. Reach for <code>fireEvent</code> when you need precise control over a specific DOM event.</p>
+<h2>Query priority: how to select elements</h2>
+<p>RTL gives you about a dozen query functions. They&#39;re not interchangeable, and the order you reach for them matters more than which one works.</p>
+<p><strong>1. <code>getByRole</code></strong> — the default choice. It queries by ARIA role and accessible name. If your markup is accessible, this is how a screen reader user finds the element, which means it&#39;s how you should find it in tests.</p>
+<pre><code class="language-javascript">screen.getByRole(&quot;button&quot;, { name: /save/i });
+screen.getByRole(&quot;textbox&quot;, { name: /email/i });
+screen.getByRole(&quot;heading&quot;, { level: 2 });
+</code></pre>
+<p>This has a nice side effect: if <code>getByRole</code> can&#39;t find your button, there&#39;s a decent chance your button isn&#39;t actually accessible. The test failure is doing double duty as an accessibility check. Our <a href="/blog/accessibility-checklist-for-developers">accessibility checklist for developers</a> covers the related criteria.</p>
+<p><strong>2. <code>getByLabelText</code></strong> — for form fields. Queries by the associated <code>&lt;label&gt;</code> text.</p>
+<p><strong>3. <code>getByPlaceholderText</code></strong> — when there&#39;s no label (which is a problem, but it happens).</p>
+<p><strong>4. <code>getByText</code></strong> — for non-interactive content. Paragraphs, spans, headings you can&#39;t reach by role.</p>
+<p><strong>5. <code>getByDisplayValue</code></strong> — for form fields with a specific current value.</p>
+<p><strong>6. <code>getByTestId</code></strong> — the last resort. Adding a <code>data-testid</code> means you&#39;ve given up on querying by what the user sees. It&#39;s legitimate for things that genuinely have no accessible representation, but it should be rare.</p>
+<p>The priority order comes from the Testing Library documentation, and the reasoning is simple: the higher up the list you go, the closer you are to how a real user finds the element. A test that queries by role is resilient to refactoring. A test that queries by <code>data-testid</code> breaks when someone renames the attribute, and it tells you nothing about whether the component is usable.</p>
+<h3>getBy, queryBy, findBy</h3>
+<p>The three prefixes do different things, and mixing them up causes tests that pass when they shouldn&#39;t:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Use when</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>getBy</code></strong></td>
+<td>Element should exist now</td>
+<td>Throws if missing</td>
+</tr>
+<tr>
+<td><strong><code>queryBy</code></strong></td>
+<td>Asserting the element is <em>absent</em></td>
+<td><code>null</code> if missing, throws if multiple match</td>
+</tr>
+<tr>
+<td><strong><code>findBy</code></strong></td>
+<td>Element will appear async</td>
+<td>Promise; rejects if it never appears</td>
+</tr>
+</tbody></table>
+<pre><code class="language-javascript">// Exists immediately
+expect(screen.getByText(/error/i)).toBeInTheDocument();
+
+// Does not exist
+expect(screen.queryByText(/error/i)).not.toBeInTheDocument();
+
+// Appears after an async operation
+expect(await screen.findByText(/saved/i)).toBeInTheDocument();
+</code></pre>
+<p>Using <code>getBy</code> for something that appears asynchronously produces a confusing failure. Using <code>queryBy</code> for something that should exist means your assertion has to be <code>not.toBeNull()</code>, which reads worse and gives a worse error when it fails.</p>
+<h2>Async: findBy before waitFor before act</h2>
+<p>Async is where most RTL tests go wrong. There are three tools and a clear order to reach for them.</p>
+<h3>1. findBy</h3>
+<p>If you&#39;re waiting for an element to appear, <code>findBy</code> is the whole solution. It retries internally until the element shows up or the timeout expires.</p>
+<pre><code class="language-javascript">const successMessage = await screen.findByText(/upload complete/i);
+expect(successMessage).toBeInTheDocument();
+</code></pre>
+<h3>2. waitFor</h3>
+<p><code>waitFor</code> is for when you can&#39;t express the wait as &quot;this element appears&quot; — for example, waiting for an assertion to become true, or for a state change that doesn&#39;t render a new element.</p>
+<pre><code class="language-javascript">await waitFor(() =&gt; {
+  expect(mockOnSave).toHaveBeenCalledTimes(1);
+});
+</code></pre>
+<p>If you find yourself writing <code>waitFor(() =&gt; expect(screen.getByText(...)))</code>, replace it with <code>findByText</code>. It&#39;s the same thing, but with better error messages and less code.</p>
+<h3>3. act</h3>
+<p>Here&#39;s the pattern that&#39;s most often wrong: wrapping things in manual <code>act()</code>.</p>
+<pre><code class="language-javascript">// This is usually a smell
+await act(async () =&gt; {
+  await user.click(button);
+});
+</code></pre>
+<p>RTL wraps <code>render()</code>, <code>fireEvent</code>, and <code>userEvent</code> in <code>act()</code> automatically. If a test needs manual <code>act()</code>, it usually means something else is triggering a state update outside of React&#39;s awareness — a real timer, a subscription, a promise chain that isn&#39;t awaited. The fix is to await the right thing, not to wrap the symptom.</p>
+<p>There are legitimate uses of <code>act()</code> — testing a hook directly with <code>renderHook</code>, for example. But in component tests, manual <code>act()</code> is usually a signal that an await is missing somewhere.</p>
+<h2>Network mocking: use MSW</h2>
+<p>Mocking <code>fetch</code> or <code>axios</code> directly is brittle. It couples your tests to the HTTP library you happen to be using, and it breaks when you swap that library out.</p>
+<p>MSW (Mock Service Worker) intercepts requests at the network level, so the component under test makes a real <code>fetch</code> call and MSW returns a mocked response. The component code doesn&#39;t change between test and production.</p>
+<pre><code class="language-javascript">import { http, HttpResponse } from &quot;msw&quot;;
+import { setupServer } from &quot;msw/node&quot;;
+
+const server = setupServer(
+  http.get(&quot;/api/user&quot;, () =&gt; {
+    return HttpResponse.json({ name: &quot;Collin&quot; });
+  }),
+);
+
+beforeAll(() =&gt; server.listen());
+afterEach(() =&gt; server.resetHandlers());
+afterAll(() =&gt; server.close());
+
+test(&quot;renders the user name&quot;, async () =&gt; {
+  render(&lt;Profile /&gt;);
+  expect(await screen.findByText(&quot;Collin&quot;)).toBeInTheDocument();
+});
+</code></pre>
+<p>The payoff is that tests exercise the same code path as production. Your <code>fetch</code> call, your error handling, your loading state — all of it runs, with only the network response swapped.</p>
+<p>If you&#39;re working with the Fetch API directly, our <a href="/blog/how-to-use-the-javascript-fetch-api-with-async-await">JavaScript Fetch API with async await</a> guide covers the patterns that MSW is intercepting.</p>
+<h2>React 19 specifics: what changed in RTL v16</h2>
+<p>React 19 support landed in React Testing Library <strong>v16.1.0</strong>. If you&#39;re seeing <code>ERESOLVE</code> peer dependency errors after upgrading React, the fix is upgrading RTL — not downgrading React.</p>
+<p>Two versions after that added React 19–specific behavior:</p>
+<ul>
+<li><strong>v16.2.0</strong> forwarded <code>onCaughtError</code> and <code>onRecoverableError</code> to React 19&#39;s root options. <code>onUncaughtError</code> is rejected at runtime.</li>
+<li><strong>v16.3.3</strong> (August 2026) fixed an <code>act()</code> re-entrancy bug when dispatching events.</li>
+</ul>
+<p>The practical takeaway: on React 19, pin RTL at <strong>16.3.x or later</strong>. Earlier 16.x versions will work but may produce the act() re-entrancy warning under certain event sequences.</p>
+<p>If you&#39;re migrating to React 19, our <a href="/blog/react-19-features-2026">React 19 features guide</a> covers what changed in the framework itself. Testing is one of the places where the version mismatch shows up first.</p>
+<h2>Common mistakes</h2>
+<p><strong>Using <code>fireEvent</code> for everything.</strong> Covered above. <code>userEvent</code> is the default now.</p>
+<p><strong>Synchronous <code>userEvent.click()</code>.</strong> Out of date since user-event v14. If a test doesn&#39;t await user events, it&#39;s testing the wrong thing or racing.</p>
+<p><strong>Destructuring from <code>render()</code>.</strong> <code>const { getByText } = render(...)</code> works, but <code>screen.getByText</code> is the recommended pattern. It avoids a class of scoping bugs where a destructured query points at the wrong render.</p>
+<p><strong><code>waitFor</code> wrapping a <code>getBy</code>.</strong> Replace with <code>findBy</code>. Less code, better failure messages.</p>
+<p><strong>Manual <code>act()</code> everywhere.</strong> Usually a missing await, not a missing act.</p>
+<p><strong><code>getByTestId</code> as the primary query.</strong> It means you&#39;re not testing what the user sees. Use role-based queries when you can.</p>
+<p><strong>Asserting on implementation details.</strong> <code>expect(component.state.isOpen).toBe(true)</code> tests the implementation. <code>expect(screen.getByRole(&#39;dialog&#39;)).toBeVisible()</code> tests the behavior. The second one survives a refactor; the first one doesn&#39;t.</p>
+<p><strong>Snapshot tests on large components.</strong> A snapshot of a 200-line component fails whenever anything changes, which means people run <code>-u</code> without reading the diff. Snapshots are useful for small, stable output; they&#39;re a liability for anything else.</p>
+<p><strong>Not awaiting a state update before asserting.</strong> This is the single most common cause of flaky RTL tests. If an assertion passes locally and fails in CI, look for a missing <code>await</code> first.</p>
+<h2>A real story: the test suite that passed while the app was broken</h2>
+<p>A team I worked with had a component test suite of about 400 tests. Green on every PR. Then a bug shipped: a &quot;Delete&quot; button in a settings panel was disabled while a save was pending, but the click handler was still firing on the disabled state because the component checked the wrong flag.</p>
+<p>The tests didn&#39;t catch it because every test used <code>fireEvent.click(deleteButton)</code>. <code>fireEvent</code> dispatches the click regardless of <code>disabled</code>, so the handler ran, the mock API was called, the assertion passed. The test was verifying that the handler existed — not that a user could trigger it.</p>
+<p>We converted the suite to <code>userEvent</code> over a week. About 30 tests failed immediately. Most were the same pattern: <code>fireEvent</code> firing on elements that were disabled, hidden, or covered. A few were genuine component bugs that had been invisible because the tests were reaching around the user.</p>
+<p>The conversion also surfaced a second problem: about 40 tests were calling <code>userEvent.click()</code> synchronously, left over from before v14. Those tests were racing the event loop and passing by luck. Adding <code>await</code> fixed the flakiness that the team had been attributing to CI instability.</p>
+<p>The lesson wasn&#39;t that <code>fireEvent</code> is bad. It was that <code>fireEvent</code> tests a different thing than the one the team thought they were testing. If your test suite is built on <code>fireEvent</code>, that&#39;s worth auditing.</p>
+<h2>The migration checklist, if you&#39;re on old patterns</h2>
+<p>If you&#39;re auditing an existing suite:</p>
+<ol>
+<li><strong>Find every <code>fireEvent</code> call.</strong> For each one, ask: is this simulating a user action? If yes, convert to <code>userEvent</code>. If it&#39;s a precise DOM event, keep it.</li>
+<li><strong>Find every synchronous <code>userEvent</code> call.</strong> Add <code>userEvent.setup()</code> at the top of the test and <code>await</code> every interaction.</li>
+<li><strong>Replace <code>waitFor</code> + <code>getBy</code> with <code>findBy</code>.</strong></li>
+<li><strong>Remove manual <code>act()</code> wraps</strong> and fix the underlying missing await.</li>
+<li><strong>Replace destructured queries</strong> with <code>screen</code>.</li>
+<li><strong>Upgrade to RTL 16.3.x+</strong> if you&#39;re on React 19.</li>
+</ol>
+<p>For most suites, that&#39;s a couple of days of mechanical work. The failures it surfaces are the point.</p>
+<h2>Wrapping up</h2>
+<p>React Testing Library hasn&#39;t changed its philosophy — test the way a user interacts with the component, not the implementation. What changed is the API: <code>userEvent</code> is async, <code>screen</code> is preferred, <code>findBy</code> replaces most <code>waitFor</code>, and <code>fireEvent</code> is for the edge cases rather than the default.</p>
+<p>If your tests were written against the older patterns, the suite isn&#39;t wrong so much as it&#39;s testing a different thing than you think. <code>fireEvent</code> verifies handlers are wired. <code>userEvent</code> verifies a user could trigger them. Those aren&#39;t the same, and the difference shows up exactly when it matters.</p>
+<p>For the test runner underneath, see our <a href="/blog/vitest-vs-jest-2026">Vitest vs Jest comparison</a>. For the end-to-end layer, our <a href="/blog/playwright-vs-cypress-2026">Playwright vs Cypress</a> breakdown covers it. And if you&#39;re testing forms specifically, our <a href="/blog/react-controlled-vs-uncontrolled">React controlled vs uncontrolled</a> guide covers the component patterns that make them easier to test.</p>
+<h2>Frequently asked questions</h2>
+<h3>Should I use userEvent or fireEvent?</h3>
+<p>Use <code>userEvent</code> by default. It simulates the full interaction a real browser would perform, including checking that the element is visible, enabled, and not covered. <code>fireEvent</code> dispatches a single DOM event and skips all of that. Reach for <code>fireEvent</code> only when you need precise control over a specific event that a user couldn&#39;t trigger normally.</p>
+<h3>Is userEvent async?</h3>
+<p>Yes. Since user-event v14, every method is async. You call <code>const user = userEvent.setup()</code> at the top of the test, then <code>await user.click(element)</code>. Synchronous <code>userEvent.click()</code> is the pre-v14 API and is out of date.</p>
+<h3>What&#39;s the difference between getBy, queryBy, and findBy?</h3>
+<p><code>getBy</code> expects the element to exist and throws if it doesn&#39;t. <code>queryBy</code> returns <code>null</code> if the element is missing — it&#39;s for asserting absence. <code>findBy</code> returns a promise and retries until the element appears — it&#39;s for async content.</p>
+<h3>Should I use screen or destructure from render?</h3>
+<p>Use <code>screen</code>. It&#39;s the recommended pattern, avoids scoping bugs, and means you don&#39;t have to pass queries around or destructure them per test.</p>
+<h3>Do I need act() in React Testing Library?</h3>
+<p>Almost never in component tests. RTL wraps <code>render()</code>, <code>fireEvent</code>, and <code>userEvent</code> in <code>act()</code> automatically. Manual <code>act()</code> usually indicates a missing await somewhere else. It&#39;s legitimate when testing hooks directly with <code>renderHook</code>.</p>
+<h3>What&#39;s the best way to mock API calls in React Testing Library?</h3>
+<p>MSW (Mock Service Worker). It intercepts requests at the network level, so your component makes a real <code>fetch</code> call and gets a mocked response. That&#39;s more realistic than mocking <code>fetch</code> directly and doesn&#39;t couple the test to the HTTP library.</p>
+<h3>Does React Testing Library support React 19?</h3>
+<p>Yes, from v16.1.0. If you see <code>ERESOLVE</code> errors after upgrading React, upgrade RTL rather than downgrading React. Use v16.3.x or later for the act() re-entrancy fix from August 2026.</p>
+<h3>Why does my test pass locally but fail in CI?</h3>
+<p>Usually a missing <code>await</code> on a user event or an async query. The second most common cause is a synchronous <code>userEvent</code> call from the old API. Look for a missing <code>await</code> before you blame CI.</p>
+<h3>What query should I use for a button?</h3>
+<p><code>screen.getByRole(&#39;button&#39;, { name: /save/i })</code>. Role-based queries are the closest match to how a user finds the element, and they fail loudly if the element isn&#39;t accessible. Fall back to <code>getByTestId</code> only when there&#39;s no accessible way to query.</p>
+<h3>Are snapshot tests still worth it?</h3>
+<p>For small, stable output, yes. For large components, no. A snapshot of a 200-line component fails on every change, which trains people to update it without reading. Prefer explicit assertions on the behaviour you care about.</p>
+<hr>
+<p><em>Testing suite full of fireEvent calls that pass even when the component is broken? Red Surge Technology helps teams build test suites that actually catch regressions. <a href="/contact">Get in touch</a> to discuss your project.</em></p>
+
+          </div>
+        </div>
+        
+    <aside class="cs-post-sidebar">
+      
+      <div class="cs-sidebar-recent">
+        <h3 class="cs-sidebar-heading">Recent Posts</h3>
+        <ul class="cs-sidebar-list">
+          
+          <li class="cs-sidebar-item">
+            <a href="/blog/cloudflare-cli-cf-1-0-migration-guide.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/cloudflare-cli-cf-1-0-migration-guide-100.webp"
+     alt="Cloudflare CLI (cf) 1.0: What It Is and How to Migrate from Wrangler" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Cloudflare CLI (cf) 1.0: What It Is and How to Migrate from Wrangler</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/vercel-ui-sdk-vs-radix-vs-react-aria.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/vercel-ui-sdk-vs-radix-vs-react-aria-100.webp"
+     alt="Vercel UI SDK vs Radix vs React Aria: Framework-Agnostic Components in 2026" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Vercel UI SDK vs Radix vs React Aria: Framework-Agnostic Components in 2026</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/css-wrapped-2026-features-guide.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/css-wrapped-2026-features-guide-100.webp"
+     alt="CSS Wrapped 2026: The 33 New Features That Actually Matter" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">CSS Wrapped 2026: The 33 New Features That Actually Matter</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/nextjs-16-cache-components-ppr-guide.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/nextjs-16-cache-components-ppr-guide-100.webp"
+     alt="Next.js 16 Cache Components & Partial Prerendering: The Complete Guide" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">Next.js 16 Cache Components & Partial Prerendering: The Complete Guide</span>
+            </a>
+          </li>
+          <li class="cs-sidebar-item">
+            <a href="/blog/npm-vs-pnpm-vs-yarn-2026.html" class="cs-sidebar-link">
+              <img class="cs-sidebar-thumb"
+     src="/images/blog/uploads/npm-vs-pnpm-vs-yarn-2026-100.webp"
+     alt="npm vs pnpm vs yarn in 2026: Which Package Manager Should You Use?" width="80" height="60" loading="lazy" decoding="async" />
+              <span class="cs-sidebar-title">npm vs pnpm vs yarn in 2026: Which Package Manager Should You Use?</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="cs-footer-1185">
+      <img class="cs-graphic" aria-hidden="true" loading="lazy" decoding="async" src="/images/footer-v.svg" alt="logo" width="1920" height="163" />
+      <div id="cta-1185">
+        <div class="cs-content">
+          <h2 class="cs-title">Stay in the Loop</h2>
+          <form class="cs-form" name="Contact Form" method="post" id="subscribe-form">
+            <label for="cs-email-1185" class="visually-hidden">Email Address</label>
+            <input class="cs-input" type="email" id="cs-email-1185" name="find-us" placeholder="Email Address" />
+            <button class="cs-button-solid cs-submit" type="submit">Subscribe Now</button>
+          </form>
+        </div>
+      </div>
+      <div class="cs-container">
+        <div class="cs-logo-group">
+          <a aria-label="go back to home" class="cs-logo" href="/">
+            <img class="cs-logo-img" aria-hidden="true" loading="lazy" decoding="async" src="/images/new_redsurgetech_logo_white.svg" alt="red surge technology white logo" width="197" height="71" />
+          </a>
+          <p class="cs-text">A professional website design and development company working with small businesses around the world to create a strong presence on the web.</p>
+        </div>
+        <ul class="cs-nav">
+          <li class="cs-nav-li"><span class="cs-header">Quick Links</span></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/">Home</a></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/about">About</a></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/portfolio">Portfolio</a></li>
+          <li class="cs-nav-li"><a class="cs-nav-link" href="/contact">Contact</a></li>
+        </ul>
+        <ul class="cs-nav">
+          <li class="cs-nav-li"><span class="cs-header">Contact</span></li>
+          <li class="cs-nav-li">
+            <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="/images/phone-stroke-footer.svg" alt="phone icon white" width="24" height="24" />
+            <a class="cs-nav-link cs-phone" href="tel:+17325203386">(732) 520-3386</a>
+          </li>
+          <li class="cs-nav-li">
+            <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="/images/email-stroke-footer.svg" alt="email icon white" width="24" height="24" />
+            <a class="cs-nav-link cs-email" href="mailto:info@redsurgetechnology.com">info@redsurgetechnology.com</a>
+          </li>
+          <li class="cs-nav-li">
+            <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="/images/pin-stroke-footer.svg" alt="pin icon white" width="24" height="24" />
+            <a class="cs-nav-link cs-address" href="https://www.google.com/maps/place/Wall+Township,+NJ/" target="_blank" rel="noopener">
+              Monmouth County<br />Wall Township, NJ 07753
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="cs-bottom">
+        <div>
+          <p>© Copyright 2026 &mdash; <a href="https://redsurgetechnology.com/" class="cs-nav-link">Red Surge Technology</a></p>
+        </div>
+        <div>
+          <a href="/privacy-policy" class="cs-nav-link">Privacy Policy</a>
+          <span>|</span>
+          <a href="/terms-of-use" class="cs-nav-link">Terms of Use</a>
+        </div>
+      </div>
+      <picture class="cs-background">
+        <source media="(max-width: 600px)" srcset="/images/footer_bg-360w.webp" type="image/webp" />
+        <source media="(min-width: 601px) and (max-width: 1024px)" srcset="/images/footer_bg-720w.webp" type="image/webp" />
+        <source media="(min-width: 1025px)" srcset="/images/footer_bg-1280w.webp" type="image/webp" />
+        <img loading="lazy" decoding="async" src="/images/footer_bg-1280w.webp" alt="code being edited" width="1280" height="586" />
+      </picture>
+    </footer>
+
+    <script src="/js/main.js" defer></script>
+    <script src="/js/posts.js" defer></script>
+    <script>
+      document.getElementById('subscribe-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const email = document.getElementById('cs-email-1185').value;
+        try {
+          const response = await fetch('/.netlify/functions/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, listIds: [11], updateEnabled: true })
+          });
+          if (response.ok) {
+            alert('Thanks for subscribing!');
+          } else {
+            const errorData = await response.json();
+            alert('Error: ' + errorData.message);
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          alert('An error occurred.');
+        }
+      });
+    </script>
+  </body>
+</html>
